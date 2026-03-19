@@ -9,9 +9,8 @@
   },
   "mcpServers": {
     "ontology-builder": {
-      "command": "python3",
-      "args": ["server.py"],
-      "cwd": "ontology-builder-mcp"
+      "command": "ontology-builder-mcp/.venv/bin/python",
+      "args": ["ontology-builder-mcp/server.py"]
     }
   }
 }

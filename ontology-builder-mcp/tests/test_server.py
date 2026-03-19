@@ -1,7 +1,6 @@
 # ontology-builder-mcp/tests/test_server.py
 """Integration tests: verify MCP tools are registered and return correct ToolResponse format."""
 import pytest
-import json
 from server import create_server
 
 
@@ -10,8 +9,13 @@ def server(temp_onto):
     return create_server(temp_onto)
 
 
+def _tool_names(server):
+    """Get registered tool names (sync-compatible)."""
+    return list(server._tool_manager._tools.keys())
+
+
 def test_server_has_store_tools(server):
-    tool_names = [t.name for t in server.list_tools()]
+    tool_names = _tool_names(server)
     assert "create_class" in tool_names
     assert "get_class" in tool_names
     assert "update_class" in tool_names
@@ -21,7 +25,7 @@ def test_server_has_store_tools(server):
 
 
 def test_server_has_query_tools(server):
-    tool_names = [t.name for t in server.list_tools()]
+    tool_names = _tool_names(server)
     assert "search_classes" in tool_names
     assert "get_hierarchy" in tool_names
     assert "get_children" in tool_names
@@ -32,13 +36,13 @@ def test_server_has_query_tools(server):
 
 
 def test_server_has_export_tools(server):
-    tool_names = [t.name for t in server.list_tools()]
+    tool_names = _tool_names(server)
     assert "export_owl" in tool_names
     assert "export_catalog" in tool_names
 
 
 def test_server_has_merge_and_provenance_tools(server):
-    tool_names = [t.name for t in server.list_tools()]
+    tool_names = _tool_names(server)
     assert "propose_merge" in tool_names
     assert "execute_merge" in tool_names
     assert "diff_ontologies" in tool_names
