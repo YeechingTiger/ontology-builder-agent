@@ -19,7 +19,7 @@ class XrefEngine:
         self.cache_ttl_seconds = cache_ttl_days * 86400
         if cache_db_path is None:
             cache_db_path = os.path.join(os.path.dirname(__file__), "..", "data", "xref_cache.sqlite3")
-        self._db = sqlite3.connect(cache_db_path)
+        self._db = sqlite3.connect(cache_db_path, check_same_thread=False)
         self._init_cache_table()
 
     def _init_cache_table(self):

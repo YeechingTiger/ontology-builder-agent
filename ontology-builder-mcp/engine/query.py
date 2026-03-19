@@ -46,7 +46,9 @@ class QueryEngine:
                 return []
             return [self._build_tree(root, depth, 0)]
         else:
-            top = [cls for cls in self.onto.classes() if Thing in cls.is_a]
+            top = [cls for cls in self.onto.classes()
+                   if Thing in cls.is_a or
+                   not any(hasattr(p, "iri") and p is not Thing and p in self.onto.classes() for p in cls.is_a)]
             return [self._build_tree(cls, depth, 0) for cls in top]
 
     def get_children(self, iri=None, label=None):

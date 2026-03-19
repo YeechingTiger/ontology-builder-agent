@@ -8,6 +8,8 @@ from owlready2 import get_ontology, default_world
 from engine.store import OntologyStore
 from engine.query import QueryEngine
 from engine.export import ExportEngine
+from engine.merge import MergeEngine
+from engine.xref import XrefEngine
 from models.schemas import ToolResponse, ToolError
 
 
@@ -33,7 +35,10 @@ def create_server(onto=None) -> FastMCP:
     @mcp.tool()
     def create_class(label: str, definition: str, parent_iri: str = "", source: str = "", original_name: str = "", annotations: str = "{}") -> str:
         """Create a new OWL class with label, definition, and optional parent/annotations."""
-        annots = json.loads(annotations) if annotations else {}
+        try:
+            annots = json.loads(annotations) if annotations else {}
+        except ValueError as e:
+            return ToolResponse(success=False, error=ToolError(code="VALIDATION_ERROR", message=f"Invalid JSON: {e}")).model_dump_json()
         iri = store.create_class(label=label, definition=definition, parent_iri=parent_iri or None, source=source or None, original_name=original_name or None, annotations=annots)
         if iri is None:
             return ToolResponse(success=False, error=ToolError(code="DUPLICATE", message=f"Class '{label}' already exists")).model_dump_json()
@@ -50,7 +55,10 @@ def create_server(onto=None) -> FastMCP:
     @mcp.tool()
     def update_class(iri: str, fields_to_update: str = "{}") -> str:
         """Update an existing OWL class. fields_to_update is a JSON object."""
-        fields = json.loads(fields_to_update)
+        try:
+            fields = json.loads(fields_to_update)
+        except ValueError as e:
+            return ToolResponse(success=False, error=ToolError(code="VALIDATION_ERROR", message=f"Invalid JSON: {e}")).model_dump_json()
         ok = store.update_class(iri, fields)
         if not ok:
             return ToolResponse(success=False, error=ToolError(code="NOT_FOUND", message="Class not found")).model_dump_json()
@@ -149,10 +157,8 @@ def create_server(onto=None) -> FastMCP:
         path = export.export_catalog(format, output_path)
         return ToolResponse(success=True, data={"path": path}).model_dump_json()
 
-    # --- Merge & Diff tools (stubs for now, will be wired in Task 7) ---
-    # These need to exist for test_server.py to pass
+    # --- Merge & Diff tools ---
 
-    from engine.merge import MergeEngine
     merge_engine = MergeEngine(onto, store)
 
     @mcp.tool()
@@ -183,7 +189,10 @@ def create_server(onto=None) -> FastMCP:
     @mcp.tool()
     def import_batch(variables: str) -> str:
         """Batch import variables (JSON array)."""
-        var_list = json.loads(variables)
+        try:
+            var_list = json.loads(variables)
+        except ValueError as e:
+            return ToolResponse(success=False, error=ToolError(code="VALIDATION_ERROR", message=f"Invalid JSON: {e}")).model_dump_json()
         result = merge_engine.import_batch(var_list)
         return ToolResponse(success=True, data=result).model_dump_json()
 
@@ -214,7 +223,6 @@ def create_server(onto=None) -> FastMCP:
         with open(config_path) as f:
             config = yaml_lib.safe_load(f)
 
-    from engine.xref import XrefEngine
     xref = XrefEngine(
         bioportal_api_key=config.get("bioportal_api_key", ""),
         bioportal_base_url=config.get("bioportal_base_url", "https://data.bioontology.org"),
@@ -250,7 +258,10 @@ def create_server(onto=None) -> FastMCP:
         ext = xref.get_external_class(iri, source)
         if ext is None:
             return ToolResponse(success=False, error=ToolError(code="EXTERNAL_API_ERROR", message="Could not fetch external class")).model_dump_json()
-        annots = json.loads(annotations) if annotations else {}
+        try:
+            annots = json.loads(annotations) if annotations else {}
+        except ValueError as e:
+            return ToolResponse(success=False, error=ToolError(code="VALIDATION_ERROR", message=f"Invalid JSON: {e}")).model_dump_json()
         local_iri = store.create_class(label=ext["label"], definition=ext.get("definition", ""),
                                         parent_iri=parent_iri or None, source=ext.get("source_ontology", source),
                                         original_name=ext["label"], annotations=annots)

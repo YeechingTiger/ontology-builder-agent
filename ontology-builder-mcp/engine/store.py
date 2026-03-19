@@ -72,8 +72,14 @@ class OntologyStore:
         cls = self.onto[self._local_name(local_iri)]
         if cls is None:
             return False
-        # Look up or create external class OUTSIDE any onto context block
-        ext_cls = self.onto[self._local_name(external_iri)]
+        # Look up or create external class OUTSIDE any onto context block.
+        # Only look up locally if the external IRI belongs to this ontology's namespace;
+        # otherwise skip straight to stub creation to prevent silent self-equivalence
+        # when an external class happens to share a local name.
+        if external_iri.startswith(self.onto.base_iri):
+            ext_cls = self.onto[self._local_name(external_iri)]
+        else:
+            ext_cls = None
         if ext_cls is None:
             if "#" in external_iri:
                 ext_ns = external_iri.rsplit("#", 1)[0] + "#"
@@ -95,6 +101,7 @@ class OntologyStore:
             if not hasattr(cls, "seeAlso"):
                 cls.seeAlso = []
             current = list(cls.seeAlso) if cls.seeAlso else []
+            # NOTE: stores as string literal in v1; proper URI reference requires owlready2 IRI wrapper
             current.append(related_iri)
             cls.seeAlso = current
         return True
@@ -215,26 +222,11 @@ class OntologyStore:
 
     def save_checkpoint(self):
         """Save current state as a checkpoint."""
-        self.onto.save()
-        checkpoint_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        if self._db_path:
-            checkpoint_path = f"{self._db_path}.checkpoint.{checkpoint_id}"
-            shutil.copy2(self._db_path, checkpoint_path)
-            return checkpoint_path
-        return checkpoint_id
+        raise NotImplementedError("Checkpoint restore not yet supported — requires world-aware implementation")
 
     def restore_checkpoint(self, checkpoint_path):
         """Restore ontology from a saved checkpoint."""
-        if not self._db_path or not checkpoint_path:
-            return False
-        import os
-        if not os.path.exists(checkpoint_path):
-            return False
-        default_world.close()
-        shutil.copy2(checkpoint_path, self._db_path)
-        default_world.set_backend(filename=self._db_path)
-        self.onto = get_ontology(self.onto.base_iri).load()
-        return True
+        raise NotImplementedError("Checkpoint restore not yet supported — requires world-aware implementation")
 
     @staticmethod
     def _local_name(iri):
