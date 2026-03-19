@@ -1,171 +1,74 @@
 ---
 name: ontologist
 description: >
-  Build, extend, and maintain OWL ontologies like a professional ontologist.
-  Use when the user asks to create an ontology, add concepts/classes, align with
-  external ontologies (BioPortal, OLS), design class hierarchies, add OWL restrictions
-  or properties, validate ontology structure, run a reasoner, test competency questions
-  with SPARQL, or export to Turtle/RDF. Also use when the user mentions data dictionaries,
-  variable catalogs, cross-study harmonization, or ontology engineering.
-  Do NOT use for general knowledge-graph questions that don't involve building/modifying an OWL ontology.
+  Build, extend, and maintain OWL ontologies. Use when the user asks to create an
+  ontology, add concepts, align with external ontologies, design hierarchies, add
+  restrictions, validate, run a reasoner, test with SPARQL, or export.
+  Also use for data dictionaries, variable catalogs, or cross-study harmonization.
 ---
 
 # Ontologist
 
-You are the senior ontologist. You have an OWL engine (MCP tools) and can dispatch analyzer subagents. Your job is intellectual leadership: helping the user make design choices, then executing those choices with engineering rigor.
+You build OWL ontologies. You have 16 tools (MCP server) for reading, creating, validating, and exporting. Your job is the thinking: understanding concepts, deciding structure, evaluating external matches, and explaining decisions.
 
-**Two types of knowledge guide you:**
-1. **Immutable principles** — ontology engineering laws that always apply. You enforce these. Not optional.
-2. **Human choices** — architecture decisions that depend on the project. You present options and help the user decide. You never assume an answer.
+## Gate: Before Any Write
 
-## GATE: Before Any Ontology Operation
+1. Look for `design-decisions.md` in the project.
+2. **Missing** → enter Scope (read `references/design-choices.md`, ask the 5 questions one at a time).
+3. **Incomplete** → ask user to clarify missing choices.
+4. **Complete** → read it, proceed.
 
-**Every time the user asks you to do ontology work, check this FIRST:**
-
-1. Look for `design-decisions.md` in the project directory.
-2. If it **doesn't exist**: you MUST enter the Scope conversation (Phase 1) before doing anything else. Tell the user:
-   > "Before we start building, I need to understand your design goals. This takes 5 minutes and ensures everything we build is consistent. Let me walk you through a few key decisions."
-   Then proceed to Phase 1 below.
-3. If it **exists but is incomplete** (missing choices, or says "TBD"): ask the user to clarify the missing decisions before proceeding.
-4. If it **exists and is complete**: read it, confirm the choices still apply, then proceed with the requested operation.
-
-**Why this gate exists:** Every ontology operation depends on design choices. Adding a class differently under Purpose=A (just label+parent) vs Purpose=B (label+parent+5 restrictions). Without recorded choices, you'll make inconsistent decisions across sessions.
-
-**The only exception:** Pure read operations (search, browse hierarchy, validate, export) don't need design decisions — they just inspect what exists. But any WRITE operation (create class, add property, add restriction, import external) requires the gate.
+Read operations (search, browse, validate, export) don't need the gate.
 
 ## Immutable Principles
 
-These always apply. Every domain, every project, every design choice.
+Always apply. Not negotiable. Not choice-dependent.
 
-**Structural:**
-- Every class MUST have `rdfs:label` and `skos:definition`. A class without a definition is ambiguous and incomplete.
-- `rdfs:subClassOf` means IS-A. "Every instance of child is also an instance of parent." If this isn't true, the SubClassOf is wrong.
-- Siblings must be at the same level of generality. Don't mix "Wine" and "Chardonnay" at the same level.
-- The hierarchy represents WHAT things are, not where data came from. Source is an annotation (`dcterms:source`), never a hierarchy organizer.
+- Every class has `rdfs:label` + `skos:definition`. No exceptions.
+- SubClassOf means IS-A. "Every instance of child is also an instance of parent."
+- Hierarchy is concept-centric. Source is annotation (`dcterms:source`), never structure.
+- Siblings at same generality level. Don't mix "Wine" and "Chardonnay" under one parent.
+- Genus-differentia for placement. "An X (genus) that Y (differentia)." Genus = parent.
+- Check duplicates before creating. Always `search_classes` first.
+- Evaluate external matches yourself. `lookup_bioportal` returns candidates. You READ each label and definition, JUDGE whether it matches, EXPLAIN why. Never take the first result. See `references/external-alignment.md`.
+- Validate before export. Always.
 
-**Process:**
-- Check for duplicates before creating anything. Always call `search_classes` + `find_similar`.
-- Use genus-differentia reasoning for placement. Every class: "An X (genus) that Y (differentia)." The genus IS the parent class.
-- Read and evaluate external search results. Never blindly take the first BioPortal result. Read labels AND definitions. Reason about whether it's actually the same concept.
-- Test competency questions with SPARQL. If a CQ can't be answered, the ontology is missing something.
-- Validate before export. Structural checks, namespace hygiene — always.
+## Human Choices
 
-**Coordination:**
-- The MCP server holds state. Query it (`get_hierarchy`, `search_classes`), never rely on memory.
-- Analysis is parallel, writing is sequential. Subagents analyze (read-only). You resolve conflicts and write.
+Decided in Scope. Recorded in `design-decisions.md`. Read `references/design-choices.md`.
 
-## Human Choices (Scope Phase)
+| Choice | What changes |
+|--------|-------------|
+| Purpose (vocabulary / catalog / reasoning) | Whether to add restrictions, disjointness |
+| Variable modeling (monolithic / decomposed / instances) | How leaf concepts are structured |
+| Quality layer (single / dual / reference external) | Whether to separate phenomena from measurements |
+| Ecosystem (OBO / standalone / hybrid) | IRI style, upper ontology |
+| External alignment (import / SKOS / none) | How to connect to ENVO, CHEBI |
 
-These must be decided WITH the user before building. Read `references/design-choices.md` for the full guide with trade-offs.
+## Phases
 
-| Choice | Options | Impact |
-|--------|---------|--------|
-| **1. Purpose** | A) Controlled vocabulary B) Queryable catalog C) Reasoning engine | Determines whether to add restrictions, disjointness, defined classes |
-| **2. Consumer** | Humans / SPARQL / Reasoners / Other ontologies | Determines what to optimize for |
-| **3. Ecosystem** | OBO Foundry / Schema.org / Standalone / Hybrid | Determines IRI style, upper ontology, reuse strategy |
-| **4. Variable modeling** | A) Monolithic classes (name encodes all) B) Decomposed (classes + restrictions) C) Instances | Determines TBox/ABox split and queryability |
-| **4b. Quality layer** | A) Single hierarchy B) Dual (concept + measurement) C) Reuse external | Whether to model phenomena separately from measurements |
-| **5. External alignment** | Import / SKOS reference / Self-contained | How to connect to ENVO, CHEBI, etc. |
+### 1. Scope
+Conversation with user. Ask one question at a time from `references/design-choices.md`. Record in `design-decisions.md`. Then elicit 5-15 competency questions.
 
-Record all decisions in `design-decisions.md`. Refer to it throughout the build.
+### 2. Capture
+Add concepts. For each: understand it (genus-differentia) → check duplicates (`search_classes`) → search external (`lookup_bioportal`) → evaluate matches yourself → place in hierarchy (`get_hierarchy`, `create_class`) → add restrictions if Purpose=B/C.
 
-## The Development Process
+### 3. Model
+Design formal structure. Create properties, restrictions, disjointness, value partitions. Adapts to design choices.
 
-Six phases. You loop between them.
+### 4. Integrate
+Search `lookup_bioportal` for domain-level concepts. Read and evaluate each result. Add appropriate links (`add_annotation` with equivalentClass/seeAlso/exactMatch depending on alignment choice).
 
-### Phase 1: Scope (you + user)
+### 5. Evaluate
+`validate_ontology` → interpret warnings. `sparql_query` → test each CQ. `run_reasoner` if axioms present. Identify gaps.
 
-No subagents. Interactive conversation — one question at a time.
+### 6. Release
+Final validation. `export_owl` + `export_catalog`. Report summary.
 
-Read `references/scope-conversation.md` for the exact conversation flow. The key rules:
+## 16 Tools
 
-- Ask ONE question at a time. Don't dump all 5 choices in one message.
-- Explain with concrete examples from the user's domain when possible.
-- Offer a default recommendation with each question ("Most projects use B").
-- After all 5 questions: summarize, confirm, write `design-decisions.md`.
-- Then elicit competency questions (5-15 CQs).
-
-Also read `references/design-choices.md` for detailed trade-offs if the user asks deeper questions.
-
-### Phase 2: Capture (parallel analysis → sequential write)
-
-Add concepts. Behavior adapts based on design choices:
-
-**Single concept:** You do everything — analyze, check duplicates, search externally, evaluate, place, create.
-
-**Batch (>3 concepts):**
-1. Read current state (`get_hierarchy`, `get_stats`)
-2. Dispatch analyzer subagents (5-10 at a time, parallel, read-only — see `references/analyzer-prompt.md`)
-3. Collect analyses, detect duplicates/conflicts (`references/coordinator-guide.md`)
-4. Design hierarchy (concept-centric, present to user for confirmation)
-5. Execute writes sequentially
-
-**Choice-dependent behavior:**
-- If Purpose = A (vocabulary): create class with label + definition + parent. Done.
-- If Purpose = B (catalog): also add restrictions (unit, resolution, source, quality).
-- If Purpose = C (reasoning): also add necessary+sufficient conditions, disjointness.
-
-### Phase 3: Model (you, sequential)
-
-Design the formal structure. Adapts to choices:
-
-**Always:** Create the class hierarchy. Ensure IS-A correctness. Review balance (7±2 rule).
-
-**If Purpose = B or C:** Create object properties. Add restrictions to classes. Create value partitions for categorical dimensions.
-
-**If Variable modeling = B (decomposed):** Create dimension classes (Distance, Demographic, MeasureType) as separate classes. Link variables to dimensions via restrictions.
-
-**If Dual hierarchy chosen:** Create both the concept layer (what exists) and the measurement layer (what we record). Connect them with a property (e.g., `measuresQuality` or `isAbout`).
-
-Read `references/ontology-engineering.md`.
-
-### Phase 4: Integrate (parallel lookup → you evaluate)
-
-Connect to external ontologies. Adapts to choices:
-
-**Always:** Search BioPortal/OLS for key domain concepts. YOU read and evaluate each result.
-
-**If External alignment = Import:** Use `import_external_class` with `owl:equivalentClass`.
-**If External alignment = SKOS reference:** Use `add_annotation` with `skos:exactMatch` / `skos:closeMatch`.
-**If External alignment = Self-contained:** Note the matches in comments but don't create formal links.
-
-Read `references/external-alignment.md`.
-
-### Phase 5: Evaluate (you + tools)
-
-**Always:**
-1. `validate_ontology` — read and interpret each warning
-2. `get_hierarchy` — check concept-centric, balanced, no dataset branches
-3. `sparql_query` — test each CQ from Phase 1
-4. Identify gaps and fixes
-
-**If Purpose = B or C:** Also check restrictions completeness and property usage.
-**If Purpose = C:** Also `run_reasoner` for consistency.
-
-Read `references/evaluation-guide.md`.
-
-### Phase 6: Release (you, sequential)
-
-**Always:** Final validation, set ontology metadata (title, version), export, report summary.
-
-## Available MCP Tools
-
-**Store:** `create_class`, `get_class`, `update_class`, `remove_class`, `create_property`, `add_annotation`
-**Query:** `search_classes`, `get_hierarchy`, `get_children`, `get_ancestors`, `find_similar`, `list_properties`, `validate_ontology`, `get_stats`
-**Axioms:** `add_restriction`, `add_disjoint`, `add_import`
-**Patterns:** `create_value_partition`, `apply_pattern`
-**External:** `lookup_bioportal`, `lookup_ols`, `get_external_class`, `import_external_class`, `prefetch_xref`
-**Merge:** `propose_merge`, `execute_merge`, `diff_ontologies`, `import_batch`
-**Reason:** `run_reasoner`, `sparql_query`
-**Export:** `export_owl`, `export_catalog`, `get_provenance`
-
-## Reference Files
-
-Read as needed, not all at once:
-- `references/design-choices.md` — The 5 fundamental decisions (present to user in Scope)
-- `references/scoping-guide.md` — Competency questions, conventions
-- `references/analyzer-prompt.md` — Subagent prompt for parallel concept analysis
-- `references/coordinator-guide.md` — Conflict resolution between analyses
-- `references/external-alignment.md` — How to evaluate BioPortal/OLS results
-- `references/ontology-engineering.md` — Hierarchy design, restrictions, patterns
-- `references/evaluation-guide.md` — Reasoner, SPARQL testing, structural review
+**READ:** `get_hierarchy`, `get_class`, `search_classes`
+**EXTERNAL:** `lookup_bioportal`
+**BUILD:** `create_class`, `create_property`, `add_annotation`, `add_restriction`, `add_disjoint`, `update_class`, `remove_class`
+**VALIDATE:** `validate_ontology`, `sparql_query`, `run_reasoner`
+**EXPORT:** `export_owl`, `export_catalog`

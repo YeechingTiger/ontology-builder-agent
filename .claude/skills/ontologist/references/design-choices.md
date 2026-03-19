@@ -144,3 +144,19 @@ These decisions guide all subsequent ontology work.
 ```
 
 Then in every subsequent phase, refer back to this document when making modeling choices.
+
+---
+
+## After Design Choices: Competency Questions
+
+Ask: "What questions should this ontology answer? Give me 5-10."
+
+Good CQs are specific and testable with SPARQL:
+- "What variables measure air quality at census-tract level?"
+- "Which datasets have daily temperature data?"
+- "What chemical components make up PM2.5?"
+
+Bad CQs are vague:
+- "What is the exposome?" (not answerable by an ontology)
+
+Record CQs in the design-decisions.md. Every class and property you create should trace back to a CQ. Test each CQ with `sparql_query` during evaluation.
