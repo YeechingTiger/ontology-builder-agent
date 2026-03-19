@@ -1,0 +1,33 @@
+name: SpatialTemporalVariable
+description: >
+  A variable with spatial and temporal resolution metadata.
+  Creates a class with existential restrictions on hasSpatialResolution
+  and hasTemporalResolution.
+params:
+  variable:
+    type: label
+    required: true
+    description: Label for the new variable class
+  parent:
+    type: iri
+    required: true
+    description: IRI of the parent class
+  spatial:
+    type: iri
+    required: true
+    description: IRI of the spatial resolution class
+  temporal:
+    type: iri
+    required: true
+    description: IRI of the temporal resolution class
+creates:
+  - class: "{variable}"
+    parent: "{parent}"
+    definition: "Spatial-temporal variable {variable}"
+    restrictions:
+      - property: hasSpatialResolution
+        type: some
+        filler: "{spatial}"
+      - property: hasTemporalResolution
+        type: some
+        filler: "{temporal}"

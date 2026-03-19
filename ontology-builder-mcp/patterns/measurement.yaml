@@ -1,0 +1,32 @@
+name: Measurement
+description: >
+  A variable that measures a quality with a unit.
+  Creates a class with existential restrictions on measuresQuality and hasUnit.
+params:
+  variable:
+    type: label
+    required: true
+    description: Label for the new measurement variable class
+  quality:
+    type: iri
+    required: true
+    description: IRI of the quality being measured
+  unit:
+    type: iri
+    required: true
+    description: IRI of the unit of measurement
+  parent:
+    type: iri
+    required: true
+    description: IRI of the parent class
+creates:
+  - class: "{variable}"
+    parent: "{parent}"
+    definition: "Measurement of {variable}"
+    restrictions:
+      - property: measuresQuality
+        type: some
+        filler: "{quality}"
+      - property: hasUnit
+        type: some
+        filler: "{unit}"

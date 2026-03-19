@@ -1,0 +1,22 @@
+name: ValuePartition
+description: >
+  A closed set of categorical values represented as named individuals.
+  Creates a class and one individual per value, with owl:oneOf closure.
+params:
+  class_name:
+    type: label
+    required: true
+    description: Label for the partition class
+  values:
+    type: label_list
+    required: true
+    description: List of value labels
+  parent:
+    type: iri
+    required: false
+    description: Optional parent class IRI
+creates:
+  - class: "{class_name}"
+    parent: "{parent}"
+    closure: "owl:oneOf over all values"
+  - individuals: "one per value in {values}"

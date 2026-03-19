@@ -1,0 +1,25 @@
+name: ProvenanceAnnotated
+description: >
+  A variable with source dataset lineage.
+  Creates a class with an existential restriction on derivedFrom.
+params:
+  variable:
+    type: label
+    required: true
+    description: Label for the new variable class
+  parent:
+    type: iri
+    required: true
+    description: IRI of the parent class
+  dataset:
+    type: iri
+    required: true
+    description: IRI of the source dataset class
+creates:
+  - class: "{variable}"
+    parent: "{parent}"
+    definition: "Variable {variable} with provenance tracking"
+    restrictions:
+      - property: derivedFrom
+        type: some
+        filler: "{dataset}"
