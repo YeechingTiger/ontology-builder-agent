@@ -1,0 +1,9 @@
+data/*.sqlite3
+data/*.owl
+data/*.ttl
+data/*.rdf
+data/catalog.*
+test_data/
+__pycache__/
+*.pyc
+*.egg-info/

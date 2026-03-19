@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "Bash(pip3 install:*)",
+      "Bash(pip install:*)",
+      "WebSearch"
+    ]
+  },
+  "mcpServers": {
+    "ontology-builder": {
+      "command": "python3",
+      "args": ["server.py"],
+      "cwd": "ontology-builder-mcp"
+    }
+  }
+}
