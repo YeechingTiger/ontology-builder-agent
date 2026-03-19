@@ -1,0 +1,83 @@
+======================================================================
+Adding 'daily maximum air temperature' to the ontology
+======================================================================
+
+Timestamp: 2026-03-18T23:41:22.013942
+
+Step 1: Bootstrapping base ontology structure
+--------------------------------------------------
+  Created: ExposomeVariable > NaturalEnvironmentVariable > ClimateVariable, AirQualityVariable
+  Created: SpatialResolution partition: CensusTract, Grid800m, Grid1km, Grid4km
+  Created: TemporalResolution partition: Daily, Monthly, Annual
+  Created: Dataset class
+  Created: Properties: measuresQuality, hasUnit, hasSpatialResolution, hasTemporalResolution, derivedFrom
+
+Step 2: Adding supporting classes for temperature concept
+--------------------------------------------------
+  Created: TemperatureVariable (child of ClimateVariable)
+    Rationale: Groups all temperature measurements (Tmax, Tmin, Tmean)
+  Created: DegreesCelsius (unit for temperature measurements)
+  Created: PRISMDataset (child of Dataset, source=https://prism.oregonstate.edu/)
+  Created: AirTemperatureQuality (quality/phenomenon being measured)
+    Cross-referenced to ENVO:air_temperature (http://purl.obolibrary.org/obo/ENVO_01001581)
+
+Step 3: Creating DailyMaximumAirTemperature
+--------------------------------------------------
+  Created: DailyMaximumAirTemperature
+  Hierarchy: ExposomeVariable > NaturalEnvironmentVariable > ClimateVariable > TemperatureVariable > DailyMaximumAirTemperature
+
+Step 4: Adding OWL restrictions to DailyMaximumAirTemperature
+--------------------------------------------------
+  + measuresQuality some AirTemperatureQuality
+  + hasUnit some DegreesCelsius
+  + hasSpatialResolution some Grid800m
+  + hasTemporalResolution some Daily
+  + derivedFrom some PRISMDataset
+
+Step 5: Validation
+--------------------------------------------------
+  [PASS] rdfs:label
+  [PASS] skos:definition
+  [PASS] dcterms:created
+  [PASS] dcterms:source
+  [PASS] spaceo:originalName
+  [PASS] skos:altLabel
+  [PASS] OWL restrictions (5)
+
+  Validation result: ALL CHECKS PASSED
+
+======================================================================
+SUMMARY
+======================================================================
+
+CONCEPT ADDED: DailyMaximumAirTemperature
+
+HIERARCHY:
+  ExposomeVariable
+  └─ NaturalEnvironmentVariable
+     └─ ClimateVariable
+        └─ TemperatureVariable           [NEW — intermediate group]
+           └─ DailyMaximumAirTemperature [NEW — leaf concept]
+
+ANNOTATIONS:
+  rdfs:label           = "DailyMaximumAirTemperature"
+  skos:definition      = "A climate measurement variable recording the maximum ambient air temperature observed within a calendar day at a given grid location, derived from the PRISM gridded climate dataset at 800-meter spatial resolution. Reported in degrees Celsius."
+  skos:altLabel        = ['Tmax', 'daily Tmax', 'maximum daily temperature', 'daily maximum temperature']
+  dcterms:source       = "https://prism.oregonstate.edu/"
+  dcterms:created      = "2026-03-19T03:41:22Z"
+  spaceo:originalName  = "tmax"
+  spaceo:confidence    = "0.95"
+  spaceo:approvalMethod= "manual"
+
+OWL RESTRICTIONS:
+  spaceo.measuresQuality.some(spaceo.AirTemperatureQuality)
+  spaceo.hasUnit.some(spaceo.DegreesCelsius)
+  spaceo.hasSpatialResolution.some(spaceo.Grid800m)
+  spaceo.hasTemporalResolution.some(spaceo.Daily)
+  spaceo.derivedFrom.some(spaceo.PRISMDataset)
+
+TOTAL CLASSES IN ONTOLOGY:
+  22 classes
+
+Ontology IRI: http://spacescans.org/ontology/spaceo#
+

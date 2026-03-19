@@ -1,0 +1,244 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix spaceo: <http://spacescans.org/ontology/spaceo#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:source a owl:AnnotationProperty .
+
+<http://spacescans.org/ontology/spaceo> a owl:Ontology ;
+    dcterms:description "Unified ontology of exposome variables from heterogeneous data dictionaries" ;
+    dcterms:title "SpacEO Exposome Ontology" ;
+    owl:versionInfo "0.1.0" .
+
+spaceo:PM25_Ammonium a owl:Class ;
+    rdfs:label "PM25_Ammonium"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    dcterms:source "ACAG_V5"^^xsd:string ;
+    spaceo:spaceo_originalName "pm25_ammonium"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty spaceo:measuresQuality ;
+            owl:someValuesFrom spaceo:Ammonium ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasTemporalResolution ;
+            owl:someValuesFrom spaceo:Annual ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasUnit ;
+            owl:someValuesFrom spaceo:MicrogramPerCubicMeter ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasSpatialResolution ;
+            owl:someValuesFrom spaceo:Grid1km ],
+        spaceo:ParticulateMatterVariable ;
+    skos:definition "Ammonium fraction of PM₂.₅ (μg/m³), neutralising acidic sulfate and nitrate aerosols, annual average, 1-km grid (ACAG V5)."^^xsd:string .
+
+spaceo:PM25_Nitrate a owl:Class ;
+    rdfs:label "PM25_Nitrate"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    dcterms:source "ACAG_V5"^^xsd:string ;
+    spaceo:spaceo_originalName "pm25_nitrate"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty spaceo:measuresQuality ;
+            owl:someValuesFrom spaceo:Nitrate ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasSpatialResolution ;
+            owl:someValuesFrom spaceo:Grid1km ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasTemporalResolution ;
+            owl:someValuesFrom spaceo:Annual ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasUnit ;
+            owl:someValuesFrom spaceo:MicrogramPerCubicMeter ],
+        spaceo:ParticulateMatterVariable ;
+    skos:definition "Nitrate fraction of PM₂.₅ (μg/m³), representing secondary aerosol formed from NOₓ oxidation, annual average, 1-km grid (ACAG V5)."^^xsd:string .
+
+spaceo:PM25_Sulfate a owl:Class ;
+    rdfs:label "PM25_Sulfate"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    dcterms:source "ACAG_V5"^^xsd:string ;
+    spaceo:spaceo_originalName "pm25_sulfate"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty spaceo:hasUnit ;
+            owl:someValuesFrom spaceo:MicrogramPerCubicMeter ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:measuresQuality ;
+            owl:someValuesFrom spaceo:Sulfate ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasTemporalResolution ;
+            owl:someValuesFrom spaceo:Annual ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasSpatialResolution ;
+            owl:someValuesFrom spaceo:Grid1km ],
+        spaceo:ParticulateMatterVariable ;
+    skos:definition "Sulfate fraction of PM₂.₅ (μg/m³), representing secondary aerosol formed from SO₂ oxidation, annual average, 1-km grid (ACAG V5)."^^xsd:string .
+
+spaceo:PM25_Total a owl:Class ;
+    rdfs:label "PM25_Total"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    dcterms:source "ACAG_V5"^^xsd:string ;
+    spaceo:spaceo_originalName "pm25"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty spaceo:hasSpatialResolution ;
+            owl:someValuesFrom spaceo:Grid1km ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasTemporalResolution ;
+            owl:someValuesFrom spaceo:Annual ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasUnit ;
+            owl:someValuesFrom spaceo:MicrogramPerCubicMeter ],
+        spaceo:ParticulateMatterVariable ;
+    skos:definition "Total PM₂.₅ mass concentration (μg/m³) — sum of all chemical components, annual average, 1-km grid (ACAG V5)."^^xsd:string .
+
+spaceo:Tmax a owl:Class ;
+    rdfs:label "Tmax"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    dcterms:source "PRISM"^^xsd:string ;
+    spaceo:spaceo_originalName "tmax"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty spaceo:hasUnit ;
+            owl:someValuesFrom spaceo:DegreesCelsius ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasTemporalResolution ;
+            owl:someValuesFrom spaceo:Daily ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasSpatialResolution ;
+            owl:someValuesFrom spaceo:Grid800m ],
+        spaceo:TemperatureVariable ;
+    skos:definition "Daily maximum near-surface air temperature (°C), derived from PRISM 800-m gridded climate data."^^xsd:string .
+
+spaceo:Tmin a owl:Class ;
+    rdfs:label "Tmin"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    dcterms:source "PRISM"^^xsd:string ;
+    spaceo:spaceo_originalName "tmin"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty spaceo:hasUnit ;
+            owl:someValuesFrom spaceo:DegreesCelsius ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasTemporalResolution ;
+            owl:someValuesFrom spaceo:Daily ],
+        [ a owl:Restriction ;
+            owl:onProperty spaceo:hasSpatialResolution ;
+            owl:someValuesFrom spaceo:Grid800m ],
+        spaceo:TemperatureVariable ;
+    skos:definition "Daily minimum near-surface air temperature (°C), derived from PRISM 800-m gridded climate data."^^xsd:string .
+
+spaceo:spaceo_approvalMethod a owl:AnnotationProperty .
+
+spaceo:spaceo_confidence a owl:AnnotationProperty .
+
+spaceo:spaceo_originalName a owl:AnnotationProperty .
+
+spaceo:spaceo_spatialResolution a owl:AnnotationProperty .
+
+spaceo:spaceo_temporalResolution a owl:AnnotationProperty .
+
+skos:altLabel a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .
+
+spaceo:Ammonium a owl:Class ;
+    rdfs:label "Ammonium"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf owl:Thing ;
+    skos:definition "Ammonium ion (NH₄⁺), a secondary inorganic aerosol constituent of PM₂.₅."^^xsd:string .
+
+spaceo:ClimateVariable a owl:Class ;
+    rdfs:label "ClimateVariable"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf spaceo:NaturalEnvironmentVariable ;
+    owl:disjointWith spaceo:AirQualityVariable ;
+    skos:definition "A natural environment variable that characterises meteorological or climatological conditions such as temperature, precipitation, or humidity."^^xsd:string .
+
+spaceo:Nitrate a owl:Class ;
+    rdfs:label "Nitrate"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf owl:Thing ;
+    skos:definition "Nitrate ion (NO₃⁻), a secondary inorganic aerosol constituent of PM₂.₅."^^xsd:string .
+
+spaceo:Sulfate a owl:Class ;
+    rdfs:label "Sulfate"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf owl:Thing ;
+    skos:definition "Sulfate ion (SO₄²⁻), a secondary inorganic aerosol constituent of PM₂.₅."^^xsd:string .
+
+spaceo:Daily a owl:Class ;
+    rdfs:label "Daily"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf owl:Thing ;
+    skos:definition "Temporal resolution of one calendar day."^^xsd:string .
+
+spaceo:DegreesCelsius a owl:Class ;
+    rdfs:label "DegreesCelsius"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf owl:Thing ;
+    skos:definition "Unit of temperature: degrees Celsius (°C)."^^xsd:string .
+
+spaceo:Grid800m a owl:Class ;
+    rdfs:label "Grid800m"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf owl:Thing ;
+    skos:definition "Spatial resolution of 800 × 800 metre grid cells."^^xsd:string .
+
+spaceo:NaturalEnvironmentVariable a owl:Class ;
+    rdfs:label "NaturalEnvironmentVariable"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf spaceo:ExposomeVariable ;
+    skos:definition "An exposome variable that measures a characteristic of the natural (non-built) environment, including climate, air quality, and land surface."^^xsd:string .
+
+spaceo:TemperatureVariable a owl:Class ;
+    rdfs:label "TemperatureVariable"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf spaceo:ClimateVariable ;
+    skos:definition "A climate variable that records air or surface temperature at a specified temporal aggregation (e.g., daily maximum, daily minimum)."^^xsd:string .
+
+spaceo:AirQualityVariable a owl:Class ;
+    rdfs:label "AirQualityVariable"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf spaceo:NaturalEnvironmentVariable ;
+    skos:definition "A natural environment variable that quantifies the concentration or composition of airborne pollutants or particulate matter at a given location and time."^^xsd:string .
+
+spaceo:measuresQuality a owl:ObjectProperty ;
+    rdfs:domain spaceo:AirQualityVariable .
+
+spaceo:Annual a owl:Class ;
+    rdfs:label "Annual"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf owl:Thing ;
+    skos:definition "Temporal resolution of one calendar year (annual average or sum)."^^xsd:string .
+
+spaceo:ExposomeVariable a owl:Class ;
+    rdfs:label "ExposomeVariable"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf owl:Thing ;
+    skos:definition "A variable that quantifies an aspect of the exposome — the totality of environmental exposures experienced by an individual over the lifecourse."^^xsd:string .
+
+spaceo:Grid1km a owl:Class ;
+    rdfs:label "Grid1km"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf owl:Thing ;
+    skos:definition "Spatial resolution of 1 × 1 kilometre grid cells."^^xsd:string .
+
+spaceo:MicrogramPerCubicMeter a owl:Class ;
+    rdfs:label "MicrogramPerCubicMeter"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf owl:Thing ;
+    skos:definition "Unit of mass concentration: micrograms per cubic metre (μg/m³)."^^xsd:string .
+
+spaceo:ParticulateMatterVariable a owl:Class ;
+    rdfs:label "ParticulateMatterVariable"^^xsd:string ;
+    dcterms:created "2026-03-19T03:42:16+00:00"^^xsd:dateTime ;
+    rdfs:subClassOf spaceo:AirQualityVariable ;
+    skos:definition "An air quality variable that measures the mass concentration of airborne particulate matter with aerodynamic diameter ≤ 2.5 μm (PM₂.₅), expressed in μg/m³."^^xsd:string .
+
+spaceo:hasSpatialResolution a owl:ObjectProperty ;
+    rdfs:domain spaceo:ExposomeVariable .
+
+spaceo:hasTemporalResolution a owl:ObjectProperty ;
+    rdfs:domain spaceo:ExposomeVariable .
+
+spaceo:hasUnit a owl:ObjectProperty ;
+    rdfs:domain spaceo:ExposomeVariable .
+
