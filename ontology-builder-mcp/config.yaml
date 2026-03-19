@@ -1,0 +1,10 @@
+namespace: "http://spacescans.org/ontology/spaceo#"
+bioportal_api_key: ""  # Set via environment variable BIOPORTAL_API_KEY
+bioportal_base_url: "https://data.bioontology.org"
+ols_base_url: "https://www.ebi.ac.uk/ols4/api"
+cache_ttl_days: 7
+target_ontologies:
+  - "ExO"
+  - "ENVO"
+  - "CHEBI"
+  - "HHEAR"
