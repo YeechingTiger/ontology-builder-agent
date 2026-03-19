@@ -39,7 +39,7 @@ class ToolResponse(BaseModel):
 
 class ToolError(BaseModel):
     """Error detail for failed tool calls."""
-    code: str = Field(..., pattern="^(NOT_FOUND|DUPLICATE|VALIDATION_ERROR|EXTERNAL_API_ERROR|PERSISTENCE_ERROR)$")
+    code: str = Field(..., pattern="^(NOT_FOUND|DUPLICATE|VALIDATION_ERROR|EXTERNAL_API_ERROR|PERSISTENCE_ERROR|REASONER_ERROR|SPARQL_ERROR|PATTERN_ERROR)$")
     message: str
 
 

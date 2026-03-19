@@ -48,3 +48,26 @@ def test_server_has_merge_and_provenance_tools(server):
     assert "diff_ontologies" in tool_names
     assert "import_batch" in tool_names
     assert "get_provenance" in tool_names
+
+
+def test_server_has_axiom_tools(server):
+    tool_names = _tool_names(server)
+    assert "add_restriction" in tool_names
+    assert "add_disjoint" in tool_names
+    assert "add_import" in tool_names
+
+
+def test_server_has_pattern_tools(server):
+    tool_names = _tool_names(server)
+    assert "create_value_partition" in tool_names
+    assert "apply_pattern" in tool_names
+
+
+def test_server_has_reasoner_tool(server):
+    tool_names = _tool_names(server)
+    assert "run_reasoner" in tool_names
+
+
+def test_server_has_sparql_tool(server):
+    tool_names = _tool_names(server)
+    assert "sparql_query" in tool_names

@@ -10,6 +10,10 @@ from engine.query import QueryEngine
 from engine.export import ExportEngine
 from engine.merge import MergeEngine
 from engine.xref import XrefEngine
+from engine.axiom import AxiomEngine
+from engine.reasoner import ReasonerEngine
+from engine.sparql import SparqlEngine
+from engine.pattern import PatternEngine
 from models.schemas import ToolResponse, ToolError
 
 
@@ -29,6 +33,10 @@ def create_server(onto=None) -> FastMCP:
     store = OntologyStore(onto)
     query = QueryEngine(onto, store)
     export = ExportEngine(onto, store)
+    axiom = AxiomEngine(onto, store)
+    reasoner = ReasonerEngine(onto)
+    sparql_engine = SparqlEngine(onto)
+    pattern = PatternEngine(onto, store, axiom)
 
     # --- Store tools ---
 
@@ -137,6 +145,94 @@ def create_server(onto=None) -> FastMCP:
         """Return ontology statistics: class count, depth, sources, properties."""
         stats = query.get_stats()
         return ToolResponse(success=True, data=stats).model_dump_json()
+
+    # --- Axiom tools ---
+
+    @mcp.tool()
+    def add_restriction(class_iri: str, property_label: str, restriction_type: str, filler_iri: str, cardinality: int = -1) -> str:
+        """Add an OWL restriction to a class. restriction_type: some, all, exact, min, max."""
+        card = cardinality if cardinality >= 0 else None
+        ok = axiom.add_restriction(
+            class_iri=class_iri,
+            property_label=property_label,
+            restriction_type=restriction_type,
+            filler_iri_or_value=filler_iri,
+            cardinality=card,
+        )
+        if not ok:
+            return ToolResponse(success=False, error=ToolError(code="NOT_FOUND", message="Class, property, or filler not found")).model_dump_json()
+        return ToolResponse(success=True, data={"class_iri": class_iri, "restriction_type": restriction_type}).model_dump_json()
+
+    @mcp.tool()
+    def add_disjoint(class_iris: str) -> str:
+        """Declare a set of sibling classes as mutually disjoint. class_iris is a JSON array of IRIs."""
+        try:
+            iris = json.loads(class_iris)
+        except ValueError as e:
+            return ToolResponse(success=False, error=ToolError(code="VALIDATION_ERROR", message=f"Invalid JSON: {e}")).model_dump_json()
+        ok = axiom.add_disjoint(iris)
+        if not ok:
+            return ToolResponse(success=False, error=ToolError(code="NOT_FOUND", message="One or more classes not found")).model_dump_json()
+        return ToolResponse(success=True, data={"disjoint_classes": iris}).model_dump_json()
+
+    @mcp.tool()
+    def add_import(ontology_iri: str) -> str:
+        """Add owl:imports declaration to the ontology header."""
+        ok = axiom.add_import(ontology_iri)
+        if not ok:
+            return ToolResponse(success=False, error=ToolError(code="VALIDATION_ERROR", message="Failed to add import")).model_dump_json()
+        return ToolResponse(success=True, data={"imported": ontology_iri}).model_dump_json()
+
+    # --- Pattern tools ---
+
+    @mcp.tool()
+    def create_value_partition(class_label: str, values: str, parent_iri: str = "") -> str:
+        """Create a closed set of named individuals (value partition). values is a JSON array of labels."""
+        try:
+            val_list = json.loads(values)
+        except ValueError as e:
+            return ToolResponse(success=False, error=ToolError(code="VALIDATION_ERROR", message=f"Invalid JSON: {e}")).model_dump_json()
+        result = pattern.create_value_partition(
+            class_label=class_label,
+            values=val_list,
+            parent_iri=parent_iri or None,
+        )
+        return ToolResponse(success=True, data=result).model_dump_json()
+
+    @mcp.tool()
+    def apply_pattern(pattern_name: str, variables: str) -> str:
+        """Instantiate a design pattern template. variables is a JSON object mapping template vars to values."""
+        try:
+            var_dict = json.loads(variables)
+        except ValueError as e:
+            return ToolResponse(success=False, error=ToolError(code="VALIDATION_ERROR", message=f"Invalid JSON: {e}")).model_dump_json()
+        result = pattern.apply_pattern(pattern_name, var_dict)
+        if result is None:
+            return ToolResponse(success=False, error=ToolError(code="PATTERN_ERROR", message=f"Pattern '{pattern_name}' not found")).model_dump_json()
+        if result == []:
+            return ToolResponse(success=False, error=ToolError(code="PATTERN_ERROR", message="Missing required pattern variables")).model_dump_json()
+        return ToolResponse(success=True, data={"created_iris": result}).model_dump_json()
+
+    # --- Reasoner tool ---
+
+    @mcp.tool()
+    def run_reasoner(infer_property_values: bool = True) -> str:
+        """Run HermiT DL reasoner. Returns consistency report with unsatisfiable classes."""
+        result = reasoner.run(infer_property_values=infer_property_values)
+        if "error" in result:
+            return ToolResponse(success=False, error=ToolError(code="REASONER_ERROR", message=result["error"])).model_dump_json()
+        return ToolResponse(success=True, data=result).model_dump_json()
+
+    # --- SPARQL tool ---
+
+    @mcp.tool()
+    def sparql_query(query: str, format: str = "json") -> str:
+        """Execute SPARQL SELECT/ASK against the ontology. Pre-bound prefixes: spaceo, skos, dcterms, owl, rdfs, rdf."""
+        try:
+            result = sparql_engine.query(query, format)
+            return ToolResponse(success=True, data=result).model_dump_json()
+        except Exception as e:
+            return ToolResponse(success=False, error=ToolError(code="SPARQL_ERROR", message=str(e))).model_dump_json()
 
     # --- Export tools ---
 
