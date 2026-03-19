@@ -206,6 +206,70 @@ def create_server(onto=None) -> FastMCP:
         }
         return ToolResponse(success=True, data=provenance).model_dump_json()
 
+    # --- External Cross-Reference tools ---
+    import yaml as yaml_lib
+    config_path = os.path.join(os.path.dirname(__file__), "config.yaml")
+    config = {}
+    if os.path.exists(config_path):
+        with open(config_path) as f:
+            config = yaml_lib.safe_load(f)
+
+    from engine.xref import XrefEngine
+    xref = XrefEngine(
+        bioportal_api_key=config.get("bioportal_api_key", ""),
+        bioportal_base_url=config.get("bioportal_base_url", "https://data.bioontology.org"),
+        ols_base_url=config.get("ols_base_url", "https://www.ebi.ac.uk/ols4/api"),
+        cache_ttl_days=config.get("cache_ttl_days", 7),
+    )
+
+    @mcp.tool()
+    def lookup_bioportal(query_text: str, ontologies: str = "", limit: int = 10) -> str:
+        """Search BioPortal for matching ontology classes."""
+        onto_list = [o.strip() for o in ontologies.split(",") if o.strip()] if ontologies else None
+        results = xref.lookup_bioportal(query_text, onto_list, limit)
+        return ToolResponse(success=True, data=results).model_dump_json()
+
+    @mcp.tool()
+    def lookup_ols(query_text: str, ontologies: str = "", limit: int = 10) -> str:
+        """Search OLS4 for matching ontology classes."""
+        onto_list = [o.strip() for o in ontologies.split(",") if o.strip()] if ontologies else None
+        results = xref.lookup_ols(query_text, onto_list, limit)
+        return ToolResponse(success=True, data=results).model_dump_json()
+
+    @mcp.tool()
+    def get_external_class(iri: str, source: str = "bioportal") -> str:
+        """Fetch full details of an external ontology class by IRI."""
+        result = xref.get_external_class(iri, source)
+        if result is None:
+            return ToolResponse(success=False, error=ToolError(code="NOT_FOUND", message="External class not found")).model_dump_json()
+        return ToolResponse(success=True, data=result).model_dump_json()
+
+    @mcp.tool()
+    def import_external_class(iri: str, source: str = "bioportal", parent_iri: str = "", link_type: str = "equivalent", annotations: str = "{}") -> str:
+        """Import an external class into the local ontology."""
+        ext = xref.get_external_class(iri, source)
+        if ext is None:
+            return ToolResponse(success=False, error=ToolError(code="EXTERNAL_API_ERROR", message="Could not fetch external class")).model_dump_json()
+        annots = json.loads(annotations) if annotations else {}
+        local_iri = store.create_class(label=ext["label"], definition=ext.get("definition", ""),
+                                        parent_iri=parent_iri or None, source=ext.get("source_ontology", source),
+                                        original_name=ext["label"], annotations=annots)
+        if local_iri is None:
+            return ToolResponse(success=False, error=ToolError(code="DUPLICATE", message=f"Class '{ext['label']}' already exists")).model_dump_json()
+        if link_type == "equivalent":
+            store.add_equivalence(local_iri, iri)
+        else:
+            store.add_see_also(local_iri, iri)
+        return ToolResponse(success=True, data={"iri": local_iri, "external_iri": iri, "link_type": link_type}).model_dump_json()
+
+    @mcp.tool()
+    def prefetch_xref(labels: str, ontologies: str = "") -> str:
+        """Batch pre-fetch BioPortal results for all labels (comma-separated)."""
+        label_list = [l.strip() for l in labels.split(",") if l.strip()]
+        onto_list = [o.strip() for o in ontologies.split(",") if o.strip()] if ontologies else None
+        count = xref.prefetch(label_list, onto_list)
+        return ToolResponse(success=True, data={"cached_results": count, "labels_processed": len(label_list)}).model_dump_json()
+
     return mcp
 
 
