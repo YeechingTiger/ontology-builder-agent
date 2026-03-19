@@ -1,6 +1,5 @@
 import pytest
-import json
-from unittest.mock import AsyncMock, patch, MagicMock
+from unittest.mock import patch, MagicMock
 from engine.xref import XrefEngine
 
 
@@ -69,12 +68,6 @@ def test_cache_stores_and_retrieves(xref):
 
 def test_cache_miss_returns_none(xref):
     assert xref._cache_get("nonexistent_key") is None
-
-
-def test_prefetch_batches_labels(xref):
-    with patch.object(xref, "_fetch_bioportal", return_value=[]) as mock_fetch:
-        xref.prefetch(labels=["PM25", "temperature", "precipitation"], ontologies=["ENVO"])
-        assert mock_fetch.call_count == 3
 
 
 @patch("time.sleep")

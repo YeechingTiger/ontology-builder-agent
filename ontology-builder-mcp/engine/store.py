@@ -109,7 +109,7 @@ class OntologyStore:
         return True
 
     def get_class(self, iri=None, label=None):
-        """Retrieve class details by IRI or label."""
+        """Retrieve class details by IRI or label, including OWL restrictions."""
         cls = None
         if iri:
             cls = self.onto[self._local_name(iri)]
@@ -143,12 +143,37 @@ class OntologyStore:
         if equiv:
             annots["owl:equivalentClass"] = equiv
 
+        # Extract OWL restrictions (someValuesFrom, allValuesFrom, cardinality, etc.)
+        restrictions = []
+        for superclass in cls.is_a:
+            if hasattr(superclass, "property") and hasattr(superclass, "type"):
+                rest = {}
+                prop = superclass.property
+                rest["property"] = prop.label[0] if prop.label else prop.name
+                rest["property_iri"] = prop.iri
+                # Determine restriction type and filler
+                rtype = superclass.type
+                # owlready2 restriction type constants:
+                # 24=some, 25=only, 26=exactly, 27=min, 28=max
+                type_map = {24: "some", 25: "only", 26: "exactly", 27: "min", 28: "max"}
+                rest["restriction_type"] = type_map.get(rtype, str(rtype))
+                filler = superclass.value
+                if hasattr(filler, "iri"):
+                    rest["filler"] = filler.label[0] if hasattr(filler, "label") and filler.label else filler.name
+                    rest["filler_iri"] = filler.iri
+                else:
+                    rest["filler"] = str(filler)
+                if rtype in (26, 27, 28):
+                    rest["cardinality"] = superclass.cardinality
+                restrictions.append(rest)
+
         return {
             "iri": cls.iri,
             "label": cls.label[0] if cls.label else None,
             "definition": cls.skos_definition[0] if hasattr(cls, "skos_definition") and cls.skos_definition else None,
             "parent_iri": parent_iri,
             "annotations": annots,
+            "restrictions": restrictions,
         }
 
     def update_class(self, iri, fields_to_update):

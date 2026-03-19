@@ -12,10 +12,7 @@ class QueryEngine:
         self.store = store
 
     def search_classes(self, query, match_type="fuzzy", limit=10):
-        """Search classes by label/definition. match_type: exact, fuzzy, semantic."""
-        if match_type == "semantic":
-            match_type = "fuzzy"
-
+        """Search classes by label/definition. match_type: exact, fuzzy."""
         results = []
         query_lower = query.lower()
         query_tokens = self._tokenize(query_lower)
@@ -26,7 +23,7 @@ class QueryEngine:
 
             if match_type == "exact":
                 if label.lower() == query_lower:
-                    results.append({"label": label, "iri": cls.iri, "score": 1.0})
+                    results.append({"label": label, "iri": cls.iri, "definition": definition, "score": 1.0})
             else:
                 label_tokens = self._tokenize(label.lower())
                 def_tokens = self._tokenize(definition.lower())
@@ -34,7 +31,7 @@ class QueryEngine:
                 def_score = self._jaccard(query_tokens, def_tokens)
                 combined = 0.7 * label_score + 0.3 * def_score
                 if combined > 0.1:
-                    results.append({"label": label, "iri": cls.iri, "score": combined})
+                    results.append({"label": label, "iri": cls.iri, "definition": definition, "score": combined})
 
         results.sort(key=lambda r: r["score"], reverse=True)
         return results[:limit]
