@@ -1,0 +1,98 @@
+# Exposome Domain Configuration
+# This file configures the exposome-specific layer on top of the core ontologist agent.
+
+namespace: "http://spacescans.org/ontology/spaceo#"
+ontology_label: "SpacEO Exposome Ontology"
+version: "0.2.0"
+
+upper_ontology:
+  iri: "http://purl.obolibrary.org/obo/bfo.owl"
+  label: "Basic Formal Ontology (BFO)"
+
+target_ontologies:
+  - id: ENVO
+    iri: "http://purl.obolibrary.org/obo/envo.owl"
+    label: "Environment Ontology"
+    use: "Environmental context, biomes, habitats"
+  - id: CHEBI
+    iri: "http://purl.obolibrary.org/obo/chebi.owl"
+    label: "Chemical Entities of Biological Interest"
+    use: "Chemical substances, pollutants"
+  - id: EFO
+    iri: "http://www.ebi.ac.uk/efo/efo.owl"
+    label: "Experimental Factor Ontology"
+    use: "Experimental variables, measurements"
+  - id: PATO
+    iri: "http://purl.obolibrary.org/obo/pato.owl"
+    label: "Phenotype And Trait Ontology"
+    use: "Qualities, measurements"
+  - id: UO
+    iri: "http://purl.obolibrary.org/obo/uo.owl"
+    label: "Units of Measurement Ontology"
+    use: "Measurement units"
+  - id: ExO
+    iri: "http://purl.obolibrary.org/obo/exo.owl"
+    label: "Exposure Ontology"
+    use: "Exposure events, stressors"
+
+naming_conventions:
+  class_style: CamelCase
+  property_style: lowerCamelCase
+  individual_style: CamelCase
+  examples:
+    class: "AirQualityIndex, ParticulateMatter25"
+    property: "hasUnit, measuresQuality, derivedFrom"
+    individual: "MicrogramsPerCubicMeter, CensusTract"
+
+annotation_requirements:
+  required:
+    - "rdfs:label"
+    - "skos:definition"
+    - "dcterms:created"
+  recommended:
+    - "dcterms:source"
+    - "spaceo:originalName"
+    - "spaceo:confidence"
+    - "spaceo:approvalMethod"
+    - "spaceo:spatialResolution"
+    - "spaceo:temporalResolution"
+
+spatial_resolutions:
+  - point
+  - grid_250m
+  - grid_500m
+  - grid_800m
+  - grid_1km
+  - grid_4km
+  - census_block_group
+  - census_tract
+  - zcta5
+  - county
+  - state
+  - national
+  - global
+
+temporal_resolutions:
+  - sub_daily
+  - daily
+  - biweekly
+  - monthly
+  - annual
+  - multi_year
+  - static
+
+top_level_categories:
+  - label: AirQuality
+    definition: "Variables related to ambient air quality and atmospheric pollutants"
+  - label: WaterQuality
+    definition: "Variables related to water contamination and quality"
+  - label: LandUse
+    definition: "Variables related to land use, land cover, and built environment"
+  - label: Climate
+    definition: "Variables related to temperature, precipitation, and climate patterns"
+  - label: SocialEnvironment
+    definition: "Variables related to social determinants and neighborhood characteristics"
+  - label: Noise
+    definition: "Variables related to noise exposure and acoustic environment"
+  - label: GreenSpace
+    definition: "Variables related to vegetation, parks, and natural environment"
