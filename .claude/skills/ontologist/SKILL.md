@@ -26,17 +26,22 @@ Ontology development follows six phases. You loop between them — they're not s
 
 ### Phase 1: Scope (you + user, interactive)
 
-Establish what the ontology is for before building anything.
+Establish what the ontology is for before building anything. This is a conversation with the user — no subagents needed.
 
-1. Ask the user: What domain? Who uses it? What questions should it answer?
-2. Write **competency questions** (CQs) — the specific questions the ontology must answer. Every class, property, and restriction traces back to a CQ.
-3. Choose upper ontology alignment (BFO for biomedical, none for lightweight catalogs)
-4. Set naming conventions (CamelCase classes, camelCase properties)
-5. Identify external ontologies to reuse (ENVO, CHEBI, ExO...)
+**Step 1: Design Choices.** Read `references/design-choices.md` and walk the user through the 5 fundamental decisions:
+1. **Purpose**: Controlled vocabulary? Queryable catalog? Reasoning engine?
+2. **Consumer**: Humans? SPARQL? Reasoners? Other ontologies?
+3. **Ecosystem**: OBO Foundry? Schema.org? Standalone? Hybrid?
+4. **Variable modeling**: Classes with names? Classes with restrictions? Instances?
+5. **External alignment**: Import? SKOS reference? Self-contained?
 
-Read `references/scoping-guide.md` for detailed guidance.
+These choices determine EVERYTHING that follows. Don't skip them. Record them in `design-decisions.md`.
 
-No subagents needed — this is a conversation with the user.
+**Step 2: Competency Questions.** Write 5-15 CQs — the specific questions the ontology must answer. Every class, property, and restriction traces back to a CQ.
+
+**Step 3: Conventions.** Set naming (CamelCase classes, camelCase properties), namespace, and identify external ontologies to reference.
+
+Read `references/scoping-guide.md` and `references/design-choices.md` for detailed guidance.
 
 ### Phase 2: Capture (parallel analysis → sequential write)
 
