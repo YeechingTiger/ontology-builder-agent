@@ -165,6 +165,105 @@ class XrefEngine:
             time.sleep(0.07)
         return cached_count
 
+    def evaluate_match(
+        self,
+        query_label: str,
+        query_definition: str,
+        candidate: dict,
+    ) -> dict:
+        """Evaluate how well a BioPortal/OLS result matches a query concept.
+
+        Returns a scored evaluation:
+          - label_score: Jaccard similarity on label tokens (0-1)
+          - definition_score: Jaccard similarity on definition tokens (0-1)
+          - combined_score: weighted combination (0-1)
+          - match_type: "exact", "strong", "moderate", "weak", "no_match"
+          - reason: human-readable explanation of the score
+
+        A match is only trustworthy if:
+          1. The label is similar (not just a substring of a broader concept)
+          2. The definition describes the same kind of thing
+          3. The combined score exceeds a threshold
+        """
+        import re
+
+        def tokenize(text):
+            text = re.sub(r"([a-z])([A-Z])", r"\1 \2", text)
+            tokens = re.split(r"[^a-zA-Z0-9]+", text.lower())
+            return {t for t in tokens if t and len(t) > 1}
+
+        def jaccard(a, b):
+            if not a or not b:
+                return 0.0
+            return len(a & b) / len(a | b)
+
+        query_label_tokens = tokenize(query_label)
+        query_def_tokens = tokenize(query_definition)
+
+        cand_label = candidate.get("label", "")
+        cand_def = candidate.get("definition", "")
+        cand_label_tokens = tokenize(cand_label)
+        cand_def_tokens = tokenize(cand_def)
+
+        label_score = jaccard(query_label_tokens, cand_label_tokens)
+        def_score = jaccard(query_def_tokens, cand_def_tokens)
+        combined = 0.6 * label_score + 0.4 * def_score
+
+        # Check for over-generalization: if the candidate label is much shorter
+        # than the query, it's likely a broader concept (e.g., "pressure" for "vapor pressure deficit")
+        specificity_ratio = len(cand_label_tokens) / max(len(query_label_tokens), 1)
+        if specificity_ratio < 0.5 and label_score < 0.8:
+            combined *= 0.5  # Penalize overly broad matches
+            reason = f"Candidate '{cand_label}' is more general than query '{query_label}'"
+        elif label_score > 0.8 and def_score > 0.3:
+            reason = f"Strong label match ({label_score:.2f}) with compatible definition"
+        elif label_score > 0.5:
+            reason = f"Partial label match ({label_score:.2f}), definition similarity {def_score:.2f}"
+        elif def_score > 0.5:
+            reason = f"Weak label match but definition overlap ({def_score:.2f})"
+        else:
+            reason = f"Low similarity: label={label_score:.2f}, definition={def_score:.2f}"
+
+        # Classify match type
+        if combined >= 0.7:
+            match_type = "exact"
+        elif combined >= 0.5:
+            match_type = "strong"
+        elif combined >= 0.3:
+            match_type = "moderate"
+        elif combined >= 0.15:
+            match_type = "weak"
+        else:
+            match_type = "no_match"
+
+        return {
+            "label_score": round(label_score, 3),
+            "definition_score": round(def_score, 3),
+            "combined_score": round(combined, 3),
+            "specificity_ratio": round(specificity_ratio, 2),
+            "match_type": match_type,
+            "reason": reason,
+            "candidate_label": cand_label,
+            "candidate_iri": candidate.get("iri", ""),
+            "candidate_ontology": candidate.get("source_ontology", ""),
+        }
+
+    def evaluate_matches(
+        self,
+        query_label: str,
+        query_definition: str,
+        candidates: list[dict],
+        min_score: float = 0.2,
+    ) -> list[dict]:
+        """Evaluate and rank all candidates, filtering below min_score."""
+        scored = []
+        for c in candidates:
+            evaluation = self.evaluate_match(query_label, query_definition, c)
+            if evaluation["combined_score"] >= min_score:
+                scored.append(evaluation)
+        scored.sort(key=lambda x: x["combined_score"], reverse=True)
+        return scored
+
     @staticmethod
     def _parse_bioportal_results(raw):
         results = []

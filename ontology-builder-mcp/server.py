@@ -377,6 +377,21 @@ def create_server(onto=None) -> FastMCP:
         count = xref.prefetch(label_list, onto_list)
         return ToolResponse(success=True, data={"cached_results": count, "labels_processed": len(label_list)}).model_dump_json()
 
+    @mcp.tool()
+    def evaluate_match(query_label: str, query_definition: str, candidate_label: str, candidate_definition: str, candidate_iri: str = "", candidate_ontology: str = "") -> str:
+        """Evaluate how well an external ontology term matches a local concept. Returns scored assessment with match_type (exact/strong/moderate/weak/no_match)."""
+        candidate = {"label": candidate_label, "definition": candidate_definition, "iri": candidate_iri, "source_ontology": candidate_ontology}
+        result = xref.evaluate_match(query_label, query_definition, candidate)
+        return ToolResponse(success=True, data=result).model_dump_json()
+
+    @mcp.tool()
+    def lookup_and_evaluate(query_label: str, query_definition: str, ontologies: str = "", min_score: float = 0.2, limit: int = 10) -> str:
+        """Search BioPortal AND evaluate each result for match quality. Returns only results above min_score, ranked by combined score."""
+        onto_list = [o.strip() for o in ontologies.split(",") if o.strip()] if ontologies else None
+        raw_results = xref.lookup_bioportal(query_label, onto_list, limit)
+        evaluated = xref.evaluate_matches(query_label, query_definition, raw_results, min_score)
+        return ToolResponse(success=True, data=evaluated).model_dump_json()
+
     return mcp
 
 
