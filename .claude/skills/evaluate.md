@@ -1,75 +1,126 @@
-# Evaluate — Phase 5: Validate and Test the Ontology
+# Evaluate — Validate and Test the Ontology
 
 ## Purpose
-Verify the ontology is correct (logically consistent, structurally sound) and useful (answers competency questions, meets coverage goals). Run the reasoner, execute SPARQL competency question tests, and review quality metrics.
+Verify the ontology is correct (logically consistent, structurally sound) and useful (answers competency questions). YOU run checks, READ the results, and REASON about what needs fixing. Don't just report numbers — interpret them.
 
 ## When to Use
-- User says "validate", "check consistency", "test the ontology", "run reasoner"
-- After modeling/integration, before release
-- User wants quality metrics or competency question verification
+- After modeling or integration, before release
+- User says "is this correct?", "validate", "test the ontology"
+- Periodically during development to catch drift
 
 ## Process
 
 ### Step 1: Structural Validation
-Call `validate_ontology` to detect:
-- Missing rdfs:label
-- Missing skos:definition
-- Orphan classes (no parents, no children)
-- Annotation completeness
 
-### Step 2: Run DL Reasoner
-Call `run_reasoner` to check:
-- **Consistency:** is the ontology logically consistent?
-- **Unsatisfiable classes:** which classes have contradictory axioms?
-- **Inferred subsumptions:** what new parent-child relationships did the reasoner discover?
+Call `validate_ontology`. READ the results:
+- **Errors:** Must be fixed before proceeding. Explain what each error means and suggest a fix.
+- **Warnings:** Review each one. Not all warnings are problems:
+  - "Orphan class: SpatialResolution" — expected if it's a standalone enum, not an error
+  - "Orphan class: PM25" — unexpected, this variable should have a parent. Fix it.
+  - "Class X has no definition" — this IS a problem. Every class needs a definition.
 
-If inconsistent: identify the problematic axioms and suggest fixes.
+Don't just say "0 errors, 5 warnings". Explain which warnings matter and which are benign.
 
-### Step 3: Test Competency Questions via SPARQL
-For each competency question from Phase 1, write a SPARQL query and run it:
+### Step 2: Hierarchy Review
 
-Call `sparql_query` with the SPARQL string. Example:
+Call `get_hierarchy` and `get_stats`. Look at the tree critically:
+
+**Check for dataset-centric structure:**
+- Are there classes named after datasets? (PRISM_Variables, FARA_Variables) → wrong
+- Are same-domain variables from different sources in separate branches? → wrong
+- Source should be in `dcterms:source` annotation, not in hierarchy
+
+**Check for structural problems:**
+- Count children per group. >15 children → too flat, needs sub-grouping
+- Check depth. >5 levels → might be over-nested
+- Look for singleton groups (1 child under a parent) → unnecessary intermediate
+
+**Check for completeness:**
+- Are all top-level domains represented that should be?
+- Are there variables that don't fit into any group? Where should they go?
+
+Present the hierarchy to the user with your analysis.
+
+### Step 3: Competency Question Testing
+
+This is the most important evaluation step. The ontology was built to answer specific questions. Test them.
+
+For each competency question, write a SPARQL query and execute it with `sparql_query`:
+
+```
+CQ: "What variables measure air quality at census-tract level?"
+SPARQL:
+  SELECT ?var ?label WHERE {
+    ?var rdfs:subClassOf* spaceo:AirQualityVariable .
+    ?var rdfs:label ?label .
+    ?var spaceo:hasSpatialResolution spaceo:CensusTract .
+  }
+Expected: Should return PM2.5 variables at tract level
+```
+
+If a CQ fails (returns empty or wrong results):
+- Diagnose WHY: Missing class? Missing restriction? Wrong hierarchy placement?
+- Suggest the specific fix
+- Don't just say "CQ failed" — explain what's missing in the ontology
+
+### Step 4: Cross-Reference Audit
+
+Check that external links are semantically correct:
+
+Call `sparql_query`:
 ```sparql
-# CQ: What variables measure air quality?
-SELECT ?var ?label WHERE {
-  ?var rdfs:subClassOf* spaceo:AirQuality .
-  ?var rdfs:label ?label .
+SELECT ?local ?label ?external WHERE {
+  ?local owl:equivalentClass ?external .
+  ?local rdfs:label ?label .
 }
 ```
 
-Report which CQs pass (non-empty results) and which fail.
+For each equivalentClass link, VERIFY it makes sense:
+- Is the external IRI pointing to the right concept?
+- Is equivalentClass the right relationship, or should it be skos:closeMatch?
+- Are there any links to annotation properties (bug from owlready2 serialization)?
 
-### Step 4: Review Quality Metrics
-Call `get_stats` for:
-- Class count
-- Maximum depth
-- Property count
-- Source coverage
+### Step 5: Namespace Hygiene
 
-Assess whether metrics meet project goals.
+Call `export_owl` to Turtle (temp file) and check:
+- Does it have `@prefix skos:`, `@prefix dcterms:`?
+- Are annotations using standard IRIs (skos:definition, not spaceo:skos_definition)?
+- Are dates using xsd:dateTime?
+- Does the ontology header have dcterms:title, owl:versionInfo?
 
-### Step 5: Spot-Check Key Classes
-For 3-5 important classes, call `get_class` and verify:
-- Definition is clear and accurate
-- Parent is correct
-- Restrictions make sense
-- Cross-references are present
+### Step 6: Reasoner Check (if applicable)
 
-### Step 6: Generate Evaluation Report
-Summarize findings:
-1. Reasoner result (consistent/inconsistent)
-2. Structural validation warnings count
-3. CQ pass/fail table
-4. Quality metrics
-5. Recommended fixes (if any)
+Call `run_reasoner` if the ontology has restrictions and disjointness axioms.
+
+Interpret the results:
+- **Consistent:** Good. Check for unexpected inferred subsumptions.
+- **Unsatisfiable classes:** A class that can have no instances. This means contradictory axioms. Explain which axioms conflict.
+- **Java not available:** Note this limitation, but structural validation (Steps 1-5) still catches most issues.
+
+### Step 7: Summary and Recommendations
+
+Present a structured assessment:
+
+```
+Evaluation Summary:
+  ✓ Structural validation: 0 errors, 3 warnings (2 benign, 1 needs fix)
+  ✓ Hierarchy: concept-centric, 4 levels, no dataset-centric branches
+  ✓ CQ1 passes: found 8 air quality variables at tract level
+  ✗ CQ2 fails: "variables from PRISM" returns 0 — missing dcterms:source on 3 classes
+  ✓ Cross-references: 5 equivalentClass links, all semantically valid
+  ✓ Namespace hygiene: standard IRIs, proper datatypes
+  ⊘ Reasoner: skipped (Java not available)
+
+Issues to fix:
+  1. Add dcterms:source "PRISM" to Solclear, Soltrans, Soltotal (they're missing it)
+  2. Move "GroupQuartersFlag" from FoodAccess to AdministrativeFields
+```
 
 ## Available MCP Tools
-- `validate_ontology` — structural checks
-- `run_reasoner` — DL consistency + inferred subsumptions
-- `sparql_query` — SPARQL CQ testing
-- `get_stats` — quality metrics
-- `get_class` — spot-check individual classes
-- `get_hierarchy` — review tree structure
-- `get_children` — check specific subtrees
-- `get_ancestors` — verify lineage
-- `list_properties` — review property assignments
+- `validate_ontology` — structural checks (orphans, missing labels)
+- `get_hierarchy`, `get_stats`, `get_children` — review structure
+- `sparql_query` — test competency questions
+- `export_owl` — produce Turtle for namespace inspection
+- `run_reasoner` — DL reasoner consistency check
+- `get_class` — inspect specific classes
+- `find_similar` — check for remaining duplicates
