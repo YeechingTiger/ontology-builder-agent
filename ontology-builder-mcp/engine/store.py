@@ -85,7 +85,9 @@ class OntologyStore:
                 ext_ns = external_iri.rsplit("#", 1)[0] + "#"
             else:
                 ext_ns = external_iri.rsplit("/", 1)[0] + "/"
-            ext_onto = get_ontology(ext_ns)
+            # Use the same World as self.onto to avoid cross-world reference issues
+            world = self.onto.world
+            ext_onto = world.get_ontology(ext_ns)
             with ext_onto:
                 ext_cls = type(self._local_name(external_iri), (Thing,), {"namespace": ext_onto})
         with self.onto:

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPACEO Exposome Ontology Viewer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0a0e17;
+    --bg-card: #111827;
+    --bg-hover: #1a2234;
+    --border: #1e293b;
+    --border-active: #3b82f6;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #475569;
+    --accent-blue: #3b82f6;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    --accent-violet: #8b5cf6;
+    --accent-cyan: #06b6d4;
+    --glow-blue: rgba(59, 130, 246, 0.15);
+    --glow-emerald: rgba(16, 185, 129, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background atmosphere */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(16, 185, 129, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app { position: relative; z-index: 1; }
+
+  /* Header */
+  header {
+    padding: 40px 48px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(17, 24, 39, 0.8) 0%, transparent 100%);
+  }
+  header .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 8px;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  /* Stats bar */
+  .stats {
+    display: flex;
+    gap: 32px;
+    padding: 20px 48px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(17, 24, 39, 0.4);
+  }
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .stat-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text);
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .stat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  /* Layout */
+  .main {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    min-height: calc(100vh - 160px);
+  }
+
+  /* Tree panel */
+  .tree-panel {
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 16px 0;
+    max-height: calc(100vh - 160px);
+  }
+  .tree-panel::-webkit-scrollbar { width: 6px; }
+  .tree-panel::-webkit-scrollbar-track { background: transparent; }
+  .tree-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* Search */
+  .search-container {
+    padding: 8px 20px 16px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 14px 10px 36px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--accent-blue); }
+  .search-icon {
+    position: absolute;
+    left: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    font-size: 14px;
+    pointer-events: none;
+    margin-top: 4px;
+  }
+
+  /* Tree nodes */
+  .tree-node { user-select: none; }
+  .tree-row {
+    display: flex;
+    align-items: center;
+    padding: 6px 20px 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-left: 2px solid transparent;
+    gap: 6px;
+  }
+  .tree-row:hover { background: var(--bg-hover); }
+  .tree-row.selected {
+    background: var(--glow-blue);
+    border-left-color: var(--accent-blue);
+  }
+  .tree-toggle {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .tree-toggle.open { transform: rotate(90deg); }
+  .tree-toggle.leaf { visibility: hidden; }
+  .tree-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .tree-label {
+    font-size: 13.5px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+  .tree-label.group { font-weight: 500; }
+  .tree-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    background: rgba(100,116,139,0.15);
+    padding: 1px 7px;
+    border-radius: 10px;
+  }
+  .tree-children { overflow: hidden; }
+
+  /* Detail panel */
+  .detail-panel {
+    padding: 40px 48px;
+    overflow-y: auto;
+    max-height: calc(100vh - 160px);
+  }
+  .detail-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-dim);
+    text-align: center;
+    gap: 12px;
+  }
+  .detail-empty .icon { font-size: 48px; opacity: 0.3; }
+  .detail-empty p { font-size: 15px; font-weight: 300; }
+
+  .detail-header { margin-bottom: 32px; }
+  .detail-label {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .detail-iri {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    word-break: break-all;
+    background: rgba(100,116,139,0.1);
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-top: 12px;
+  }
+
+  .detail-definition {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+    font-weight: 300;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Metadata grid */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .meta-card {
+    padding: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s;
+  }
+  .meta-card:hover { border-color: rgba(100,116,139,0.3); }
+  .meta-card .meta-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .meta-card .meta-value {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .badge-blue { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
+  .badge-emerald { background: rgba(16,185,129,0.15); color: var(--accent-emerald); }
+  .badge-amber { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+  .badge-violet { background: rgba(139,92,246,0.15); color: var(--accent-violet); }
+  .badge-rose { background: rgba(244,63,94,0.15); color: var(--accent-rose); }
+
+  /* Children list */
+  .children-section { margin-top: 32px; }
+  .children-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+  .child-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 0 6px 6px 0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .child-chip:hover {
+    border-color: var(--accent-blue);
+    background: var(--glow-blue);
+  }
+  .child-chip .chip-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .breadcrumb span {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .breadcrumb a {
+    font-size: 12px;
+    color: var(--accent-blue);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  /* Highlight */
+  mark {
+    background: rgba(245,158,11,0.3);
+    color: var(--text);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .detail-panel > * { animation: fadeIn 0.25s ease-out; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="eyebrow">spacescans.org/ontology/spaceo</div>
+    <h1>Exposome Ontology Viewer</h1>
+    <div class="subtitle">USDA Food Access Research Atlas &middot; 147 variables &middot; Built with ontology-builder-agent</div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="main">
+    <div class="tree-panel">
+      <div class="search-container">
+        <span class="search-icon">&#x1F50D;</span>
+        <input class="search-input" type="text" placeholder="Search variables..." id="searchInput" />
+      </div>
+      <div id="tree"></div>
+    </div>
+    <div class="detail-panel" id="detail">
+      <div class="detail-empty">
+        <div class="icon">&#x1F9EC;</div>
+        <p>Select a class from the tree to view its details</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ONTOLOGY_DATA = [{"label": "SocialEnvironment", "definition": "Social and economic environment exposures", "parent_iri": null, "source": "", "original_name": "", "created": "2026-03-19T00:34:46Z", "children": [{"label": "FoodEnvironment", "definition": "Food environment variables related to access, availability, and affordability", "parent_iri": "http://spacescans.org/ontology/spaceo#SocialEnvironment", "source": "", "original_name": "", "created": "2026-03-19T00:34:46Z", "children": [{"label": "FoodAccess", "definition": "Food access measures from USDA Food Access Research Atlas", "parent_iri": "http://spacescans.org/ontology/spaceo#FoodEnvironment", "source": "USDA_FARA", "original_name": "", "created": "2026-03-19T00:34:46Z", "children": [{"label": "LowAccessPopulation", "definition": "Population counts with low access to supermarkets at various distance thresholds", "parent_iri": "http://spacescans.org/ontology/spaceo#FoodAccess", "source": "USDA_FARA", "original_name": "", "created": "2026-03-19T00:34:46Z", "children": [{"label": "POP2010", "definition": "Population count from 2010 census", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "POP2010", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "OHU2010", "definition": "Occupied housing unit count from 2010 census", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "OHU2010", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "GroupQuartersFlag", "definition": "Flag for tract where >=67%", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "GroupQuartersFlag", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "NUMGQTRS", "definition": "Count of tract population residing in group quarters", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "NUMGQTRS", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "PCTGQTRS", "definition": "Percent of tract population residing in group quarters", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "PCTGQTRS", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "MedianFamilyIncome", "definition": "Tract median family income", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "MedianFamilyIncome", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LA1and10", "definition": "Flag for low access tract at 1 mile for urban areas or 10 miles for rural areas", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LA1and10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LAhalfand10", "definition": "Flag for low access tract at 1/2 mile for urban areas or 10 miles for rural areas", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LAhalfand10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LA1and20", "definition": "Flag for low access tract at 1 mile for urban areas or 20 miles for rural areas", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LA1and20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LATracts_half", "definition": "Flag for low access tract when considering 1/2 mile distance", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LATracts_half", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LATracts1", "definition": "Flag for low access tract when considering 1 mile distance", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LATracts1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LATracts10", "definition": "Flag for low access tract when considering 10 mile distance", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LATracts10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LATracts20", "definition": "Flag for low access tract when considering 20 mile distance", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LATracts20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LATractsVehicle_20", "definition": "Flag for tract where >= 100 of households do not have a vehicle, and beyond 1/2 mile from supermarket; or >= 500 individuals are beyond 20 miles from supermarket ; or >= 33% of individuals are beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LATractsVehicle_20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LAPOP1_10", "definition": "Population count beyond 1 mile for urban areas or 10 miles for rural areas from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LAPOP1_10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LAPOP05_10", "definition": "Population count beyond 1/2 mile for urban areas or 10 miles for rural areas from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LAPOP05_10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LAPOP1_20", "definition": "Population count beyond 1 mile for urban areas or 20 miles for rural areas from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LAPOP1_20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LALOWI1_10", "definition": "Low income population count beyond 1 mile for urban areas or 10 miles for rural areas from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LALOWI1_10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LALOWI05_10", "definition": "Low income population count beyond 1/2 mile for urban areas or 10 miles for rural areas from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LALOWI05_10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LALOWI1_20", "definition": "Low income population count beyond 1 mile for urban areas or 20 miles for rural areas from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "LALOWI1_20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lapophalf", "definition": "Population count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lapophalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lapophalfshare", "definition": "Share of tract population that are beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lapophalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lalowihalf", "definition": "Low income population count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lalowihalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lalowihalfshare", "definition": "Share of tract population that are low income individuals beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lalowihalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lakidshalf", "definition": "Kids population count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lakidshalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lakidshalfshare", "definition": "Share of tract population that are kids beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lakidshalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laseniorshalf", "definition": "Seniors population count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laseniorshalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laseniorshalfshare", "definition": "Share of tract population that are seniors beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laseniorshalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lawhitehalf", "definition": "White population count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lawhitehalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lawhitehalfshare", "definition": "Share of tract population that are white beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lawhitehalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lablackhalf", "definition": "Black or African American population count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lablackhalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lablackhalfshare", "definition": "Share of tract population that are Black or African American beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lablackhalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laasianhalf", "definition": "Asian population count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laasianhalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laasianhalfshare", "definition": "Share of tract population that are Asian beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laasianhalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lanhopihalf", "definition": "Native Hawaiian or Other Pacific Islander population count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lanhopihalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lanhopihalfshare", "definition": "Share of tract population that are Native Hawaiian or Other Pacific Islander beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lanhopihalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laaianhalf", "definition": "American Indian or Alaska Native population count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laaianhalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laaianhalfshare", "definition": "Share of tract population that are American Indian or Alaska Native beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laaianhalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laomultirhalf", "definition": "Other/Multiple race population count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laomultirhalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laomultirhalfshare", "definition": "Share of tract population that are Other/Multiple race beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laomultirhalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahisphalf", "definition": "Hispanic or Latino ethnicity population count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahisphalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahisphalfshare", "definition": "Share of tract population that are of Hispanic or Latino ethnicity beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahisphalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahunvhalf", "definition": "Housing units without vehicle count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahunvhalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahunvhalfshare", "definition": "Share of tract housing units that are without vehicle and beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahunvhalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lasnaphalf", "definition": "Housing units receiving SNAP benefits count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lasnaphalf", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lasnaphalfshare", "definition": "Share of tract housing units receiving SNAP benefits count beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lasnaphalfshare", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lapop1", "definition": "Population count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lapop1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lapop1share", "definition": "Share of tract population that are beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lapop1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lalowi1", "definition": "Low income population count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lalowi1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lalowi1share", "definition": "Share of tract population that are low income individuals beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lalowi1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lakids1", "definition": "Kids population count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lakids1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lakids1share", "definition": "Share of tract population that are kids beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lakids1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laseniors1", "definition": "Seniors population count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laseniors1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laseniors1share", "definition": "Share of tract population that are seniors beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laseniors1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lawhite1", "definition": "White population count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lawhite1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lawhite1share", "definition": "Share of tract population that are white beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lawhite1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lablack1", "definition": "Black or African American population count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lablack1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lablack1share", "definition": "Share of tract population that are Black or African American beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lablack1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laasian1", "definition": "Asian population count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laasian1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laasian1share", "definition": "Share of tract population that are Asian beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laasian1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lanhopi1", "definition": "Native Hawaiian or Other Pacific Islander population count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lanhopi1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lanhopi1share", "definition": "Share of tract population that are Native Hawaiian or Other Pacific Islander beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lanhopi1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laaian1", "definition": "American Indian or Alaska Native population count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laaian1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laaian1share", "definition": "Share of tract population that are American Indian or Alaska Native beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laaian1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laomultir1", "definition": "Other/Multiple race population count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laomultir1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laomultir1share", "definition": "Share of tract population that are Other/Multiple race beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laomultir1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahisp1", "definition": "Hispanic or Latino ethnicity population count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahisp1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahisp1share", "definition": "Share of tract population that are of Hispanic or Latino ethnicity beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahisp1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahunv1", "definition": "Housing units without vehicle count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahunv1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahunv1share", "definition": "Share of tract housing units that are without vehicle and beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahunv1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lasnap1", "definition": "Housing units receiving SNAP benefits count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lasnap1", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lasnap1share", "definition": "Share of tract housing units receiving SNAP benefits count beyond 1 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lasnap1share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lapop10", "definition": "Population count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lapop10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lapop10share", "definition": "Share of tract population that are beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lapop10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lalowi10", "definition": "Low income population count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lalowi10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lalowi10share", "definition": "Share of tract population that are low income individuals beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lalowi10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lakids10", "definition": "Kids population count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lakids10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lakids10share", "definition": "Share of tract population that are kids beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lakids10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laseniors10", "definition": "Seniors population count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laseniors10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laseniors10share", "definition": "Share of tract population that are seniors beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laseniors10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lawhite10", "definition": "White population count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lawhite10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lawhite10share", "definition": "Share of tract population that are white beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lawhite10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lablack10", "definition": "Black or African American population count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lablack10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lablack10share", "definition": "Share of tract population that are Black or African American beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lablack10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laasian10", "definition": "Asian population count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laasian10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laasian10share", "definition": "Share of tract population that are Asian beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laasian10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lanhopi10", "definition": "Native Hawaiian or Other Pacific Islander population count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lanhopi10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lanhopi10share", "definition": "Share of tract population that are Native Hawaiian or Other Pacific Islander beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lanhopi10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laaian10", "definition": "American Indian or Alaska Native population count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laaian10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laaian10share", "definition": "Share of tract population that are American Indian or Alaska Native beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laaian10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laomultir10", "definition": "Other/Multiple race population count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laomultir10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laomultir10share", "definition": "Share of tract population that are Other/Multiple race beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laomultir10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahisp10", "definition": "Hispanic or Latino ethnicity population count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahisp10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahisp10share", "definition": "Share of tract population that are of Hispanic or Latino ethnicity beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahisp10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahunv10", "definition": "Housing units without vehicle count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahunv10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahunv10share", "definition": "Share of tract housing units that are without vehicle and beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahunv10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lasnap10", "definition": "Housing units receiving SNAP benefits count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lasnap10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lasnap10share", "definition": "Share of tract housing units receiving SNAP benefits count beyond 10 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lasnap10share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lapop20", "definition": "Population count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lapop20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lapop20share", "definition": "Share of tract population that are beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lapop20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lalowi20", "definition": "Low income population count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lalowi20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lalowi20share", "definition": "Share of tract population that are low income individuals beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lalowi20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lakids20", "definition": "Kids population count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lakids20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lakids20share", "definition": "Share of tract population that are kids beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lakids20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laseniors20", "definition": "Seniors population count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laseniors20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laseniors20share", "definition": "Share of tract population that are seniors beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laseniors20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lawhite20", "definition": "White population count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lawhite20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lawhite20share", "definition": "Share of tract population that are white beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lawhite20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lablack20", "definition": "Black or African American population count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lablack20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lablack20share", "definition": "Share of tract population that are Black or African American beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lablack20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laasian20", "definition": "Asian population count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laasian20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laasian20share", "definition": "Share of tract population that are Asian beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laasian20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lanhopi20", "definition": "Native Hawaiian or Other Pacific Islander population count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lanhopi20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lanhopi20share", "definition": "Share of tract population that are Native Hawaiian or Other Pacific Islander beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lanhopi20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laaian20", "definition": "American Indian or Alaska Native population count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laaian20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laaian20share", "definition": "Share of tract population that are American Indian or Alaska Native beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laaian20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laomultir20", "definition": "Other/Multiple race population count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laomultir20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "laomultir20share", "definition": "Share of tract population that are Other/Multiple race beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "laomultir20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahisp20", "definition": "Hispanic or Latino ethnicity population count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahisp20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahisp20share", "definition": "Share of tract population that are of Hispanic or Latino ethnicity beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahisp20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahunv20", "definition": "Housing units without vehicle count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahunv20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lahunv20share", "definition": "Share of tract housing units that are without vehicle and beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lahunv20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lasnap20", "definition": "Housing units receiving SNAP benefits count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lasnap20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "lasnap20share", "definition": "Share of tract housing units receiving SNAP benefits count beyond 20 miles from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "lasnap20share", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "TractLOWI", "definition": "Total count of low-income population in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#LowAccessPopulation", "source": "USDA_FARA", "original_name": "TractLOWI", "created": "2026-03-19T00:34:46Z", "children": []}]}, {"label": "LowIncomeTracts", "definition": "Low-income tract classifications and indicators", "parent_iri": "http://spacescans.org/ontology/spaceo#FoodAccess", "source": "USDA_FARA", "original_name": "", "created": "2026-03-19T00:34:46Z", "children": [{"label": "LILATracts_1And10", "definition": "Flag for low-income and low access when considering low accessibilty at 1 and 10 miles", "parent_iri": "http://spacescans.org/ontology/spaceo#LowIncomeTracts", "source": "USDA_FARA", "original_name": "LILATracts_1And10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LILATracts_halfAnd10", "definition": "Flag for low-income and low access when considering low accessibilty at 1/2 and 10 miles", "parent_iri": "http://spacescans.org/ontology/spaceo#LowIncomeTracts", "source": "USDA_FARA", "original_name": "LILATracts_halfAnd10", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LILATracts_1And20", "definition": "Flag for low-income and low access when considering low accessibilty at 1 and 20 miles", "parent_iri": "http://spacescans.org/ontology/spaceo#LowIncomeTracts", "source": "USDA_FARA", "original_name": "LILATracts_1And20", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "LILATracts_Vehicle", "definition": "Flag for low-income and low access when considering vehicle access or at 20 miles", "parent_iri": "http://spacescans.org/ontology/spaceo#LowIncomeTracts", "source": "USDA_FARA", "original_name": "LILATracts_Vehicle", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "PovertyRate", "definition": "Share of the tract population living with income at or below the Federal poverty thresholds for family size", "parent_iri": "http://spacescans.org/ontology/spaceo#LowIncomeTracts", "source": "USDA_FARA", "original_name": "PovertyRate", "created": "2026-03-19T00:34:46Z", "children": []}]}, {"label": "TractDemographics", "definition": "Demographic characteristics of census tracts", "parent_iri": "http://spacescans.org/ontology/spaceo#FoodAccess", "source": "USDA_FARA", "original_name": "", "created": "2026-03-19T00:34:46Z", "children": [{"label": "TractKids", "definition": "Total count of children age 0-17 in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#TractDemographics", "source": "USDA_FARA", "original_name": "TractKids", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "TractSeniors", "definition": "Total count of seniors age 65+ in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#TractDemographics", "source": "USDA_FARA", "original_name": "TractSeniors", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "TractWhite", "definition": "Total count of White population in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#TractDemographics", "source": "USDA_FARA", "original_name": "TractWhite", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "TractBlack", "definition": "Total count of Black or African American population in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#TractDemographics", "source": "USDA_FARA", "original_name": "TractBlack", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "TractAsian", "definition": "Total count of Asian population in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#TractDemographics", "source": "USDA_FARA", "original_name": "TractAsian", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "TractNHOPI", "definition": "Total count of Native Hawaiian and Other Pacific Islander population in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#TractDemographics", "source": "USDA_FARA", "original_name": "TractNHOPI", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "TractAIAN", "definition": "Total count of American Indian and Alaska Native population in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#TractDemographics", "source": "USDA_FARA", "original_name": "TractAIAN", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "TractOMultir", "definition": "Total count of Other/Multiple race population in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#TractDemographics", "source": "USDA_FARA", "original_name": "TractOMultir", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "TractHispanic", "definition": "Total count of Hispanic or Latino population in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#TractDemographics", "source": "USDA_FARA", "original_name": "TractHispanic", "created": "2026-03-19T00:34:46Z", "children": []}]}, {"label": "HousingCharacteristics", "definition": "Housing and vehicle access characteristics", "parent_iri": "http://spacescans.org/ontology/spaceo#FoodAccess", "source": "USDA_FARA", "original_name": "", "created": "2026-03-19T00:34:46Z", "children": [{"label": "HUNVFlag", "definition": "Flag for tract where >= 100 of households do not have a vehicle, and beyond 1/2 mile from supermarket", "parent_iri": "http://spacescans.org/ontology/spaceo#HousingCharacteristics", "source": "USDA_FARA", "original_name": "HUNVFlag", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "TractHUNV", "definition": "Total count of housing units without a vehicle in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#HousingCharacteristics", "source": "USDA_FARA", "original_name": "TractHUNV", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "TractSNAP", "definition": "Total count of housing units receiving SNAP benefits in tract ", "parent_iri": "http://spacescans.org/ontology/spaceo#HousingCharacteristics", "source": "USDA_FARA", "original_name": "TractSNAP", "created": "2026-03-19T00:34:46Z", "children": []}]}, {"label": "AdministrativeFields", "definition": "Census tract identifiers and administrative fields", "parent_iri": "http://spacescans.org/ontology/spaceo#FoodAccess", "source": "USDA_FARA", "original_name": "", "created": "2026-03-19T00:34:46Z", "children": [{"label": "CensusTract", "definition": "Census tract number", "parent_iri": "http://spacescans.org/ontology/spaceo#AdministrativeFields", "source": "USDA_FARA", "original_name": "CensusTract", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "State", "definition": "State name", "parent_iri": "http://spacescans.org/ontology/spaceo#AdministrativeFields", "source": "USDA_FARA", "original_name": "State", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "County", "definition": "County name", "parent_iri": "http://spacescans.org/ontology/spaceo#AdministrativeFields", "source": "USDA_FARA", "original_name": "County", "created": "2026-03-19T00:34:46Z", "children": []}, {"label": "Urban", "definition": "Flag for urban tract", "parent_iri": "http://spacescans.org/ontology/spaceo#AdministrativeFields", "source": "USDA_FARA", "original_name": "Urban", "created": "2026-03-19T00:34:46Z", "children": []}]}]}]}]}];
+
+// Colors by depth/type
+const DEPTH_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#06b6d4'];
+function nodeColor(node, depth) {
+  if (node.source === 'PRISM') return '#10b981';
+  if (node.source === 'USDA_FARA') return '#3b82f6';
+  return DEPTH_COLORS[depth % DEPTH_COLORS.length];
+}
+
+// Flatten for search
+let allNodes = [];
+function flattenTree(nodes, depth = 0, ancestors = []) {
+  for (const n of nodes) {
+    n._depth = depth;
+    n._ancestors = [...ancestors];
+    allNodes.push(n);
+    if (n.children && n.children.length > 0) {
+      flattenTree(n.children, depth + 1, [...ancestors, n]);
+    }
+  }
+}
+flattenTree(ONTOLOGY_DATA);
+
+// Stats
+const totalClasses = allNodes.length;
+const sources = [...new Set(allNodes.map(n => n.source).filter(Boolean))];
+const maxDepth = Math.max(...allNodes.map(n => n._depth));
+const leafCount = allNodes.filter(n => !n.children || n.children.length === 0).length;
+
+document.getElementById('stats').innerHTML = `
+  <div class="stat"><div class="stat-value">${totalClasses}</div><div class="stat-label">classes</div></div>
+  <div class="stat"><div class="stat-value">${leafCount}</div><div class="stat-label">variables</div></div>
+  <div class="stat"><div class="stat-value">${maxDepth + 1}</div><div class="stat-label">depth levels</div></div>
+  <div class="stat"><div class="stat-value">${sources.length}</div><div class="stat-label">sources</div></div>
+  ${sources.map(s => `<div class="stat"><span class="stat-dot" style="background:${s === 'PRISM' ? '#10b981' : '#3b82f6'}"></span><div class="stat-label">${s}</div></div>`).join('')}
+`;
+
+// State
+let selectedNode = null;
+let searchTerm = '';
+let expandedNodes = new Set();
+// Auto-expand first 2 levels
+allNodes.forEach(n => { if (n._depth < 2) expandedNodes.add(n.label); });
+
+function renderTree() {
+  const container = document.getElementById('tree');
+  container.innerHTML = '';
+  renderNodes(ONTOLOGY_DATA, container, 0);
+}
+
+function renderNodes(nodes, container, depth) {
+  for (const node of nodes) {
+    const hasChildren = node.children && node.children.length > 0;
+    const isExpanded = expandedNodes.has(node.label);
+    const isSelected = selectedNode === node;
+    const matchesSearch = !searchTerm || node.label.toLowerCase().includes(searchTerm) || (node.definition && node.definition.toLowerCase().includes(searchTerm));
+
+    if (searchTerm && !matchesSearch && !hasDescendantMatch(node)) continue;
+
+    const div = document.createElement('div');
+    div.className = 'tree-node';
+
+    const row = document.createElement('div');
+    row.className = 'tree-row' + (isSelected ? ' selected' : '');
+    row.style.paddingLeft = (20 + depth * 20) + 'px';
+
+    const toggle = document.createElement('div');
+    toggle.className = 'tree-toggle' + (hasChildren ? (isExpanded ? ' open' : '') : ' leaf');
+    toggle.innerHTML = hasChildren ? '&#9654;' : '';
+    toggle.onclick = (e) => { e.stopPropagation(); toggleNode(node); };
+
+    const dot = document.createElement('div');
+    dot.className = 'tree-dot';
+    dot.style.background = nodeColor(node, depth);
+
+    const label = document.createElement('div');
+    label.className = 'tree-label' + (hasChildren ? ' group' : '');
+    if (searchTerm && matchesSearch) {
+      label.innerHTML = highlightMatch(node.label, searchTerm);
+    } else {
+      label.textContent = node.label;
+    }
+
+    row.appendChild(toggle);
+    row.appendChild(dot);
+    row.appendChild(label);
+
+    if (hasChildren) {
+      const count = document.createElement('div');
+      count.className = 'tree-count';
+      count.textContent = countDescendants(node);
+      row.appendChild(count);
+    }
+
+    row.onclick = () => selectNode(node);
+    div.appendChild(row);
+
+    if (hasChildren && (isExpanded || searchTerm)) {
+      const childContainer = document.createElement('div');
+      childContainer.className = 'tree-children';
+      renderNodes(node.children, childContainer, depth + 1);
+      div.appendChild(childContainer);
+    }
+
+    container.appendChild(div);
+  }
+}
+
+function hasDescendantMatch(node) {
+  if (!node.children) return false;
+  return node.children.some(c =>
+    c.label.toLowerCase().includes(searchTerm) ||
+    (c.definition && c.definition.toLowerCase().includes(searchTerm)) ||
+    hasDescendantMatch(c)
+  );
+}
+
+function countDescendants(node) {
+  if (!node.children) return 0;
+  return node.children.reduce((sum, c) => sum + 1 + countDescendants(c), 0);
+}
+
+function highlightMatch(text, term) {
+  const idx = text.toLowerCase().indexOf(term);
+  if (idx === -1) return text;
+  return text.slice(0, idx) + '<mark>' + text.slice(idx, idx + term.length) + '</mark>' + text.slice(idx + term.length);
+}
+
+function toggleNode(node) {
+  if (expandedNodes.has(node.label)) expandedNodes.delete(node.label);
+  else expandedNodes.add(node.label);
+  renderTree();
+}
+
+function selectNode(node) {
+  selectedNode = node;
+  renderTree();
+  renderDetail(node);
+}
+
+function renderDetail(node) {
+  const panel = document.getElementById('detail');
+  const hasChildren = node.children && node.children.length > 0;
+  const color = nodeColor(node, node._depth);
+
+  // Breadcrumb
+  let breadcrumb = '';
+  if (node._ancestors.length > 0) {
+    breadcrumb = '<div class="breadcrumb">' +
+      node._ancestors.map(a => `<a onclick="selectNode(allNodes.find(n=>n.label==='${a.label}'))">${a.label}</a><span>&#x203A;</span>`).join('') +
+      `<span style="color:var(--text)">${node.label}</span></div>`;
+  }
+
+  // Source badge
+  let sourceBadge = '';
+  if (node.source) {
+    const badgeClass = node.source === 'PRISM' ? 'badge-emerald' : 'badge-blue';
+    sourceBadge = `<span class="badge ${badgeClass}">${node.source}</span>`;
+  }
+
+  // Depth badge
+  const depthLabel = ['Domain', 'Category', 'Group', 'Sub-group', 'Variable'][node._depth] || 'Variable';
+  const depthBadge = `<span class="badge badge-violet">${depthLabel}</span>`;
+
+  // Metadata cards
+  let metaCards = '';
+  const meta = [];
+  if (node.source) meta.push(['Source Dataset', node.source]);
+  if (node.original_name) meta.push(['Original Name', node.original_name]);
+  if (node.created) meta.push(['Created', node.created.split('T')[0]]);
+  meta.push(['Hierarchy Depth', `Level ${node._depth + 1}`]);
+  if (hasChildren) meta.push(['Direct Children', `${node.children.length} classes`]);
+  if (hasChildren) meta.push(['Total Descendants', `${countDescendants(node)} classes`]);
+
+  metaCards = '<div class="meta-grid">' + meta.map(([k, v]) =>
+    `<div class="meta-card"><div class="meta-label">${k}</div><div class="meta-value">${v}</div></div>`
+  ).join('') + '</div>';
+
+  // Children chips
+  let childrenSection = '';
+  if (hasChildren) {
+    childrenSection = `
+      <div class="children-section">
+        <div class="children-title">Children (${node.children.length})</div>
+        <div>${node.children.map(c => {
+          const cc = nodeColor(c, node._depth + 1);
+          const sub = c.children && c.children.length > 0 ? ` (${c.children.length})` : '';
+          return `<span class="child-chip" onclick="selectNode(allNodes.find(n=>n.label==='${c.label}'))">
+            <span class="chip-dot" style="background:${cc}"></span>${c.label}${sub}
+          </span>`;
+        }).join('')}</div>
+      </div>`;
+  }
+
+  panel.innerHTML = `
+    ${breadcrumb}
+    <div class="detail-header">
+      <div style="display:flex;gap:8px;margin-bottom:12px">${depthBadge} ${sourceBadge}</div>
+      <div class="detail-label" style="color:${color}">${node.label}</div>
+      <div class="detail-iri">http://spacescans.org/ontology/spaceo#${node.label}</div>
+    </div>
+    <div class="detail-definition">${node.definition || 'No definition available.'}</div>
+    ${metaCards}
+    ${childrenSection}
+  `;
+}
+
+// Search
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  searchTerm = e.target.value.toLowerCase().trim();
+  renderTree();
+});
+
+// Initial render
+renderTree();
+</script>
+</body>
+</html>
