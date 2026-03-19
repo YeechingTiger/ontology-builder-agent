@@ -22,6 +22,11 @@ User provides a list of data dictionary files/URLs. No existing ontology.
    h. Run the Generator skill to create OWL classes
 3. After all sources processed:
    - Call validate_ontology for final consistency check
+   - Call validate_ontology and additionally verify:
+     - Exported Turtle uses standard namespace prefixes (skos:, dcterms:)
+     - Ontology declaration has metadata (title, version, description)
+     - No spurious owl:equivalentClass axioms to annotation properties
+     - All dates use xsd:dateTime datatype
    - Call export_owl (turtle format)
    - Call export_catalog (markdown format)
    - Report summary: classes created, sources processed, external classes imported

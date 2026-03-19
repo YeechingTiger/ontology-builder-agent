@@ -50,6 +50,12 @@ Common mappings:
 
 ## Instructions
 
+### IRI Name Canonicalization
+When creating class labels that will become OWL class IRIs:
+- Convert to CamelCase for class names (e.g., "lapophalf" → "LowAccessPopulationHalfMile")
+- Keep the original variable name in spaceo:originalName annotation
+- Use consistent naming: capitalize first letter, no underscores in class names
+
 1. For each VariableExtractionRecord:
    - Normalize unit to UCUM. If no standard mapping, keep original with a note.
    - Normalize spatial_resolution to canonical enum. If unclear, use Claude's judgment.

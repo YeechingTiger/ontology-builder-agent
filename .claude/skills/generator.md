@@ -35,6 +35,33 @@ For each class created, set all required annotations:
 - spaceo:confidence (extraction confidence)
 - spaceo:approvalMethod (automatic/human_approved/human_modified)
 
+### Namespace Requirements
+All annotation properties MUST use their standard IRIs:
+- `skos:definition` (NOT a local property called skos_definition)
+- `skos:altLabel`
+- `dcterms:source`, `dcterms:created`
+- Custom spaceo: properties use `http://spacescans.org/ontology/spaceo#` namespace
+
+The exported Turtle file MUST include these prefix declarations:
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix spaceo: <http://spacescans.org/ontology/spaceo#> .
+
+### Ontology Metadata
+Before export, ensure the ontology declaration includes:
+- dcterms:title
+- dcterms:description
+- owl:versionInfo
+- dcterms:created (as xsd:dateTime)
+
+### Disjointness Axioms
+For each set of sibling classes under the same parent, add owl:AllDisjointClasses axioms. For example, Temperature, Precipitation, VaporPressure, and SolarRadiation under Climate should be declared pairwise disjoint.
+
+### XSD Datatypes
+- Dates must use xsd:dateTime, not xsd:string
+- Confidence values must use xsd:decimal, not xsd:string
+- Counts must use xsd:integer where applicable
+
 ### Step 3: Handle external imports
 For variables with action "reuse":
 - Call import_external_class to create local class with owl:equivalentClass link

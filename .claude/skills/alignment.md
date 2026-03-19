@@ -62,3 +62,15 @@ For each variable, an alignment decision:
   "confidence": 0.85
 }
 ```
+
+### Cross-Study Harmonization
+When two variables from different sources describe the same measured quantity:
+- Add `skos:exactMatch` between them (if identical concept)
+- Add `skos:closeMatch` (if similar but not identical)
+- Add `skos:broadMatch` / `skos:narrowMatch` for hierarchical relationships
+
+### Post-Alignment Verification
+After alignment decisions are executed, verify:
+- External owl:equivalentClass links reference valid external IRIs (not local annotation properties)
+- Imported classes have proper owl:imports declarations at the ontology level
+- No class has owl:equivalentClass pointing to an annotation property (type error)
