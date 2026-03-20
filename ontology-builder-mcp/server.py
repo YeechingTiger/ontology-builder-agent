@@ -26,11 +26,20 @@ def create_server(onto=None) -> FastMCP:
     """Create and configure the MCP server with 16 core ontology engineering tools."""
     mcp = FastMCP("ontology-builder")
 
+    # Load config first — namespace and BioPortal settings
+    import yaml as yaml_lib
+    config_path = os.path.join(os.path.dirname(__file__), "config.yaml")
+    config = {}
+    if os.path.exists(config_path):
+        with open(config_path) as f:
+            config = yaml_lib.safe_load(f)
+
     if onto is None:
         db_path = os.path.join(os.path.dirname(__file__), "data", "ontology.sqlite3")
         if os.path.exists(db_path):
             default_world.set_backend(filename=db_path)
-        onto = get_ontology("http://spacescans.org/ontology/spaceo#")
+        namespace = config.get("namespace", "http://example.org/ontology#")
+        onto = get_ontology(namespace)
         if not os.path.exists(db_path):
             with onto:
                 pass
@@ -41,14 +50,6 @@ def create_server(onto=None) -> FastMCP:
     axiom = AxiomEngine(onto, store)
     reasoner = ReasonerEngine(onto)
     sparql_engine = SparqlEngine(onto)
-
-    # Load config for BioPortal
-    import yaml as yaml_lib
-    config_path = os.path.join(os.path.dirname(__file__), "config.yaml")
-    config = {}
-    if os.path.exists(config_path):
-        with open(config_path) as f:
-            config = yaml_lib.safe_load(f)
 
     from engine.xref import XrefEngine
     xref = XrefEngine(
@@ -217,6 +218,7 @@ def create_server(onto=None) -> FastMCP:
     return mcp
 
 
+mcp_server = create_server()
+
 if __name__ == "__main__":
-    server = create_server()
-    server.run()
+    mcp_server.run()
