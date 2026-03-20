@@ -1,2 +1,5 @@
 .DS_Store
 *.sqlite3-journal
+*.pptx
+.claude/settings.local.json
+.script-venv/

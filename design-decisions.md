@@ -11,7 +11,7 @@ Project: SPACESCANS Exposome Data Catalog Ontology
 
 ## Competency Questions
 
-| # | Question | SPARQL |
+|/Users/xinghe/Desktop # | Question | SPARQL |
 |---|----------|--------|
 | CQ1 | What variables are available at tract-level resolution? | `SELECT ?v WHERE { ?v spaceo:hasSpatialResolution spaceo:TractLevel }` |
 | CQ2 | What variables have daily temporal resolution? | `SELECT ?v WHERE { ?v spaceo:hasTemporalResolution spaceo:Daily }` |
