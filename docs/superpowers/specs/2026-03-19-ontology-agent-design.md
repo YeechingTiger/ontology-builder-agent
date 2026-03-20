@@ -168,7 +168,12 @@ pipeline:
   last_updated: 2026-03-19T10:06:30Z
 
 scope:                      # tracks scope progress for resumability
-  questions_completed: 5    # 0-5; if < 5, resume from next question
+  completed_questions:       # list of completed question IDs (not a count)
+    - purpose
+    - consumer
+    - ecosystem
+    - variable_modeling
+    - external_alignment
   competency_questions_done: true
 
 progress:
@@ -180,7 +185,7 @@ progress:
 subtrees:                   # per-subtree tracking for REFINE stage
   - root: "TemperatureVariable"
     concept_count: 12
-    status: completed       # pending | in_progress | completed
+    status: completed       # pending | in_progress | completed | failed
     evaluator_run: 2026-03-19T10:05:00Z
   - root: "PrecipitationVariable"
     concept_count: 8
@@ -204,6 +209,8 @@ When a session resumes, the orchestrator reads `status.yaml`, sees where it left
 ### workspace/staging/ — Sub-Agent Output Directory
 
 Sub-agents write their results to `workspace/staging/{agent-type}-{id}.yaml`. The orchestrator reads staging files, validates them, and merges into the canonical YAML files. This is the inter-agent communication protocol — sub-agents never write to concepts.yaml, decisions.yaml, or status.yaml directly.
+
+**Staging lifecycle:** After the orchestrator successfully merges a staging file into the canonical files, it deletes the staging file. On resume, any remaining staging files are stale from a previous failed run — the orchestrator re-dispatches for those subsets rather than re-processing stale output.
 
 ## Sub-Agent Templates
 
