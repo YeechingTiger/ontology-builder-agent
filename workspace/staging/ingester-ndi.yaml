@@ -1,0 +1,303 @@
+# NDI (Neighborhood Deprivation Index) — Census Block Group / Tract level, annual
+# Two main variants: Messer et al. (2006) and Powell-Wiley et al. (2020)
+# Source: ACS 5-Year Estimates via U.S. Census Bureau
+# R package: https://cran.r-project.org/package=ndi (idblr/ndi)
+# NCI codebook: https://www.gis.cancer.gov/research/NeighDeprvIndex_Codebook.pdf
+# NCI methods: https://www.gis.cancer.gov/research/NeighDeprvIndex_Methods.pdf
+# PMC reference: https://pmc.ncbi.nlm.nih.gov/articles/PMC7447192/
+# Spatial unit: Census Block Group or Census Tract
+# Temporal: Annual (ACS 5-year estimates, 2010 onward)
+# Index range: Continuous z-score (approx -3.6 to +2.8); higher = more deprived
+
+concepts:
+
+  # ── Composite NDI Outputs ───────────────────────────────────────────
+
+  - id: c001
+    label: "NDI (Messer) — Continuous"
+    definition: "Continuous Neighborhood Deprivation Index based on Messer et al. (2006). Computed via principal component analysis of 8 ACS variables spanning poverty, education, employment, occupation, and housing domains. Z-transformed; higher values indicate greater deprivation."
+    source: "NDI (Messer et al. 2006)"
+    original_id: "NDI_messer_continuous"
+    status: raw
+    hints:
+      category: "socioeconomic deprivation"
+      unit: "z-score"
+
+  - id: c002
+    label: "NDI (Messer) — Quartile"
+    definition: "Categorical NDI quartiles (1-4) of the Messer continuous score, population-weighted so each quartile contains approximately 25% of the population."
+    source: "NDI (Messer et al. 2006)"
+    original_id: "NDI_messer_quartile"
+    status: raw
+    hints:
+      category: "socioeconomic deprivation"
+      unit: "quartile (1-4)"
+
+  - id: c003
+    label: "NDI (Powell-Wiley) — Continuous"
+    definition: "Continuous Neighborhood Deprivation Index based on Powell-Wiley et al. (2020) / Andrews et al. (2020). Computed via PCA of 11 ACS variables (from an initial set of 13) spanning education, employment, housing, income/wealth, and occupation. Z-transformed; higher values indicate greater deprivation."
+    source: "NDI (Powell-Wiley et al. 2020)"
+    original_id: "NDI_powell_wiley_continuous"
+    status: raw
+    hints:
+      category: "socioeconomic deprivation"
+      unit: "z-score"
+
+  - id: c004
+    label: "NDI (Powell-Wiley) — Quintile"
+    definition: "Categorical NDI quintiles (1-5) of the Powell-Wiley continuous score, population-weighted so each quintile contains approximately 20% of the population."
+    source: "NDI (Powell-Wiley et al. 2020)"
+    original_id: "NDI_powell_wiley_quintile"
+    status: raw
+    hints:
+      category: "socioeconomic deprivation"
+      unit: "quintile (1-5)"
+
+  # ── Messer NDI: 8 Input ACS Variables ───────────────────────────────
+
+  - id: c005
+    label: "Percent Households in Poverty"
+    definition: "Percent of households with income below the poverty level in the past 12 months. From ACS table B17017 (Poverty Status by Household Type)."
+    source: "ACS 5-Year Estimates"
+    original_id: "B17017"
+    status: raw
+    hints:
+      category: "poverty"
+      unit: "percent"
+
+  - id: c006
+    label: "Percent Female-Headed Households with Dependents"
+    definition: "Percent of households headed by a female householder with own children under 18, no spouse present. From ACS table B25115 (Tenure by Household Type and Age of Householder)."
+    source: "ACS 5-Year Estimates"
+    original_id: "B25115"
+    status: raw
+    hints:
+      category: "poverty"
+      unit: "percent"
+
+  - id: c007
+    label: "Percent Households Earning <$30,000/year"
+    definition: "Percent of households with annual income less than $30,000. From ACS table B19001 (Household Income in the Past 12 Months)."
+    source: "ACS 5-Year Estimates"
+    original_id: "B19001"
+    status: raw
+    hints:
+      category: "poverty"
+      unit: "percent"
+
+  - id: c008
+    label: "Percent Households on Public Assistance"
+    definition: "Percent of households receiving public assistance income or Food Stamps/SNAP in the past 12 months. From ACS table B19058 (Public Assistance Income)."
+    source: "ACS 5-Year Estimates"
+    original_id: "B19058"
+    status: raw
+    hints:
+      category: "poverty"
+      unit: "percent"
+
+  - id: c009
+    label: "Percent Males in Management, Science, and Arts Occupations"
+    definition: "Percent of employed males in management, business, science, and arts occupations. From ACS table C24030 (Sex by Industry by Class of Worker). Note: entered as a protective factor (higher = less deprivation)."
+    source: "ACS 5-Year Estimates"
+    original_id: "C24030"
+    status: raw
+    hints:
+      category: "occupation"
+      unit: "percent"
+
+  - id: c010
+    label: "Percent Crowded Housing"
+    definition: "Percent of occupied housing units with more than one occupant per room (overcrowded). From ACS table B25014 (Tenure by Occupants per Room)."
+    source: "ACS 5-Year Estimates"
+    original_id: "B25014"
+    status: raw
+    hints:
+      category: "housing"
+      unit: "percent"
+
+  - id: c011
+    label: "Percent Without High School Education"
+    definition: "Percent of population aged 25+ with less than a high school diploma or equivalency. From ACS table B06009 (Place of Birth by Educational Attainment)."
+    source: "ACS 5-Year Estimates"
+    original_id: "B06009"
+    status: raw
+    hints:
+      category: "education"
+      unit: "percent"
+
+  - id: c012
+    label: "Percent Unemployed"
+    definition: "Percent of civilian labor force (16+) that is unemployed. From ACS table B23025 (Employment Status, 2011 onward) or B23001 (2010 only)."
+    source: "ACS 5-Year Estimates"
+    original_id: "B23025"
+    status: raw
+    hints:
+      category: "employment"
+      unit: "percent"
+
+  # ── Powell-Wiley NDI: 11 Retained ACS Variables ────────────────────
+  # (From initial 13; % Unemployment and % No Plumbing excluded for low loading)
+
+  - id: c013
+    label: "Percent Family Poverty"
+    definition: "Percent of families with income below the poverty level. Used in Powell-Wiley NDI."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_pct_family_poverty"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "percent"
+
+  - id: c014
+    label: "Percent Households on Public Assistance (PW)"
+    definition: "Percent of households receiving public assistance income. Used in Powell-Wiley NDI."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_pct_public_assistance"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "percent"
+
+  - id: c015
+    label: "Percent Female-Headed Households (PW)"
+    definition: "Percent of households headed by a female householder with own children. Used in Powell-Wiley NDI."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_pct_female_headed_hh"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "percent"
+
+  - id: c016
+    label: "Percent Employed in Management (reversed)"
+    definition: "Percent of employed persons in management, business, science, and arts occupations. Reverse-coded: higher management employment indicates less deprivation."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_pct_management"
+    status: raw
+    hints:
+      category: "employment and occupation"
+      unit: "percent"
+
+  - id: c017
+    label: "Percent High School Graduates (reversed)"
+    definition: "Percent of population aged 25+ with at least a high school diploma. Reverse-coded in PCA."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_pct_hs_grad"
+    status: raw
+    hints:
+      category: "education"
+      unit: "percent"
+
+  - id: c018
+    label: "Percent Bachelor's Degree or Higher (reversed)"
+    definition: "Percent of population aged 25+ with a bachelor's degree or higher. Reverse-coded in PCA."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_pct_bachelors"
+    status: raw
+    hints:
+      category: "education"
+      unit: "percent"
+
+  - id: c019
+    label: "Percent Households Without Telephone"
+    definition: "Percent of occupied housing units without telephone service available."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_pct_no_telephone"
+    status: raw
+    hints:
+      category: "housing conditions"
+      unit: "percent"
+
+  - id: c020
+    label: "Median Household Income (log, reversed)"
+    definition: "Median household income in the past 12 months (log-transformed). Reverse-coded: higher income indicates less deprivation."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_median_hh_income"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "dollars (log-transformed)"
+
+  - id: c021
+    label: "Median Home Value (log, reversed)"
+    definition: "Median value of owner-occupied housing units (log-transformed). Reverse-coded: higher value indicates less deprivation."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_median_home_value"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "dollars (log-transformed)"
+
+  - id: c022
+    label: "Percent Owner-Occupied Housing (reversed)"
+    definition: "Percent of occupied housing units that are owner-occupied. Reverse-coded: higher owner-occupancy indicates less deprivation."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_pct_owner_occupied"
+    status: raw
+    hints:
+      category: "housing conditions"
+      unit: "percent"
+
+  - id: c023
+    label: "Percent Households with Interest/Dividend/Rental Income (reversed)"
+    definition: "Percent of households receiving interest, dividends, or net rental income. Reverse-coded: receiving investment income indicates less deprivation."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_pct_interest_dividend_rental"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "percent"
+
+  # ── Excluded Powell-Wiley Variables (for reference) ─────────────────
+
+  - id: c024
+    label: "Percent Unemployed (PW — excluded)"
+    definition: "Percent of civilian labor force that is unemployed. Excluded from final Powell-Wiley NDI due to low factor loading (<0.25)."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_pct_unemployed_EXCLUDED"
+    status: raw
+    hints:
+      category: "employment"
+      unit: "percent"
+
+  - id: c025
+    label: "Percent Housing Without Complete Plumbing (PW — excluded)"
+    definition: "Percent of occupied housing units lacking complete plumbing facilities. Excluded from final Powell-Wiley NDI due to low factor loading."
+    source: "ACS 5-Year Estimates"
+    original_id: "PW_pct_no_plumbing_EXCLUDED"
+    status: raw
+    hints:
+      category: "housing conditions"
+      unit: "percent"
+
+  # ── Geographic Identifiers ──────────────────────────────────────────
+
+  - id: c026
+    label: "Census Tract/Block Group GEOID"
+    definition: "Census FIPS code for the geographic unit (tract or block group) at which NDI is computed."
+    source: "U.S. Census Bureau"
+    original_id: "GEOID"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c027
+    label: "State FIPS Code"
+    definition: "Two-digit state FIPS code."
+    source: "U.S. Census Bureau"
+    original_id: "STATEFP"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c028
+    label: "County FIPS Code"
+    definition: "Three-digit county FIPS code."
+    source: "U.S. Census Bureau"
+    original_id: "COUNTYFP"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"

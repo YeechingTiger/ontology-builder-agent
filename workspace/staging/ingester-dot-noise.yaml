@@ -1,0 +1,301 @@
+# DOT/BTS National Transportation Noise Map — Raster, static (2020 data, published Oct 2022)
+# Source: Bureau of Transportation Statistics, U.S. DOT
+# Documentation: https://data.bts.gov/stories/s/National-Transportation-Noise-Map/ri89-bhxh
+# Download: https://doi.org/10.21949/1522201
+# Noise metric: A-weighted 24-hour equivalent sound level (LAeq, dBA)
+# Spatial format: Raster GeoTIFF; receptor grid ~30 m for rail; common grid across modes
+# Threshold: Noise levels below 45 dBA LAeq are excluded (set to NoData)
+# Coverage: CONUS, Alaska, Hawaii; years 2016, 2018, 2020
+# Modes modeled: Aviation (FAA AEDT), Road (FHWA TNM + HPMS), Passenger Rail
+# Note: Simplified modeling for national trend-tracking only; not for site-level assessment.
+
+concepts:
+
+  # ── Raster Layers by Transportation Mode ────────────────────────────
+
+  - id: c001
+    label: "Aviation Noise (LAeq 24-hr)"
+    definition: "Modeled 24-hour A-weighted equivalent continuous sound level (LAeq) from aviation sources. Generated using FAA Aviation Environmental Design Tool (AEDT) for 685-747 airports. Values in dBA; pixels below 45 dBA are NoData."
+    source: "DOT/BTS National Transportation Noise Map"
+    original_id: "aviation_laeq"
+    status: raw
+    hints:
+      category: "noise — aviation"
+      unit: "dBA (LAeq 24-hr)"
+
+  - id: c002
+    label: "Road Noise (LAeq 24-hr)"
+    definition: "Modeled 24-hour A-weighted equivalent continuous sound level (LAeq) from road traffic. Generated using FHWA Traffic Noise Model (TNM) with Highway Performance Monitoring System (HPMS) traffic counts for automobiles, medium trucks, and heavy trucks. Values in dBA; pixels below 45 dBA are NoData."
+    source: "DOT/BTS National Transportation Noise Map"
+    original_id: "road_laeq"
+    status: raw
+    hints:
+      category: "noise — road"
+      unit: "dBA (LAeq 24-hr)"
+
+  - id: c003
+    label: "Passenger Rail Noise (LAeq 24-hr)"
+    definition: "Modeled 24-hour A-weighted equivalent continuous sound level (LAeq) from passenger rail. Calculated on a 30 m receptor grid for the contiguous U.S. Values in dBA; pixels below 45 dBA are NoData."
+    source: "DOT/BTS National Transportation Noise Map"
+    original_id: "rail_laeq"
+    status: raw
+    hints:
+      category: "noise — rail"
+      unit: "dBA (LAeq 24-hr)"
+
+  - id: c004
+    label: "Freight Rail Noise (LAeq 24-hr)"
+    definition: "Modeled 24-hour A-weighted equivalent continuous sound level (LAeq) from freight rail operations. Available in later releases. Values in dBA."
+    source: "DOT/BTS National Transportation Noise Map"
+    original_id: "freight_rail_laeq"
+    status: raw
+    hints:
+      category: "noise — rail"
+      unit: "dBA (LAeq 24-hr)"
+
+  - id: c005
+    label: "Combined Transportation Noise (Road + Aviation)"
+    definition: "Composite raster of 24-hour LAeq combining road and aviation noise sources on a common grid."
+    source: "DOT/BTS National Transportation Noise Map"
+    original_id: "combined_road_aviation_laeq"
+    status: raw
+    hints:
+      category: "noise — combined"
+      unit: "dBA (LAeq 24-hr)"
+
+  - id: c006
+    label: "Combined Transportation Noise (All Modes)"
+    definition: "Composite raster of 24-hour LAeq combining road, aviation, and rail noise sources on a common grid."
+    source: "DOT/BTS National Transportation Noise Map"
+    original_id: "combined_all_laeq"
+    status: raw
+    hints:
+      category: "noise — combined"
+      unit: "dBA (LAeq 24-hr)"
+
+  # ── Census Tract-Level Population Exposure Variables ────────────────
+  # (Derived from raster overlay with ACS population; available via UW download)
+
+  - id: c007
+    label: "Census Tract GEOID"
+    definition: "Census tract FIPS identifier used for joining noise exposure to demographic data."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "GEOID"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c008
+    label: "Tract Population Estimate"
+    definition: "5-year ACS total population estimate (B01003_001) for the census tract, 2016-2020."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "estimate"
+    status: raw
+    hints:
+      category: "demographics"
+      unit: "persons"
+
+  - id: c009
+    label: "Total Noise Coverage (All Pixels)"
+    definition: "Total count of raster pixels within the census tract boundary."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "coverage_all"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c010
+    label: "Noise Coverage — 45-50 dBA"
+    definition: "Count of raster pixels with LAeq in the 45 to <50 dBA range within the census tract."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "coverage_4050"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c011
+    label: "Noise Coverage — 50-60 dBA"
+    definition: "Count of raster pixels with LAeq in the 50 to <60 dBA range within the census tract."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "coverage_5060"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c012
+    label: "Noise Coverage — 60-70 dBA"
+    definition: "Count of raster pixels with LAeq in the 60 to <70 dBA range within the census tract."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "coverage_6070"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c013
+    label: "Noise Coverage — 70-80 dBA"
+    definition: "Count of raster pixels with LAeq in the 70 to <80 dBA range within the census tract."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "coverage_7080"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c014
+    label: "Noise Coverage — 80-90 dBA"
+    definition: "Count of raster pixels with LAeq in the 80 to <90 dBA range within the census tract."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "coverage_8090"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c015
+    label: "Noise Coverage >= 90 dBA"
+    definition: "Count of raster pixels with LAeq at or above 90 dBA within the census tract."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "coverage_90"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c016
+    label: "No-Data Pixel Count"
+    definition: "Count of raster pixels with missing/NoData values (below 45 dBA threshold or outside modeled area) within the census tract."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "coverage_na"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  # ── Population Exposure Estimates (absolute) ────────────────────────
+
+  - id: c017
+    label: "Population Exposed 45-50 dBA"
+    definition: "Estimated number of persons exposed to transportation noise in the 45-50 dBA LAeq range."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise4050n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  - id: c018
+    label: "Population Exposed 50-60 dBA"
+    definition: "Estimated number of persons exposed to transportation noise in the 50-60 dBA LAeq range."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise5060n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  - id: c019
+    label: "Population Exposed 60-70 dBA"
+    definition: "Estimated number of persons exposed to transportation noise in the 60-70 dBA LAeq range."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise6070n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  - id: c020
+    label: "Population Exposed 70-80 dBA"
+    definition: "Estimated number of persons exposed to transportation noise in the 70-80 dBA LAeq range."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise7080n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  - id: c021
+    label: "Population Exposed 80-90 dBA"
+    definition: "Estimated number of persons exposed to transportation noise in the 80-90 dBA LAeq range."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise8090n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  - id: c022
+    label: "Population Exposed >= 90 dBA"
+    definition: "Estimated number of persons exposed to transportation noise at or above 90 dBA LAeq."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise90n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  # ── Population Exposure Estimates (proportion) ──────────────────────
+
+  - id: c023
+    label: "Proportion Exposed 45-50 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise in the 45-50 dBA LAeq range."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise4050p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"
+
+  - id: c024
+    label: "Proportion Exposed 50-60 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise in the 50-60 dBA LAeq range."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise5060p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"
+
+  - id: c025
+    label: "Proportion Exposed 60-70 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise in the 60-70 dBA LAeq range."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise6070p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"
+
+  - id: c026
+    label: "Proportion Exposed 70-80 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise in the 70-80 dBA LAeq range."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise7080p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"
+
+  - id: c027
+    label: "Proportion Exposed 80-90 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise in the 80-90 dBA LAeq range."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise8090p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"
+
+  - id: c028
+    label: "Proportion Exposed >= 90 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise at or above 90 dBA LAeq."
+    source: "DOT/BTS National Transportation Noise Map (UW derivative)"
+    original_id: "noise90p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"

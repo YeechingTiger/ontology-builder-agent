@@ -1,0 +1,46 @@
+schema_version: 1
+
+pipeline:
+  stage: ingest
+  pass: 1
+  started: 2026-03-20T00:00:00Z
+  last_updated: 2026-03-20T23:59:00Z
+
+scope:
+  completed_questions:
+    - purpose
+    - consumer
+    - ecosystem
+    - variable_modeling
+    - external_alignment
+  competency_questions_done: true
+
+progress:
+  total_concepts: 279
+  sources_ingested: 6
+  sources_remaining: 8
+  grouped: 0
+  placed: 0
+  created: 0
+
+staging_files:
+  - ingester-prism.yaml       # 11 concepts
+  - ingester-acag.yaml        # 10 concepts
+  - ingester-fara.yaml        # 149 concepts
+  - ingester-epa-walkability.yaml  # 53 concepts
+  - ingester-dot-noise.yaml   # 28 concepts
+  - ingester-ndi.yaml         # 28 concepts
+
+sources_not_yet_ingested:
+  - TEMIS (UV doses)
+  - MODIS NDVI (greenness)
+  - VIIRS NTL (nighttime light)
+  - NHDPlus HR (water proximity)
+  - FAQSD (EPA air quality daily)
+  - FBI UCR (crime rates)
+  - Census CBP/ZBP (business counts)
+  - TIGER Roads (road proximity)
+
+pending_reviews: []
+
+design_decisions: "../design-decisions.md"

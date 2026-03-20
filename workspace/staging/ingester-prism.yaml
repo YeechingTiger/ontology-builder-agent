@@ -1,0 +1,146 @@
+# PRISM Climate Group — Oregon State University
+# Ingested from official documentation: https://prism.oregonstate.edu/
+# Reference: https://prism.oregonstate.edu/documents/PRISM_datasets.pdf
+# GEE catalog: https://developers.google.com/earth-engine/datasets/catalog/OREGONSTATE_PRISM_Norm91m
+# Coverage: Conterminous United States
+# Spatial resolution: 800m (~26 arc-seconds) native; also available at 4km
+# Temporal coverage: Daily 1981-present, Monthly 1895-present, Annual 1895-present
+# Normals period: 1991-2020
+
+concepts:
+
+  # ── Core meteorological variables (daily / monthly / annual) ──────────
+
+  - id: c001
+    label: "Precipitation"
+    definition: "Total precipitation including rain and melted snow. 30-year average of monthly total precipitation ranges from 0.03 to 1046.09 mm across CONUS."
+    source: "PRISM Climate Data"
+    original_id: "ppt"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "mm"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c002
+    label: "Maximum Temperature"
+    definition: "Daily maximum air temperature. 30-year normals range from -10.78 to 46.63 degrees Celsius across CONUS."
+    source: "PRISM Climate Data"
+    original_id: "tmax"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "degrees Celsius"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c003
+    label: "Minimum Temperature"
+    definition: "Daily minimum air temperature. 30-year normals range from -21.9 to 29.79 degrees Celsius across CONUS."
+    source: "PRISM Climate Data"
+    original_id: "tmin"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "degrees Celsius"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c004
+    label: "Mean Temperature"
+    definition: "Mean daily air temperature, calculated as (tmin + tmax) / 2. 30-year normals range from -16.15 to 37.88 degrees Celsius across CONUS."
+    source: "PRISM Climate Data"
+    original_id: "tmean"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "degrees Celsius"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c005
+    label: "Mean Dewpoint Temperature"
+    definition: "Mean daily dewpoint temperature, a measure of atmospheric moisture content. 30-year normals range from -19.07 to 25.22 degrees Celsius across CONUS."
+    source: "PRISM Climate Data"
+    original_id: "tdmean"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "degrees Celsius"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c006
+    label: "Minimum Vapor Pressure Deficit"
+    definition: "Daily minimum vapor pressure deficit, the difference between saturation vapor pressure and actual vapor pressure. Indicates atmospheric moisture demand at its daily low point. 30-year normals range from 0 to 33.11 hPa across CONUS."
+    source: "PRISM Climate Data"
+    original_id: "vpdmin"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "hPa"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c007
+    label: "Maximum Vapor Pressure Deficit"
+    definition: "Daily maximum vapor pressure deficit, the difference between saturation vapor pressure and actual vapor pressure. Indicates peak atmospheric moisture demand. 30-year normals range from 0.37 to 94.11 hPa across CONUS."
+    source: "PRISM Climate Data"
+    original_id: "vpdmax"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "hPa"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  # ── Solar radiation variables (normals only: 1991-2020) ───────────────
+
+  - id: c008
+    label: "Total Solar Radiation (Horizontal Surface)"
+    definition: "Global shortwave solar radiation received on a horizontal surface. Computed using the TOPORAD model with cloud transmittance as input. Available as 30-year monthly normals only."
+    source: "PRISM Climate Data"
+    original_id: "soltotal"
+    status: raw
+    hints:
+      category: "Climate - Solar Radiation"
+      unit: "MJ m-2 day-1"
+      temporal_resolution: "Monthly normals (1991-2020)"
+      spatial_resolution: "800m"
+
+  - id: c009
+    label: "Solar Radiation (Sloped Surface)"
+    definition: "Global shortwave solar radiation received on a sloped surface, as defined by a 30-arc-second digital elevation model. Similar to soltotal but accounts for terrain slope and aspect. Available as 30-year monthly normals only."
+    source: "PRISM Climate Data"
+    original_id: "solslope"
+    status: raw
+    hints:
+      category: "Climate - Solar Radiation"
+      unit: "MJ m-2 day-1"
+      temporal_resolution: "Monthly normals (1991-2020)"
+      spatial_resolution: "800m"
+
+  - id: c010
+    label: "Clear Sky Solar Radiation"
+    definition: "Global shortwave solar radiation received on a horizontal surface under clear sky conditions (no clouds). Available as 30-year monthly normals only."
+    source: "PRISM Climate Data"
+    original_id: "solclear"
+    status: raw
+    hints:
+      category: "Climate - Solar Radiation"
+      unit: "MJ m-2 day-1"
+      temporal_resolution: "Monthly normals (1991-2020)"
+      spatial_resolution: "800m"
+
+  - id: c011
+    label: "Cloud Transmittance"
+    definition: "Effective atmospheric transmittance due to cloudiness. A dimensionless fraction between 0 and 1, where 1 represents perfectly clear skies. Available as 30-year monthly normals only."
+    source: "PRISM Climate Data"
+    original_id: "soltrans"
+    status: raw
+    hints:
+      category: "Climate - Solar Radiation"
+      unit: "dimensionless (fraction 0-1)"
+      temporal_resolution: "Monthly normals (1991-2020)"
+      spatial_resolution: "800m"

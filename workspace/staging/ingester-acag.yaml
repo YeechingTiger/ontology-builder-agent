@@ -1,0 +1,144 @@
+# ACAG V5 — Atmospheric Composition Analysis Group, Washington University in St. Louis
+# SatPM2.5: Satellite-derived surface PM2.5 estimates
+#
+# Primary dataset: V5.NA.05.02 (North American regional with composition)
+# Temporal coverage: 2000-2023
+# Spatial coverage: North America
+# Methodology: Satellite AOD (MODIS, MISR, SeaWiFS, VIIRS) + GEOS-Chem CTM + GWR calibration
+# File formats: NetCDF (.nc), ArcGIS ASCII (.asc.zip), WGS84 projection
+# License: CC BY 4.0
+#
+# Reference: van Donkelaar et al. (2024), "North American Fine Particulate Matter
+#   Chemical Composition for 2000-2022 from Satellites, Models, and Monitors:
+#   The Changing Contribution of Wildfires," ACS ES&T Air.
+#   DOI: 10.1021/acsestair.4c00151
+#
+# Sources:
+#   - https://sites.wustl.edu/acag/datasets/surface-pm2-5/
+#   - https://sites.wustl.edu/acag/datasets/surface-pm2-5-archive/
+#   - https://pubs.acs.org/doi/10.1021/acsestair.4c00151
+#
+# Also available (global, total PM2.5 only):
+#   V5.GL.05.02 — Global, 0.01 x 0.01 deg, annual/monthly, 1998-2023
+#   V6.GL.02.04 — Recommended global algorithm, 0.01 x 0.01 deg, annual/monthly, 1998-2023
+
+concepts:
+  - id: c001
+    label: "PM2.5 Total Concentration"
+    definition: "Satellite-derived estimate of total ground-level fine particulate matter (PM2.5) mass concentration, combining AOD retrievals from MODIS, MISR, SeaWiFS, and VIIRS with GEOS-Chem simulation and GWR calibration against ground monitors."
+    source: "ACAG V5"
+    original_id: "PM25"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c002
+    label: "Black Carbon (BC)"
+    definition: "Satellite-derived estimate of ground-level black carbon component of PM2.5 mass concentration. BC originates primarily from incomplete combustion of fossil fuels and biomass."
+    source: "ACAG V5"
+    original_id: "BC"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c003
+    label: "Mineral Dust (DUST)"
+    definition: "Satellite-derived estimate of ground-level mineral dust component of PM2.5 mass concentration. Dust originates from wind erosion of arid and semi-arid surfaces."
+    source: "ACAG V5"
+    original_id: "DUST"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c004
+    label: "Ammonium (NH4)"
+    definition: "Satellite-derived estimate of ground-level ammonium component of PM2.5 mass concentration. NH4 forms through neutralization of sulfuric and nitric acids by ammonia, primarily from agricultural emissions."
+    source: "ACAG V5"
+    original_id: "NH4"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c005
+    label: "Nitrate (NO3)"
+    definition: "Satellite-derived estimate of ground-level nitrate component of PM2.5 mass concentration. NO3 forms from atmospheric oxidation of nitrogen oxides (NOx) emitted by combustion sources and soils."
+    source: "ACAG V5"
+    original_id: "NO3"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c006
+    label: "Organic Matter (OM)"
+    definition: "Satellite-derived estimate of ground-level organic matter component of PM2.5 mass concentration. OM includes primary organic aerosol from combustion and secondary organic aerosol formed through atmospheric oxidation of volatile organic compounds."
+    source: "ACAG V5"
+    original_id: "OM"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c007
+    label: "Sulfate (SO4)"
+    definition: "Satellite-derived estimate of ground-level sulfate component of PM2.5 mass concentration. SO4 forms from atmospheric oxidation of sulfur dioxide (SO2), primarily emitted by coal combustion and industrial processes."
+    source: "ACAG V5"
+    original_id: "SO4"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c008
+    label: "Sea Salt (SS)"
+    definition: "Satellite-derived estimate of ground-level sea salt component of PM2.5 mass concentration. SS originates from ocean spray and is composed primarily of sodium chloride and other dissolved ocean salts."
+    source: "ACAG V5"
+    original_id: "SS"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c009
+    label: "Biomass Burning PM2.5 Contribution"
+    definition: "Satellite-derived estimate of the biomass burning (wildfire and prescribed fire) contribution to total ground-level PM2.5 mass concentration. Includes both total and component-level fire attribution."
+    source: "ACAG V5"
+    original_id: "BB"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c010
+    label: "PM2.5 Uncertainty"
+    definition: "Estimated uncertainty of the satellite-derived PM2.5 total concentration, reflecting combined uncertainties from AOD retrieval, model simulation, and GWR calibration."
+    source: "ACAG V5"
+    original_id: "PM25_UNC"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly"
+      spatial_resolution: "0.01 deg (~1 km)"

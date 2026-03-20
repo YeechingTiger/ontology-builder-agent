@@ -1,0 +1,1422 @@
+concepts:
+  # ============================================================
+  # GEOGRAPHIC / TRACT IDENTIFIERS
+  # ============================================================
+  - id: c001
+    label: "Census Tract FIPS Code"
+    definition: "11-digit Federal Information Processing Standard (FIPS) code uniquely identifying each census tract."
+    source: "USDA Food Access Research Atlas"
+    original_id: "CensusTract"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c002
+    label: "State"
+    definition: "State name where the census tract is located."
+    source: "USDA Food Access Research Atlas"
+    original_id: "State"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c003
+    label: "County"
+    definition: "County name where the census tract is located."
+    source: "USDA Food Access Research Atlas"
+    original_id: "County"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c004
+    label: "Urban Tract Flag"
+    definition: "Flag indicating whether the tract is classified as urban, based on 2010 Census population-weighted centroid (urban if population >= 2,500)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "Urban"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c005
+    label: "Rural Tract Flag"
+    definition: "Flag indicating whether the tract is classified as rural, based on 2010 Census population-weighted centroid (rural if population < 2,500)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "Rural"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c006
+    label: "Census Urban Area Type 2010"
+    definition: "Census urban or rural area type classification from the 2010 Census."
+    source: "USDA Food Access Research Atlas"
+    original_id: "UATYP10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # GENERAL TRACT CHARACTERISTICS
+  # ============================================================
+  - id: c007
+    label: "Population 2010, Tract Total"
+    definition: "Total number of individuals residing in a tract, from the 2010 Census of Population and Housing aggregated at the census tract level."
+    source: "USDA Food Access Research Atlas"
+    original_id: "POP2010"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c008
+    label: "Housing Units 2010, Tract Total"
+    definition: "Total count of housing units in the census tract, from the 2010 Census aerially allocated to half-km grids."
+    source: "USDA Food Access Research Atlas"
+    original_id: "OHU2010"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c009
+    label: "Group Quarters, Tract Population Residing In, Number"
+    definition: "Number of people in the tract residing in group quarters such as dormitories, military bases, or institutions (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "NUMGQTRS"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c010
+    label: "Group Quarters, Tract Population Residing In, Share"
+    definition: "Percentage of the tract population residing in group quarters such as dormitories, military bases, or institutions (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "PCTGQTRS"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c011
+    label: "Group Quarters Flag"
+    definition: "Flag indicating a tract where 67% or more of the population lives in group quarters such as dormitories, military bases, or institutions (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "GroupQuartersFlag"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c012
+    label: "Low-Income Tract"
+    definition: "Tract with a poverty rate of 20% or more, or median family income at or below 80% of the state-wide or metropolitan area median family income. Uses Treasury Department New Markets Tax Credit (NMTC) criteria. Income data from 2014-18 American Community Survey."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LowIncomeTracts"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c013
+    label: "Poverty Rate"
+    definition: "Share of the tract population living with income at or below the Federal poverty thresholds by family size (2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "PovertyRate"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c014
+    label: "Median Family Income"
+    definition: "Median family income distribution including families with no income for the census tract (2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "MedianFamilyIncome"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW-INCOME AND LOW-ACCESS TRACT FLAGS (LILA)
+  # ============================================================
+  - id: c015
+    label: "Low-Income and Low-Access Tract, 1 Mile / 10 Miles"
+    definition: "Low-income tract where at least 500 people or 33% of the population lives more than 1 mile (urban) or 10 miles (rural) from the nearest supermarket, supercenter, or large grocery store. Uses 2019 STARS/TDLinx store directory, 2010 Census, and 2014-18 ACS."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LILATracts_1And10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c016
+    label: "Low-Income and Low-Access Tract, 1/2 Mile / 10 Miles"
+    definition: "Low-income tract where at least 500 people or 33% of the population lives more than 1/2 mile (urban) or 10 miles (rural) from the nearest supermarket. Uses 2019 store directory, 2010 Census, and 2014-18 ACS."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LILATracts_halfAnd10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c017
+    label: "Low-Income and Low-Access Tract, 1 Mile / 20 Miles"
+    definition: "Low-income tract where at least 500 people or 33% of the population lives more than 1 mile (urban) or 20 miles (rural) from the nearest supermarket. Uses 2019 STARS/TDLinx store directory, 2010 Census, and 2014-18 ACS."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LILATracts_1And20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c018
+    label: "Low-Income and Low-Access Tract, Vehicle Access / 20 Miles"
+    definition: "Low-income tract where at least 100 households are more than 1/2 mile from the nearest supermarket and have no vehicle access, OR at least 500 people or 33% live more than 20 miles from supermarket. Uses 2019 store directory, 2010 Census, and 2014-18 ACS."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LILATracts_Vehicle"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW-ACCESS TRACT FLAGS (ALL INCOME LEVELS)
+  # ============================================================
+  - id: c019
+    label: "Low-Access Tract, 1 Mile / 10 Miles"
+    definition: "Tract (all income levels) where at least 500 people or 33% of the population lives more than 1 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LA1and10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c020
+    label: "Low-Access Tract, 1/2 Mile / 10 Miles"
+    definition: "Tract (all income levels) where at least 500 people or 33% of the population lives more than 1/2 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LAhalfand10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c021
+    label: "Low-Access Tract, 1 Mile / 20 Miles"
+    definition: "Tract (all income levels) where at least 500 people or 33% of the population lives more than 1 mile (urban) or 20 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LA1and20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c022
+    label: "Low-Access Tract, 1/2 Mile (Urban Only)"
+    definition: "Urban tract where at least 500 people or 33% of the population lives more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LATracts_half"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c023
+    label: "Low-Access Tract, 1 Mile (Urban Only)"
+    definition: "Urban tract where at least 500 people or 33% of the population lives more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LATracts1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c024
+    label: "Low-Access Tract, 10 Miles (Rural Only)"
+    definition: "Rural tract where at least 500 people or 33% of the population lives more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LATracts10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c025
+    label: "Low-Access Tract, 20 Miles (Rural Only)"
+    definition: "Rural tract where at least 500 people or 33% of the population lives more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LATracts20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c026
+    label: "Low-Access Tract, Vehicle Access / 20 Miles"
+    definition: "Tract where at least 100 households are more than 1/2 mile from the nearest supermarket and have no vehicle, OR at least 500 people or 33% live more than 20 miles from supermarket (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "LATractsVehicle_20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # VEHICLE ACCESS FLAGS
+  # ============================================================
+  - id: c027
+    label: "Vehicle Access Flag, Low Vehicle Access Tract"
+    definition: "Flag for tract with at least 100 households more than 1/2 mile from the nearest supermarket and without vehicle access (2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "HUNVFlag"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c028
+    label: "Total Housing Units Without a Vehicle"
+    definition: "Total count of all housing units in the tract that lack vehicle access (2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractHUNV"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # TOTAL POPULATION SUBGROUP COUNTS (TRACT-LEVEL)
+  # ============================================================
+  - id: c029
+    label: "Low-Income Population, Tract Total"
+    definition: "Total count of low-income individuals (income at or below 200% of Federal poverty thresholds) in the tract (2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractLOWI"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c030
+    label: "Children (Age 0-17), Tract Total"
+    definition: "Total count of individuals aged 0-17 in the tract (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractKids"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c031
+    label: "Seniors (Age 65+), Tract Total"
+    definition: "Total count of individuals aged 65 and older in the tract (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractSeniors"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c032
+    label: "White Population, Tract Total"
+    definition: "Total count of White individuals in the tract (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractWhite"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c033
+    label: "Black or African American Population, Tract Total"
+    definition: "Total count of Black or African American individuals in the tract (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractBlack"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c034
+    label: "Asian Population, Tract Total"
+    definition: "Total count of Asian individuals in the tract (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractAsian"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c035
+    label: "Native Hawaiian or Other Pacific Islander Population, Tract Total"
+    definition: "Total count of Native Hawaiian or Other Pacific Islander individuals in the tract (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractNHOPI"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c036
+    label: "American Indian or Alaska Native Population, Tract Total"
+    definition: "Total count of American Indian or Alaska Native individuals in the tract (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractAIAN"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c037
+    label: "Other or Multiple Race Population, Tract Total"
+    definition: "Total count of individuals identifying as other race or multiple races in the tract (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractOMultir"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c038
+    label: "Hispanic or Latino Population, Tract Total"
+    definition: "Total count of Hispanic or Latino individuals in the tract (2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractHispanic"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c039
+    label: "SNAP Households, Tract Total"
+    definition: "Total count of households receiving Supplemental Nutrition Assistance Program (SNAP) benefits in the tract (2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "TractSNAP"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - TOTAL POPULATION AT 1/2 MILE
+  # ============================================================
+  - id: c040
+    label: "Low Access, People at 1/2 Mile, Number"
+    definition: "Count of all individuals living more than 1/2 mile from the nearest supermarket, supercenter, or large grocery store (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lapophalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c041
+    label: "Low Access, People at 1/2 Mile, Share"
+    definition: "Percentage of the tract population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lapophalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - TOTAL POPULATION AT 1 MILE
+  # ============================================================
+  - id: c042
+    label: "Low Access, People at 1 Mile, Number"
+    definition: "Count of all individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lapop1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c043
+    label: "Low Access, People at 1 Mile, Share"
+    definition: "Percentage of the tract population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lapop1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - TOTAL POPULATION AT 10 MILES
+  # ============================================================
+  - id: c044
+    label: "Low Access, People at 10 Miles, Number"
+    definition: "Count of all individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lapop10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c045
+    label: "Low Access, People at 10 Miles, Share"
+    definition: "Percentage of the tract population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lapop10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - TOTAL POPULATION AT 20 MILES
+  # ============================================================
+  - id: c046
+    label: "Low Access, People at 20 Miles, Number"
+    definition: "Count of all individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lapop20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c047
+    label: "Low Access, People at 20 Miles, Share"
+    definition: "Percentage of the tract population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lapop20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - COMBINED URBAN/RURAL DISTANCE POPULATION COUNTS
+  # ============================================================
+  - id: c048
+    label: "Low Access, People at 1 or 10 Miles, Number"
+    definition: "Count of all individuals living more than 1 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lapop1_10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c049
+    label: "Low Access, People at 1/2 or 10 Miles, Number"
+    definition: "Count of all individuals living more than 1/2 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lapop05_10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c050
+    label: "Low Access, People at 1 or 20 Miles, Number"
+    definition: "Count of all individuals living more than 1 mile (urban) or 20 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lapop1_20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - LOW-INCOME POPULATION AT 1/2 MILE
+  # ============================================================
+  - id: c051
+    label: "Low Access, Low-Income People at 1/2 Mile, Number"
+    definition: "Count of low-income individuals (income at or below 200% of Federal poverty thresholds) living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lalowihalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c052
+    label: "Low Access, Low-Income People at 1/2 Mile, Share"
+    definition: "Percentage of low-income population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lalowihalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - LOW-INCOME POPULATION AT 1 MILE
+  # ============================================================
+  - id: c053
+    label: "Low Access, Low-Income People at 1 Mile, Number"
+    definition: "Count of low-income individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lalowi1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c054
+    label: "Low Access, Low-Income People at 1 Mile, Share"
+    definition: "Percentage of low-income population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lalowi1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - LOW-INCOME POPULATION AT 10 MILES
+  # ============================================================
+  - id: c055
+    label: "Low Access, Low-Income People at 10 Miles, Number"
+    definition: "Count of low-income individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lalowi10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c056
+    label: "Low Access, Low-Income People at 10 Miles, Share"
+    definition: "Percentage of low-income population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lalowi10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - LOW-INCOME POPULATION AT 20 MILES
+  # ============================================================
+  - id: c057
+    label: "Low Access, Low-Income People at 20 Miles, Number"
+    definition: "Count of low-income individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lalowi20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c058
+    label: "Low Access, Low-Income People at 20 Miles, Share"
+    definition: "Percentage of low-income population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lalowi20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - LOW-INCOME COMBINED URBAN/RURAL DISTANCE COUNTS
+  # ============================================================
+  - id: c059
+    label: "Low Access, Low-Income People at 1 or 10 Miles, Number"
+    definition: "Count of low-income individuals living more than 1 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lalowi1_10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c060
+    label: "Low Access, Low-Income People at 1/2 or 10 Miles, Number"
+    definition: "Count of low-income individuals living more than 1/2 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lalowi05_10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c061
+    label: "Low Access, Low-Income People at 1 or 20 Miles, Number"
+    definition: "Count of low-income individuals living more than 1 mile (urban) or 20 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lalowi1_20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - CHILDREN (AGE 0-17) AT EACH DISTANCE
+  # ============================================================
+  - id: c062
+    label: "Low Access, Children Age 0-17 at 1/2 Mile, Number"
+    definition: "Count of individuals aged 0-17 living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lakidshalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c063
+    label: "Low Access, Children Age 0-17 at 1/2 Mile, Share"
+    definition: "Percentage of children aged 0-17 living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lakidshalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c064
+    label: "Low Access, Children Age 0-17 at 1 Mile, Number"
+    definition: "Count of individuals aged 0-17 living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lakids1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c065
+    label: "Low Access, Children Age 0-17 at 1 Mile, Share"
+    definition: "Percentage of children aged 0-17 living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lakids1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c066
+    label: "Low Access, Children Age 0-17 at 10 Miles, Number"
+    definition: "Count of individuals aged 0-17 living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lakids10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c067
+    label: "Low Access, Children Age 0-17 at 10 Miles, Share"
+    definition: "Percentage of children aged 0-17 living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lakids10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c068
+    label: "Low Access, Children Age 0-17 at 20 Miles, Number"
+    definition: "Count of individuals aged 0-17 living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lakids20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c069
+    label: "Low Access, Children Age 0-17 at 20 Miles, Share"
+    definition: "Percentage of children aged 0-17 living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lakids20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - SENIORS (AGE 65+) AT EACH DISTANCE
+  # ============================================================
+  - id: c070
+    label: "Low Access, Seniors Age 65+ at 1/2 Mile, Number"
+    definition: "Count of individuals aged 65 and older living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laseniorshalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c071
+    label: "Low Access, Seniors Age 65+ at 1/2 Mile, Share"
+    definition: "Percentage of seniors aged 65+ living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laseniorshalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c072
+    label: "Low Access, Seniors Age 65+ at 1 Mile, Number"
+    definition: "Count of individuals aged 65 and older living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laseniors1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c073
+    label: "Low Access, Seniors Age 65+ at 1 Mile, Share"
+    definition: "Percentage of seniors aged 65+ living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laseniors1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c074
+    label: "Low Access, Seniors Age 65+ at 10 Miles, Number"
+    definition: "Count of individuals aged 65 and older living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laseniors10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c075
+    label: "Low Access, Seniors Age 65+ at 10 Miles, Share"
+    definition: "Percentage of seniors aged 65+ living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laseniors10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c076
+    label: "Low Access, Seniors Age 65+ at 20 Miles, Number"
+    definition: "Count of individuals aged 65 and older living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laseniors20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c077
+    label: "Low Access, Seniors Age 65+ at 20 Miles, Share"
+    definition: "Percentage of seniors aged 65+ living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laseniors20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - WHITE POPULATION AT EACH DISTANCE
+  # ============================================================
+  - id: c078
+    label: "Low Access, White Population at 1/2 Mile, Number"
+    definition: "Count of White individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lawhitehalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c079
+    label: "Low Access, White Population at 1/2 Mile, Share"
+    definition: "Percentage of White population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lawhitehalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c080
+    label: "Low Access, White Population at 1 Mile, Number"
+    definition: "Count of White individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lawhite1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c081
+    label: "Low Access, White Population at 1 Mile, Share"
+    definition: "Percentage of White population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lawhite1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c082
+    label: "Low Access, White Population at 10 Miles, Number"
+    definition: "Count of White individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lawhite10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c083
+    label: "Low Access, White Population at 10 Miles, Share"
+    definition: "Percentage of White population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lawhite10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c084
+    label: "Low Access, White Population at 20 Miles, Number"
+    definition: "Count of White individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lawhite20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c085
+    label: "Low Access, White Population at 20 Miles, Share"
+    definition: "Percentage of White population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lawhite20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - BLACK/AFRICAN AMERICAN POPULATION AT EACH DISTANCE
+  # ============================================================
+  - id: c086
+    label: "Low Access, Black Population at 1/2 Mile, Number"
+    definition: "Count of Black or African American individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lablackhalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c087
+    label: "Low Access, Black Population at 1/2 Mile, Share"
+    definition: "Percentage of Black or African American population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lablackhalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c088
+    label: "Low Access, Black Population at 1 Mile, Number"
+    definition: "Count of Black or African American individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lablack1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c089
+    label: "Low Access, Black Population at 1 Mile, Share"
+    definition: "Percentage of Black or African American population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lablack1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c090
+    label: "Low Access, Black Population at 10 Miles, Number"
+    definition: "Count of Black or African American individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lablack10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c091
+    label: "Low Access, Black Population at 10 Miles, Share"
+    definition: "Percentage of Black or African American population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lablack10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c092
+    label: "Low Access, Black Population at 20 Miles, Number"
+    definition: "Count of Black or African American individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lablack20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c093
+    label: "Low Access, Black Population at 20 Miles, Share"
+    definition: "Percentage of Black or African American population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lablack20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - ASIAN POPULATION AT EACH DISTANCE
+  # ============================================================
+  - id: c094
+    label: "Low Access, Asian Population at 1/2 Mile, Number"
+    definition: "Count of Asian individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laasianhalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c095
+    label: "Low Access, Asian Population at 1/2 Mile, Share"
+    definition: "Percentage of Asian population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laasianhalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c096
+    label: "Low Access, Asian Population at 1 Mile, Number"
+    definition: "Count of Asian individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laasian1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c097
+    label: "Low Access, Asian Population at 1 Mile, Share"
+    definition: "Percentage of Asian population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laasian1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c098
+    label: "Low Access, Asian Population at 10 Miles, Number"
+    definition: "Count of Asian individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laasian10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c099
+    label: "Low Access, Asian Population at 10 Miles, Share"
+    definition: "Percentage of Asian population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laasian10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c100
+    label: "Low Access, Asian Population at 20 Miles, Number"
+    definition: "Count of Asian individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laasian20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c101
+    label: "Low Access, Asian Population at 20 Miles, Share"
+    definition: "Percentage of Asian population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laasian20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - NATIVE HAWAIIAN/PACIFIC ISLANDER AT EACH DISTANCE
+  # ============================================================
+  - id: c102
+    label: "Low Access, Native Hawaiian/Pacific Islander at 1/2 Mile, Number"
+    definition: "Count of Native Hawaiian or Other Pacific Islander individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lanhopihalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c103
+    label: "Low Access, Native Hawaiian/Pacific Islander at 1/2 Mile, Share"
+    definition: "Percentage of Native Hawaiian or Other Pacific Islander population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lanhopihalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c104
+    label: "Low Access, Native Hawaiian/Pacific Islander at 1 Mile, Number"
+    definition: "Count of Native Hawaiian or Other Pacific Islander individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lanhopi1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c105
+    label: "Low Access, Native Hawaiian/Pacific Islander at 1 Mile, Share"
+    definition: "Percentage of Native Hawaiian or Other Pacific Islander population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lanhopi1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c106
+    label: "Low Access, Native Hawaiian/Pacific Islander at 10 Miles, Number"
+    definition: "Count of Native Hawaiian or Other Pacific Islander individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lanhopi10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c107
+    label: "Low Access, Native Hawaiian/Pacific Islander at 10 Miles, Share"
+    definition: "Percentage of Native Hawaiian or Other Pacific Islander population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lanhopi10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c108
+    label: "Low Access, Native Hawaiian/Pacific Islander at 20 Miles, Number"
+    definition: "Count of Native Hawaiian or Other Pacific Islander individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lanhopi20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c109
+    label: "Low Access, Native Hawaiian/Pacific Islander at 20 Miles, Share"
+    definition: "Percentage of Native Hawaiian or Other Pacific Islander population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lanhopi20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - AMERICAN INDIAN/ALASKA NATIVE AT EACH DISTANCE
+  # ============================================================
+  - id: c110
+    label: "Low Access, American Indian/Alaska Native at 1/2 Mile, Number"
+    definition: "Count of American Indian or Alaska Native individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laianhalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c111
+    label: "Low Access, American Indian/Alaska Native at 1/2 Mile, Share"
+    definition: "Percentage of American Indian or Alaska Native population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laianhalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c112
+    label: "Low Access, American Indian/Alaska Native at 1 Mile, Number"
+    definition: "Count of American Indian or Alaska Native individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laian1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c113
+    label: "Low Access, American Indian/Alaska Native at 1 Mile, Share"
+    definition: "Percentage of American Indian or Alaska Native population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laian1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c114
+    label: "Low Access, American Indian/Alaska Native at 10 Miles, Number"
+    definition: "Count of American Indian or Alaska Native individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laian10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c115
+    label: "Low Access, American Indian/Alaska Native at 10 Miles, Share"
+    definition: "Percentage of American Indian or Alaska Native population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laian10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c116
+    label: "Low Access, American Indian/Alaska Native at 20 Miles, Number"
+    definition: "Count of American Indian or Alaska Native individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laian20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c117
+    label: "Low Access, American Indian/Alaska Native at 20 Miles, Share"
+    definition: "Percentage of American Indian or Alaska Native population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laian20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - OTHER/MULTIPLE RACE POPULATION AT EACH DISTANCE
+  # ============================================================
+  - id: c118
+    label: "Low Access, Other/Multiple Race at 1/2 Mile, Number"
+    definition: "Count of individuals identifying as other race or multiple races living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laomultirhalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c119
+    label: "Low Access, Other/Multiple Race at 1/2 Mile, Share"
+    definition: "Percentage of other/multiple race population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laomultirhalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c120
+    label: "Low Access, Other/Multiple Race at 1 Mile, Number"
+    definition: "Count of individuals identifying as other race or multiple races living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laomultir1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c121
+    label: "Low Access, Other/Multiple Race at 1 Mile, Share"
+    definition: "Percentage of other/multiple race population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laomultir1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c122
+    label: "Low Access, Other/Multiple Race at 10 Miles, Number"
+    definition: "Count of individuals identifying as other race or multiple races living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laomultir10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c123
+    label: "Low Access, Other/Multiple Race at 10 Miles, Share"
+    definition: "Percentage of other/multiple race population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laomultir10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c124
+    label: "Low Access, Other/Multiple Race at 20 Miles, Number"
+    definition: "Count of individuals identifying as other race or multiple races living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laomultir20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c125
+    label: "Low Access, Other/Multiple Race at 20 Miles, Share"
+    definition: "Percentage of other/multiple race population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "laomultir20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - HISPANIC/LATINO POPULATION AT EACH DISTANCE
+  # ============================================================
+  - id: c126
+    label: "Low Access, Hispanic/Latino at 1/2 Mile, Number"
+    definition: "Count of Hispanic or Latino individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahisphalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c127
+    label: "Low Access, Hispanic/Latino at 1/2 Mile, Share"
+    definition: "Percentage of Hispanic or Latino population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahisphalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c128
+    label: "Low Access, Hispanic/Latino at 1 Mile, Number"
+    definition: "Count of Hispanic or Latino individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahisp1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c129
+    label: "Low Access, Hispanic/Latino at 1 Mile, Share"
+    definition: "Percentage of Hispanic or Latino population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahisp1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c130
+    label: "Low Access, Hispanic/Latino at 10 Miles, Number"
+    definition: "Count of Hispanic or Latino individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahisp10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c131
+    label: "Low Access, Hispanic/Latino at 10 Miles, Share"
+    definition: "Percentage of Hispanic or Latino population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahisp10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c132
+    label: "Low Access, Hispanic/Latino at 20 Miles, Number"
+    definition: "Count of Hispanic or Latino individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahisp20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c133
+    label: "Low Access, Hispanic/Latino at 20 Miles, Share"
+    definition: "Percentage of Hispanic or Latino population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahisp20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - HOUSING UNITS WITHOUT VEHICLE AT EACH DISTANCE
+  # ============================================================
+  - id: c134
+    label: "Low Access, Housing Units Without Vehicle at 1/2 Mile, Number"
+    definition: "Count of housing units more than 1/2 mile from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahunvhalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c135
+    label: "Low Access, Housing Units Without Vehicle at 1/2 Mile, Share"
+    definition: "Percentage of housing units more than 1/2 mile from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahunvhalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c136
+    label: "Low Access, Housing Units Without Vehicle at 1 Mile, Number"
+    definition: "Count of housing units more than 1 mile from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahunv1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c137
+    label: "Low Access, Housing Units Without Vehicle at 1 Mile, Share"
+    definition: "Percentage of housing units more than 1 mile from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahunv1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c138
+    label: "Low Access, Housing Units Without Vehicle at 10 Miles, Number"
+    definition: "Count of housing units more than 10 miles from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahunv10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c139
+    label: "Low Access, Housing Units Without Vehicle at 10 Miles, Share"
+    definition: "Percentage of housing units more than 10 miles from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahunv10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c140
+    label: "Low Access, Housing Units Without Vehicle at 20 Miles, Number"
+    definition: "Count of housing units more than 20 miles from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahunv20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c141
+    label: "Low Access, Housing Units Without Vehicle at 20 Miles, Share"
+    definition: "Percentage of housing units more than 20 miles from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lahunv20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  # ============================================================
+  # LOW ACCESS - SNAP HOUSEHOLDS AT EACH DISTANCE
+  # ============================================================
+  - id: c142
+    label: "Low Access, SNAP Households at 1/2 Mile, Number"
+    definition: "Count of SNAP-receiving households more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lasnaphalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c143
+    label: "Low Access, SNAP Households at 1/2 Mile, Share"
+    definition: "Percentage of SNAP-receiving households more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lasnaphalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c144
+    label: "Low Access, SNAP Households at 1 Mile, Number"
+    definition: "Count of SNAP-receiving households more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lasnap1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c145
+    label: "Low Access, SNAP Households at 1 Mile, Share"
+    definition: "Percentage of SNAP-receiving households more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lasnap1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c146
+    label: "Low Access, SNAP Households at 10 Miles, Number"
+    definition: "Count of SNAP-receiving households more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lasnap10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c147
+    label: "Low Access, SNAP Households at 10 Miles, Share"
+    definition: "Percentage of SNAP-receiving households more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lasnap10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c148
+    label: "Low Access, SNAP Households at 20 Miles, Number"
+    definition: "Count of SNAP-receiving households more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lasnap20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c149
+    label: "Low Access, SNAP Households at 20 Miles, Share"
+    definition: "Percentage of SNAP-receiving households more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source: "USDA Food Access Research Atlas"
+    original_id: "lasnap20share"
+    status: raw
+    hints:
+      category: "Food Access"

@@ -1,0 +1,560 @@
+# EPA National Walkability Index — Block Group level, static (2021 release, 2018 ACS data)
+# Source: EPA Smart Location Database v3.0
+# Documentation: https://www.epa.gov/smartgrowth/national-walkability-index-user-guide-and-methodology
+# ArcGIS REST: https://geodata.epa.gov/arcgis/rest/services/OA/WalkabilityIndex/MapServer/0
+# Spatial unit: Census Block Group
+# Total fields: ~130 (key variables extracted below)
+
+concepts:
+
+  # ── Geographic Identifiers ──────────────────────────────────────────
+
+  - id: c001
+    label: "Block Group FIPS Code (2010)"
+    definition: "Census block group 12-digit FIPS code from the 2010 Census."
+    source: "EPA National Walkability Index"
+    original_id: "GEOID10"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c002
+    label: "Block Group FIPS Code (2020)"
+    definition: "Census block group 12-digit FIPS code from the 2020 Census."
+    source: "EPA National Walkability Index"
+    original_id: "GEOID20"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c003
+    label: "State FIPS Code"
+    definition: "State FIPS code for the block group."
+    source: "EPA National Walkability Index"
+    original_id: "STATEFP"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c004
+    label: "County FIPS Code"
+    definition: "County FIPS code for the block group."
+    source: "EPA National Walkability Index"
+    original_id: "COUNTYFP"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c005
+    label: "Census Tract FIPS Code"
+    definition: "Census tract FIPS code in which the block group resides."
+    source: "EPA National Walkability Index"
+    original_id: "TRACTCE"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c006
+    label: "CBSA Code"
+    definition: "FIPS code for Core-Based Statistical Area in which the block group resides."
+    source: "EPA National Walkability Index"
+    original_id: "CBSA"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c007
+    label: "CBSA Name"
+    definition: "Name of the Core-Based Statistical Area in which the block group resides."
+    source: "EPA National Walkability Index"
+    original_id: "CBSA_Name"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "text"
+
+  - id: c008
+    label: "CSA Code"
+    definition: "Combined Statistical Area code for the block group."
+    source: "EPA National Walkability Index"
+    original_id: "CSA"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  # ── Composite Walkability Index ─────────────────────────────────────
+
+  - id: c009
+    label: "National Walkability Index"
+    definition: "Composite walkability score from 1 (least walkable) to 20 (most walkable), derived from ranked scores of employment-household entropy (D2A), employment mix (D2B), intersection density (D3B), and transit proximity (D4A). Formula: NatWalkInd = (D2A_Ranked + D2B_Ranked + D3B_Ranked + D4A_Ranked) / 4, then placed into 20 quantiles."
+    source: "EPA National Walkability Index"
+    original_id: "NatWalkInd"
+    status: raw
+    hints:
+      category: "walkability"
+      unit: "index (1-20)"
+
+  # ── Ranked Input Variables (1-20 quantile rank) ─────────────────────
+
+  - id: c010
+    label: "Employment & Household Entropy — Ranked"
+    definition: "Quantile rank (1-20) of D2A_EPHHM: employment and household entropy. A block group with a diverse set of employment types (office, retail, service) plus occupied housing has a high value."
+    source: "EPA National Walkability Index"
+    original_id: "D2A_Ranked"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "rank (1-20)"
+
+  - id: c011
+    label: "Employment Mix (8-tier) — Ranked"
+    definition: "Quantile rank (1-20) of D2B_E8MIXA: 8-tier employment entropy using a static denominator of 8 employment types."
+    source: "EPA National Walkability Index"
+    original_id: "D2B_Ranked"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "rank (1-20)"
+
+  - id: c012
+    label: "Street Intersection Density — Ranked"
+    definition: "Quantile rank (1-20) of D3B: weighted street intersection density. Auto-oriented intersections receive zero weight; pedestrian-oriented 3-way and 4+-way intersections receive increasing weights."
+    source: "EPA National Walkability Index"
+    original_id: "D3B_Ranked"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "rank (1-20)"
+
+  - id: c013
+    label: "Distance to Nearest Transit Stop — Ranked"
+    definition: "Quantile rank (1, 13-20) of D4A: distance from population-weighted centroid to nearest transit stop (meters). Shorter distances yield higher walkability. Block groups with no transit within 0.75 mi receive rank 1."
+    source: "EPA National Walkability Index"
+    original_id: "D4A_Ranked"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "rank (1 or 13-20)"
+
+  # ── D1: Density Variables ───────────────────────────────────────────
+
+  - id: c014
+    label: "Gross Residential Density"
+    definition: "Housing units per acre on unprotected land in the block group."
+    source: "EPA National Walkability Index"
+    original_id: "D1A"
+    status: raw
+    hints:
+      category: "density"
+      unit: "housing units / acre"
+
+  - id: c015
+    label: "Gross Population Density"
+    definition: "People per acre on unprotected land in the block group."
+    source: "EPA National Walkability Index"
+    original_id: "D1B"
+    status: raw
+    hints:
+      category: "density"
+      unit: "people / acre"
+
+  - id: c016
+    label: "Gross Employment Density"
+    definition: "Jobs per acre on unprotected land in the block group."
+    source: "EPA National Walkability Index"
+    original_id: "D1C"
+    status: raw
+    hints:
+      category: "density"
+      unit: "jobs / acre"
+
+  - id: c017
+    label: "Gross Activity Density"
+    definition: "Employment plus housing units per acre on unprotected land."
+    source: "EPA National Walkability Index"
+    original_id: "D1D"
+    status: raw
+    hints:
+      category: "density"
+      unit: "(jobs + HU) / acre"
+
+  # ── D2: Diversity / Land Use Mix Variables ──────────────────────────
+
+  - id: c018
+    label: "Jobs per Household"
+    definition: "Ratio of total employment to occupied housing units in the block group."
+    source: "EPA National Walkability Index"
+    original_id: "D2A_JPHH"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "ratio"
+
+  - id: c019
+    label: "Employment & Household Entropy"
+    definition: "Entropy measure of the mix among employment categories and occupied housing. Ranges from 0 (single use) to 1 (perfectly balanced)."
+    source: "EPA National Walkability Index"
+    original_id: "D2A_EPHHM"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c020
+    label: "Employment Entropy (5-tier, observed)"
+    definition: "Entropy of employment across 5 categories (retail, office, industrial, service, entertainment) using observed number of types as denominator."
+    source: "EPA National Walkability Index"
+    original_id: "D2B_E5MIX"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c021
+    label: "Employment Entropy (5-tier, static)"
+    definition: "Entropy of employment across 5 categories using a static denominator of 5."
+    source: "EPA National Walkability Index"
+    original_id: "D2B_E5MIXA"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c022
+    label: "Employment Entropy (8-tier, observed)"
+    definition: "Entropy of employment across 8 categories using observed number of types as denominator."
+    source: "EPA National Walkability Index"
+    original_id: "D2B_E8MIX"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c023
+    label: "Employment Entropy (8-tier, static)"
+    definition: "Entropy of employment across 8 categories (retail, office, industrial, service, entertainment, education, health, public admin) using static denominator of 8."
+    source: "EPA National Walkability Index"
+    original_id: "D2B_E8MIXA"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c024
+    label: "Trip Production Entropy (5-tier)"
+    definition: "Trip-production-based entropy across all 5 employment types plus households."
+    source: "EPA National Walkability Index"
+    original_id: "D2C_TRPMX1"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c025
+    label: "Trip Equilibrium Index"
+    definition: "Trip equilibrium index; value of 1 indicates a balance between trip production and attraction."
+    source: "EPA National Walkability Index"
+    original_id: "D2C_TRIPEQ"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "index (0-1)"
+
+  # ── D3: Design (Street Network) Variables ───────────────────────────
+
+  - id: c026
+    label: "Total Road Network Density"
+    definition: "Facility miles of total road network per square mile."
+    source: "EPA National Walkability Index"
+    original_id: "D3A"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "road miles / sq mi"
+
+  - id: c027
+    label: "Auto-Oriented Network Density"
+    definition: "Facility miles of auto-oriented links per square mile."
+    source: "EPA National Walkability Index"
+    original_id: "D3AAO"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "road miles / sq mi"
+
+  - id: c028
+    label: "Multi-Modal Network Density"
+    definition: "Facility miles of multi-modal links per square mile."
+    source: "EPA National Walkability Index"
+    original_id: "D3AMM"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "road miles / sq mi"
+
+  - id: c029
+    label: "Pedestrian-Oriented Network Density"
+    definition: "Facility miles of pedestrian-oriented links per square mile."
+    source: "EPA National Walkability Index"
+    original_id: "D3APO"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "road miles / sq mi"
+
+  - id: c030
+    label: "Weighted Street Intersection Density"
+    definition: "Weighted street intersection density combining auto, multi-modal, and pedestrian intersection types, per square mile. Auto intersections receive zero weight."
+    source: "EPA National Walkability Index"
+    original_id: "D3B"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "intersections / sq mi"
+
+  - id: c031
+    label: "Pedestrian 4+-Way Intersection Density"
+    definition: "Pedestrian-oriented 4-or-more-leg intersection density per square mile."
+    source: "EPA National Walkability Index"
+    original_id: "D3BPO4"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "intersections / sq mi"
+
+  # ── D4: Transit Accessibility Variables ─────────────────────────────
+
+  - id: c032
+    label: "Distance to Nearest Transit Stop"
+    definition: "Distance in meters from the population-weighted centroid of the block group to the nearest transit stop."
+    source: "EPA National Walkability Index"
+    original_id: "D4A"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "meters"
+
+  - id: c033
+    label: "Jobs Near Fixed-Guideway Transit (0.25 mi)"
+    definition: "Proportion of employment within 0.25 miles of a fixed-guideway transit stop."
+    source: "EPA National Walkability Index"
+    original_id: "D4B025"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "proportion"
+
+  - id: c034
+    label: "Jobs Near Fixed-Guideway Transit (0.5 mi)"
+    definition: "Proportion of employment within 0.5 miles of a fixed-guideway transit stop."
+    source: "EPA National Walkability Index"
+    original_id: "D4B050"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "proportion"
+
+  - id: c035
+    label: "Aggregate Transit Frequency"
+    definition: "Aggregate frequency of transit service within 0.25 miles of block group boundary per hour during peak service."
+    source: "EPA National Walkability Index"
+    original_id: "D4C"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "trips / hour"
+
+  - id: c036
+    label: "Transit Service Frequency per Sq Mi"
+    definition: "Aggregate frequency of transit service per square mile."
+    source: "EPA National Walkability Index"
+    original_id: "D4D"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "trips / sq mi"
+
+  # ── D5: Destination Accessibility Variables ─────────────────────────
+
+  - id: c037
+    label: "Regional Employment Accessibility (Auto)"
+    definition: "Jobs within 45-minute automobile travel time, weighted by time-decay function."
+    source: "EPA National Walkability Index"
+    original_id: "D5AR"
+    status: raw
+    hints:
+      category: "destination accessibility"
+      unit: "weighted job count"
+
+  - id: c038
+    label: "Regional Population Accessibility (Auto)"
+    definition: "Working-age population within 45-minute automobile travel time, weighted by time-decay function."
+    source: "EPA National Walkability Index"
+    original_id: "D5AE"
+    status: raw
+    hints:
+      category: "destination accessibility"
+      unit: "weighted population count"
+
+  - id: c039
+    label: "Regional Employment Accessibility (Transit)"
+    definition: "Jobs within 45-minute transit commute, weighted by time-decay function."
+    source: "EPA National Walkability Index"
+    original_id: "D5BR"
+    status: raw
+    hints:
+      category: "destination accessibility"
+      unit: "weighted job count"
+
+  - id: c040
+    label: "Regional Centrality Index (Auto, Employment)"
+    definition: "Ratio of block group auto-based job accessibility to the regional (CBSA) median."
+    source: "EPA National Walkability Index"
+    original_id: "D5CRI"
+    status: raw
+    hints:
+      category: "destination accessibility"
+      unit: "ratio"
+
+  - id: c041
+    label: "Regional Centrality Index (Transit, Employment)"
+    definition: "Ratio of block group transit-based job accessibility to the regional (CBSA) median."
+    source: "EPA National Walkability Index"
+    original_id: "D5DRI"
+    status: raw
+    hints:
+      category: "destination accessibility"
+      unit: "ratio"
+
+  # ── Demographics & Employment Counts ────────────────────────────────
+
+  - id: c042
+    label: "Total Population"
+    definition: "Total population of the block group (2018 ACS)."
+    source: "EPA National Walkability Index"
+    original_id: "TotPop"
+    status: raw
+    hints:
+      category: "demographics"
+      unit: "persons"
+
+  - id: c043
+    label: "Housing Unit Count"
+    definition: "Total housing units in the block group (2018 ACS)."
+    source: "EPA National Walkability Index"
+    original_id: "CountHU"
+    status: raw
+    hints:
+      category: "demographics"
+      unit: "housing units"
+
+  - id: c044
+    label: "Households (Occupied Housing Units)"
+    definition: "Total occupied housing units (households) in the block group (2018 ACS)."
+    source: "EPA National Walkability Index"
+    original_id: "HH"
+    status: raw
+    hints:
+      category: "demographics"
+      unit: "households"
+
+  - id: c045
+    label: "Total Employment"
+    definition: "Total employment in the block group (LEHD 2017)."
+    source: "EPA National Walkability Index"
+    original_id: "TotEmp"
+    status: raw
+    hints:
+      category: "employment"
+      unit: "jobs"
+
+  - id: c046
+    label: "Workers (Residential)"
+    definition: "Count of workers living in the block group (LEHD 2017)."
+    source: "EPA National Walkability Index"
+    original_id: "Workers"
+    status: raw
+    hints:
+      category: "employment"
+      unit: "workers"
+
+  - id: c047
+    label: "Percent Zero-Car Households"
+    definition: "Percent of households with zero automobiles available (2018 ACS)."
+    source: "EPA National Walkability Index"
+    original_id: "Pct_AO0"
+    status: raw
+    hints:
+      category: "transportation"
+      unit: "percent"
+
+  - id: c048
+    label: "Percent Working-Age Population"
+    definition: "Percent of population aged 18-64 (2018 ACS)."
+    source: "EPA National Walkability Index"
+    original_id: "P_WrkAge"
+    status: raw
+    hints:
+      category: "demographics"
+      unit: "percent"
+
+  # ── Land Area ───────────────────────────────────────────────────────
+
+  - id: c049
+    label: "Total Land Area"
+    definition: "Total land area of the block group in acres."
+    source: "EPA National Walkability Index"
+    original_id: "Ac_Land"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "acres"
+
+  - id: c050
+    label: "Unprotected Land Area"
+    definition: "Total unprotected land area (acres) available for development."
+    source: "EPA National Walkability Index"
+    original_id: "Ac_Unpr"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "acres"
+
+  # ── VMT & GHG Outputs ──────────────────────────────────────────────
+
+  - id: c051
+    label: "VMT per Worker"
+    definition: "Modeled mean total work-related vehicle miles traveled per worker."
+    source: "EPA National Walkability Index"
+    original_id: "VMT_per_worker"
+    status: raw
+    hints:
+      category: "transportation"
+      unit: "miles / worker / day"
+
+  - id: c052
+    label: "GHG per Worker"
+    definition: "Estimated average daily greenhouse gas emissions per worker in the block group."
+    source: "EPA National Walkability Index"
+    original_id: "GHG_per_worker"
+    status: raw
+    hints:
+      category: "environment"
+      unit: "CO2e / worker / day"
+
+  - id: c053
+    label: "Annual GHG per Worker"
+    definition: "Estimated annual greenhouse gas emissions per worker (assumes 260 working days)."
+    source: "EPA National Walkability Index"
+    original_id: "Annual_GHG"
+    status: raw
+    hints:
+      category: "environment"
+      unit: "CO2e / worker / year"
