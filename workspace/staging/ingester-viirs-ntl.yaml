@@ -1,0 +1,124 @@
+# ============================================================
+# VIIRS Day/Night Band Nighttime Lights Annual Composites
+# ============================================================
+# Provider: Earth Observation Group (EOG), Colorado School of Mines /
+#   NOAA National Centers for Environmental Information (NCEI)
+# Instrument: Visible Infrared Imaging Radiometer Suite (VIIRS) Day/Night
+#   Band (DNB) on Suomi NPP and NOAA-20 (JPSS-1) satellites
+# Methodology: Annual composites derived from monthly cloud-free average
+#   radiance grids. Initial filtering removes sunlit, moonlit, and cloudy
+#   pixels. Outlier removal uses twelve-month median radiance to discard
+#   fires and ephemeral lights. Background (non-light) areas zeroed using
+#   data range thresholds indexed to cloud-cover levels.
+# Version: V2.1 (VNL V2.1)
+# Spatial coverage: Global, 15 arc-seconds (~463.83 m at equator),
+#   75N to 65S, 180W to 180E, EPSG:4326
+# Temporal coverage: Annual composites, 2012-2021
+# Format: GeoTIFF (gzipped)
+# URL: https://eogdata.mines.edu/products/vnl/
+# GEE: NOAA/VIIRS/DNB/ANNUAL_V21
+# Citation: Elvidge, C.D., Zhizhin, M., Ghosh, T., Hsu, F.-C., & Taneja, J.
+#   (2021). Annual time series of global VIIRS nighttime lights derived
+#   from monthly averages: 2012 to 2019. Remote Sensing, 13(5), 922.
+#   https://doi.org/10.3390/rs13050922
+# License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+# ============================================================
+
+concepts:
+  # --- Radiance variables ---
+  - id: c001
+    label: "Average nighttime radiance"
+    definition: "Annual average of cloud-free DNB (Day/Night Band) radiance values. Computed from monthly composites after filtering for sunlight, moonlight, and cloud contamination. Includes all detected light sources."
+    source: "VIIRS DNB Annual V2.1"
+    original_id: "average"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c002
+    label: "Average masked nighttime radiance"
+    definition: "Annual average of cloud-free DNB radiance values with background (non-light) areas set to zero. Outlier removal applied to filter fires and ephemeral lights, isolating stable artificial lighting."
+    source: "VIIRS DNB Annual V2.1"
+    original_id: "average_masked"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c003
+    label: "Maximum nighttime radiance"
+    definition: "Maximum DNB radiance value observed across all cloud-free observations within the annual composite period. Captures peak lighting intensity including transient sources."
+    source: "VIIRS DNB Annual V2.1"
+    original_id: "maximum"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c004
+    label: "Minimum nighttime radiance"
+    definition: "Minimum DNB radiance value observed across all cloud-free observations within the annual composite period. Represents baseline stable lighting level."
+    source: "VIIRS DNB Annual V2.1"
+    original_id: "minimum"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c005
+    label: "Median nighttime radiance"
+    definition: "Median DNB radiance value across all cloud-free observations within the annual composite period. More robust than the mean to outliers from fires or other ephemeral sources."
+    source: "VIIRS DNB Annual V2.1"
+    original_id: "median"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c006
+    label: "Median masked nighttime radiance"
+    definition: "Median DNB radiance value with background (non-light) areas set to zero. Combines the robustness of median statistics with background removal for stable light isolation."
+    source: "VIIRS DNB Annual V2.1"
+    original_id: "median_masked"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  # --- Coverage / observation count variables ---
+  - id: c007
+    label: "Cloud-free observation coverage"
+    definition: "Total number of cloud-free observations that contributed to each pixel in the annual composite. Indicates data reliability and temporal sampling density."
+    source: "VIIRS DNB Annual V2.1"
+    original_id: "cf_cvg"
+    status: raw
+    hints:
+      category: "observation metadata"
+      unit: "count (dimensionless)"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c008
+    label: "Total observation coverage"
+    definition: "Total number of observations free of sunlight and moonlight for each pixel, regardless of cloud status. Represents the potential observation pool before cloud filtering."
+    source: "VIIRS DNB Annual V2.1"
+    original_id: "cvg"
+    status: raw
+    hints:
+      category: "observation metadata"
+      unit: "count (dimensionless)"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"

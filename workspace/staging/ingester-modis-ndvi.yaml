@@ -1,0 +1,170 @@
+# ============================================================
+# MODIS Vegetation Indices (MOD13Q1 / MYD13Q1) Dataset
+# ============================================================
+# Provider: NASA LP DAAC (Land Processes Distributed Active Archive Center)
+# Instruments: MODIS on Terra (MOD13Q1) and Aqua (MYD13Q1) satellites
+# Methodology: Vegetation indices computed from atmospherically-corrected
+#   bidirectional surface reflectances masked for water, clouds, heavy
+#   aerosols, and cloud shadows. The 16-day composite selects the best
+#   pixel from all acquisitions using criteria of low clouds, low view
+#   angle, and highest NDVI/EVI value (constrained view angle maximum
+#   value composite, CV-MVC).
+# Version: Collection 6.1 (C61)
+# Spatial coverage: Global, 250m resolution, sinusoidal grid (tiled)
+# Temporal coverage: Terra from 2000-02-18; Aqua from 2002-07-04; 16-day composites
+# Format: HDF-EOS2
+# URL: https://lpdaac.usgs.gov/products/mod13q1v061/
+# User Guide: https://lpdaac.usgs.gov/documents/621/MOD13_User_Guide_V61.pdf
+# Citation: Didan, K. (2021). MODIS/Terra Vegetation Indices 16-Day L3
+#   Global 250m SIN Grid V061. NASA EOSDIS Land Processes DAAC.
+#   https://doi.org/10.5067/MODIS/MOD13Q1.061
+# ============================================================
+
+concepts:
+  # --- Primary vegetation indices ---
+  - id: c001
+    label: "Normalized Difference Vegetation Index (NDVI)"
+    definition: "16-day composite NDVI derived from atmospherically corrected surface reflectance. Serves as continuity index to NOAA-AVHRR NDVI. Computed as (NIR - Red) / (NIR + Red). Valid range -0.2 to 1.0 after scaling."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "NDVI"
+    status: raw
+    hints:
+      category: "vegetation"
+      unit: "dimensionless (scale factor 0.0001; raw range -2000 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c002
+    label: "Enhanced Vegetation Index (EVI)"
+    definition: "16-day composite EVI that minimizes canopy background variations and maintains sensitivity over dense vegetation conditions. Uses blue band for atmospheric correction. Computed as G * (NIR - Red) / (NIR + C1*Red - C2*Blue + L)."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "EVI"
+    status: raw
+    hints:
+      category: "vegetation"
+      unit: "dimensionless (scale factor 0.0001; raw range -2000 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  # --- Surface reflectance bands ---
+  - id: c003
+    label: "Red surface reflectance (Band 1)"
+    definition: "Atmospherically corrected bidirectional surface reflectance at 645 nm (red band). Used in NDVI and EVI computation."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "sur_refl_b01"
+    status: raw
+    hints:
+      category: "surface reflectance"
+      unit: "dimensionless (scale factor 0.0001; raw range 0 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c004
+    label: "Near-infrared surface reflectance (Band 2)"
+    definition: "Atmospherically corrected bidirectional surface reflectance at 858 nm (near-infrared band). Used in NDVI and EVI computation."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "sur_refl_b02"
+    status: raw
+    hints:
+      category: "surface reflectance"
+      unit: "dimensionless (scale factor 0.0001; raw range 0 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c005
+    label: "Blue surface reflectance (Band 3)"
+    definition: "Atmospherically corrected bidirectional surface reflectance at 469 nm (blue band). Used in EVI computation for atmospheric resistance."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "sur_refl_b03"
+    status: raw
+    hints:
+      category: "surface reflectance"
+      unit: "dimensionless (scale factor 0.0001; raw range 0 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c006
+    label: "Mid-infrared surface reflectance (Band 7)"
+    definition: "Atmospherically corrected bidirectional surface reflectance at 2130 nm (mid-infrared band, 2105-2155 nm). Sensitive to leaf water content and soil moisture."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "sur_refl_b07"
+    status: raw
+    hints:
+      category: "surface reflectance"
+      unit: "dimensionless (scale factor 0.0001; raw range 0 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  # --- Observation geometry ---
+  - id: c007
+    label: "View zenith angle"
+    definition: "Zenith angle of the satellite sensor at the time of observation for the selected best pixel in the 16-day composite."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "ViewZenith"
+    status: raw
+    hints:
+      category: "observation geometry"
+      unit: "degrees (scale factor 0.01; raw range 0 to 18000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c008
+    label: "Solar zenith angle"
+    definition: "Zenith angle of the sun at the time of observation for the selected best pixel in the 16-day composite."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "SolarZenith"
+    status: raw
+    hints:
+      category: "observation geometry"
+      unit: "degrees (scale factor 0.01; raw range 0 to 18000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c009
+    label: "Relative azimuth angle"
+    definition: "Relative azimuth angle between the sun and sensor at the time of observation for the selected best pixel in the 16-day composite."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "RelativeAzimuth"
+    status: raw
+    hints:
+      category: "observation geometry"
+      unit: "degrees (scale factor 0.01; raw range -18000 to 18000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c010
+    label: "Composite day of year"
+    definition: "Julian day of the year for the observation selected as the best pixel in the 16-day composite period."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "DayOfYear"
+    status: raw
+    hints:
+      category: "temporal metadata"
+      unit: "Julian day (range 1 to 366)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  # --- Quality assurance ---
+  - id: c011
+    label: "Detailed quality assurance flags"
+    definition: "16-bit bitmask encoding 15 quality flags including VI quality (2 bits), VI usefulness (4 bits), aerosol quantity (2 bits), adjacent cloud detection, atmospheric BRDF correction, mixed clouds, land/water mask, snow/ice flag, and shadow flag."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "DetailedQA"
+    status: raw
+    hints:
+      category: "quality assurance"
+      unit: "bitmask"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c012
+    label: "Summary quality assurance"
+    definition: "2-bit quality summary indicating overall VI reliability: 0 = good data, 1 = marginal data, 2 = snow/ice, 3 = cloudy. Derived from DetailedQA for simplified filtering."
+    source: "MODIS MOD13Q1/MYD13Q1 v061"
+    original_id: "SummaryQA"
+    status: raw
+    hints:
+      category: "quality assurance"
+      unit: "categorical (0-3)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"

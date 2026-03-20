@@ -1,0 +1,192 @@
+# TIGER/Line Roads — U.S. Census Bureau
+# Primary and Secondary Roads State-based Shapefiles (PRISECROADS)
+# Ingested from official technical documentation
+# Reference: https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+# Technical documentation: https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf
+# MTFCC codes: https://www2.census.gov/geo/pdfs/reference/mtfccs2021.pdf
+# Coverage: United States, all 50 states + DC + territories
+# Spatial resolution: Vector line features from MAF/TIGER database
+# Temporal resolution: Annual vintage (updated yearly)
+# File format: Shapefile (.shp, .shx, .dbf, .prj)
+# Projection: NAD83 Geographic (EPSG:4269)
+# Usage context: Distance-to-road computations for exposure assessment;
+#   primary roads (S1100) = limited-access highways / interstates;
+#   secondary roads (S1200) = state/US/county highways, arterials.
+
+concepts:
+
+  # ── Feature identification ─────────────────────────────────────────────
+
+  - id: c001
+    label: "Linear Feature Identifier"
+    definition: "Unique permanent identifier for each road segment in the MAF/TIGER database. Serves as the primary key linking to related Census tables."
+    source: "TIGER/Line Roads"
+    original_id: "LINEARID"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c002
+    label: "Full Road Name"
+    definition: "Concatenated road name including prefix direction, prefix type, base name, suffix type, and suffix direction (e.g., 'Interstate 95', 'US Hwy 1')."
+    source: "TIGER/Line Roads"
+    original_id: "FULLNAME"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c003
+    label: "Route Type Code"
+    definition: "Single-character code indicating the route type. Values: C=County, I=Interstate, M=Common Name, O=Other, S=State Recognized, U=U.S. Highway."
+    source: "TIGER/Line Roads"
+    original_id: "RTTYP"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "coded character"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c004
+    label: "MAF/TIGER Feature Class Code"
+    definition: "5-character code classifying the road type within the MAF/TIGER Feature Class Code system. Key road codes: S1100=Primary Road (limited-access highway), S1200=Secondary Road (arterial highway), S1400=Local Road, S1500=Vehicular Trail, S1630=Ramp, S1640=Service Drive, S1710=Walkway/Pedestrian Trail, S1720=Stairway, S1730=Alley, S1740=Private Road, S1750=Internal Census Use, S1780=Parking Lot Road, S1820=Bike Path/Trail, S1830=Bridle Path."
+    source: "TIGER/Line Roads"
+    original_id: "MTFCC"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "coded string (5 char)"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c005
+    label: "State FIPS Code"
+    definition: "2-digit Federal Information Processing Series (FIPS) code identifying the state or state-equivalent entity where the road is located."
+    source: "TIGER/Line Roads"
+    original_id: "STATEFP"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "FIPS code"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "State"
+
+  # ── Road classification types (MTFCC detail) ───────────────────────────
+
+  - id: c006
+    label: "Primary Road (S1100)"
+    definition: "Limited-access highway connecting to other roads only at interchanges, not at at-grade intersections. Includes Interstate highways and all other limited-access highways (some toll roads). Includes undivided and single-lane limited-access roads."
+    source: "TIGER/Line Roads"
+    original_id: "MTFCC=S1100"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c007
+    label: "Secondary Road (S1200)"
+    definition: "Main arterial road that is not limited-access, usually in the U.S. Highway, State Highway, or County Highway system. Has one or more lanes in each direction, may or may not be divided, and usually has at-grade intersections with many other roads and driveways."
+    source: "TIGER/Line Roads"
+    original_id: "MTFCC=S1200"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c008
+    label: "Local Neighborhood Road (S1400)"
+    definition: "Local neighborhood road, rural road, or city street that is not a limited-access highway or arterial. Generally has lower traffic volume and provides direct access to residences and businesses."
+    source: "TIGER/Line Roads"
+    original_id: "MTFCC=S1400"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c009
+    label: "Vehicular Trail (S1500)"
+    definition: "Road or path for use by four-wheel-drive vehicles, not normally maintained for passenger car traffic. Often unpaved or minimally improved."
+    source: "TIGER/Line Roads"
+    original_id: "MTFCC=S1500"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c010
+    label: "Ramp (S1630)"
+    definition: "Road segment providing controlled access between limited-access highways and the local road network. Includes on-ramps, off-ramps, and interchange connectors."
+    source: "TIGER/Line Roads"
+    original_id: "MTFCC=S1630"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c011
+    label: "Service Drive (S1640)"
+    definition: "Road running parallel to a limited-access highway providing access to structures along the highway. Also called a frontage road or access road."
+    source: "TIGER/Line Roads"
+    original_id: "MTFCC=S1640"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  # ── Geometry attributes ────────────────────────────────────────────────
+
+  - id: c012
+    label: "Road Segment Geometry"
+    definition: "LINESTRING geometry representing the road segment centerline in NAD83 geographic coordinates (longitude, latitude). Each segment connects two nodes in the TIGER topology."
+    source: "TIGER/Line Roads"
+    original_id: "geometry"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "decimal degrees (NAD83)"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  # ── Derived exposure variables (common use case) ───────────────────────
+
+  - id: c013
+    label: "Distance to Nearest Primary Road"
+    definition: "Euclidean or network distance from a point of interest to the nearest road segment classified as S1100 (primary/limited-access highway). Commonly computed for environmental health exposure assessment as a proxy for traffic-related air pollution."
+    source: "TIGER/Line Roads (derived)"
+    original_id: "dist_S1100"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "m or km"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Point-to-line distance"
+
+  - id: c014
+    label: "Distance to Nearest Secondary Road"
+    definition: "Euclidean or network distance from a point of interest to the nearest road segment classified as S1200 (secondary/arterial highway). Used alongside primary road distance for traffic exposure characterization."
+    source: "TIGER/Line Roads (derived)"
+    original_id: "dist_S1200"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "m or km"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Point-to-line distance"

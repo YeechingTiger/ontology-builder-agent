@@ -1,0 +1,183 @@
+# ============================================================
+# TEMIS UV Radiation Dataset
+# ============================================================
+# Provider: KNMI (Royal Netherlands Meteorological Institute) / ESA
+# Service:  Tropospheric Emission Monitoring Internet Service (TEMIS)
+# Methodology: UV index and dose computed from assimilated global ozone
+#   fields at local solar noon, corrected for sun-earth distance, surface
+#   albedo, elevation, and aerosols. Parametrization by Allaart et al. (2004).
+#   Cloud modification factor applied for cloud-corrected estimates.
+#   Three action spectra: erythemal, vitamin-D, DNA-damage.
+# Satellites: SCIAMACHY (2002-2012), GOME-2A (2012-2019),
+#   GOME-2B (2019-2024), GOME-2C (2024-present).
+#   Multi-Sensor Re-analysis available 1960-present.
+# Spatial coverage: Global, 0.25 x 0.25 degree grid (720 x 1440 cells)
+# Temporal coverage: Daily, 2002-present (operational); 1960-present (re-analysis)
+# Format: netCDF, HDF-4
+# URL: https://www.temis.nl/uvradiation/UVarchive.php
+# Citation: van Geffen, J., van Weele, M., & van der A, R. — KNMI/TEMIS
+#   UV index and UV dose data product.
+#   https://www.temis.nl/uvradiation/product/
+# ============================================================
+
+concepts:
+  # --- UV Index variables ---
+  - id: c001
+    label: "Erythemal UV index (cloud-free)"
+    definition: "Erythemal UV index at local solar noon under cloud-free conditions, derived from assimilated ozone fields with corrections for sun-earth distance, surface albedo, elevation, and aerosols."
+    source: "TEMIS"
+    original_id: "uvi_clear"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "dimensionless"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c002
+    label: "Erythemal UV index error estimate"
+    definition: "Error estimate associated with the cloud-free erythemal UV index value at local solar noon."
+    source: "TEMIS"
+    original_id: "uvi_clear_error"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "dimensionless"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  # --- Ozone column ---
+  - id: c003
+    label: "Ozone column at local solar noon"
+    definition: "Total ozone column measured at local solar noon, used as input for UV index and dose calculations."
+    source: "TEMIS"
+    original_id: "ozone_column"
+    status: raw
+    hints:
+      category: "atmospheric composition"
+      unit: "DU (Dobson Units)"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  # --- UV Dose: cloud-free ---
+  - id: c004
+    label: "Erythemal UV dose (cloud-free)"
+    definition: "Total daily erythemal UV dose under cloud-free conditions. Integrated from first scattered sunlight at solar zenith angle ~102 degrees across the full day. Weighted by the CIE erythemal action spectrum."
+    source: "TEMIS"
+    original_id: "uvd_clear (erythemal)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c005
+    label: "Vitamin-D UV dose (cloud-free)"
+    definition: "Total daily vitamin-D weighted UV dose under cloud-free conditions. Integrated across the full day, weighted by the vitamin-D action spectrum relevant to cutaneous vitamin D3 synthesis."
+    source: "TEMIS"
+    original_id: "uvd_clear (vitamin-D)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c006
+    label: "DNA-damage UV dose (cloud-free)"
+    definition: "Total daily DNA-damage weighted UV dose under cloud-free conditions. Integrated across the full day, weighted by the DNA-damage action spectrum reflecting genetic material impact from UV radiation."
+    source: "TEMIS"
+    original_id: "uvd_clear (DNA-damage)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c007
+    label: "UV dose error estimate (cloud-free)"
+    definition: "Error estimate associated with the cloud-free UV dose value for any action spectrum."
+    source: "TEMIS"
+    original_id: "uvd_clear_error"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  # --- UV Dose: cloud-modified ---
+  - id: c008
+    label: "Erythemal UV dose (cloud-modified)"
+    definition: "Total daily erythemal UV dose corrected for cloud presence using a cloud modification factor. Represents realistic surface-level UV exposure conditions."
+    source: "TEMIS"
+    original_id: "uvd_cloudy (erythemal)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c009
+    label: "Vitamin-D UV dose (cloud-modified)"
+    definition: "Total daily vitamin-D weighted UV dose corrected for cloud presence. Represents realistic conditions for estimating cutaneous vitamin D3 production potential."
+    source: "TEMIS"
+    original_id: "uvd_cloudy (vitamin-D)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c010
+    label: "DNA-damage UV dose (cloud-modified)"
+    definition: "Total daily DNA-damage weighted UV dose corrected for cloud presence. Represents realistic conditions for assessing UV-induced genetic damage at the surface."
+    source: "TEMIS"
+    original_id: "uvd_cloudy (DNA-damage)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c011
+    label: "UV dose error estimate (cloud-modified)"
+    definition: "Error estimate associated with the cloud-modified UV dose value for any action spectrum."
+    source: "TEMIS"
+    original_id: "uvd_cloudy_error"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  # --- Auxiliary variables ---
+  - id: c012
+    label: "Cloud modification factor"
+    definition: "Average cloud modification factor applied to convert cloud-free UV estimates to cloud-modified estimates. Dimensionless scaling factor derived from satellite cloud observations."
+    source: "TEMIS"
+    original_id: "cloud_mod_factor"
+    status: raw
+    hints:
+      category: "atmospheric conditions"
+      unit: "dimensionless"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c013
+    label: "Sun-Earth distance correction factor"
+    definition: "Correction factor for the varying Sun-Earth distance throughout the year, applied to UV irradiance calculations."
+    source: "TEMIS"
+    original_id: "earth_sun_factor"
+    status: raw
+    hints:
+      category: "astronomical parameter"
+      unit: "dimensionless"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"

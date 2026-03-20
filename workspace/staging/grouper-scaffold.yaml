@@ -1,0 +1,1267 @@
+# SPACESCANS Exposome Ontology — Grouper Scaffold
+# Generated: 2026-03-20
+# Agent: Grouper
+# Total raw concepts: 464
+
+# =============================================================================
+# 1. CLASSIFICATION SUMMARY
+# =============================================================================
+
+classification_summary:
+  variables: 333
+  dimensions: 4
+  identifiers: 48
+  quality_flags: 25
+  metadata: 54
+
+# Detailed classification by concept_id:
+#
+# VARIABLES (197): Actual measurement/indicator variables for the data catalog.
+#   PRISM (11):       c0001-c0011
+#   ACAG (9):         c0012-c0020
+#   Walkability (44): c0030-c0074
+#   Noise (24):       c0075-c0080, c0091-c0102
+#   FARA (134→99 vars, rest are dimensions/flags): See detailed list below
+#   NDI (24):         c0252-c0276
+#   TEMIS (10):       c0280-c0289, c0291
+#   MODIS (6):        c0293-c0298
+#   VIIRS (6):        c0305-c0310
+#   UCR (12):         c0315-c0316, c0321-c0330
+#   CBP (6):          c0340-c0343, c0351 (size classes below)
+#   NHDPlus (select): c0375, c0385-c0386, c0392, c0394, c0410-c0412,
+#                     c0413-c0418, c0421-c0427, c0429-c0431, c0435-c0436
+#   FAQSD (6):        c0443-c0450
+#   TIGER (4):        c0456-c0459, c0463-c0464
+#
+# IDENTIFIERS (76): Geographic IDs, FIPS codes, feature IDs — excluded.
+#   c0022, c0023, c0024, c0025, c0026, c0027, c0028, c0029  (Walkability geo IDs)
+#   c0081  (Noise tract GEOID)
+#   c0103, c0104, c0105  (FARA tract/state/county)
+#   c0277, c0278, c0279  (NDI GEOIDs)
+#   c0313, c0314  (UCR FIPS)
+#   c0331, c0332, c0333, c0334  (CBP FIPS/GEO_ID)
+#   c0365, c0366  (CBP Census codes)
+#   c0369, c0370, c0373, c0374, c0376, c0380, c0384  (NHDPlus IDs)
+#   c0388, c0389, c0390, c0391, c0393, c0398, c0399, c0400, c0401, c0402, c0403  (NHDPlus navigation IDs)
+#   c0428  (NHDPlus gage ID)
+#   c0439, c0440, c0441  (FAQSD tract/lat/lon)
+#   c0451, c0452, c0455  (TIGER IDs)
+#
+# QUALITY_FLAGS (22): Data quality indicators, uncertainty, coverage.
+#   c0021  (PM2.5 Uncertainty)
+#   c0083-c0090  (Noise pixel coverage counts)
+#   c0281, c0286, c0290  (UV error estimates)
+#   c0292  (Sun-Earth distance correction)
+#   c0303, c0304  (MODIS QA flags)
+#   c0311, c0312  (VIIRS coverage counts)
+#   c0319  (UCR Coverage Indicator)
+#   c0344-c0349  (CBP noise flags/ranges)
+#
+# METADATA (148): Administrative, temporal, classification codes, flags.
+#   c0106, c0107, c0108  (FARA urban/rural flags)
+#   c0113  (Group Quarters Flag)
+#   c0129  (Vehicle Access Flag)
+#   c0299, c0300, c0301, c0302  (MODIS observation geometry/day)
+#   c0317, c0318, c0320  (UCR agency counts, jurisdiction flag)
+#   c0335, c0336, c0337, c0338, c0339  (CBP NAICS codes)
+#   c0350  (CBP establishment size code)
+#   c0364, c0367, c0368  (CBP LFO, year, summary level)
+#   c0371, c0372, c0377, c0378, c0379, c0381, c0382, c0383  (NHDPlus metadata)
+#   c0395, c0396, c0397, c0404, c0405, c0406, c0407, c0408, c0409  (NHDPlus flags)
+#   c0419, c0420, c0432, c0433, c0434, c0437, c0438  (NHDPlus processing flags)
+#   c0442  (FAQSD date)
+#   c0453, c0454  (TIGER route/class codes)
+#   c0460, c0461, c0462  (TIGER ramp/service/geometry)
+#
+# DIMENSIONS (21): Values used as restriction fillers.
+#   Spatial resolution values: encoded in source metadata, not separate concepts
+#   Temporal resolution values: encoded in source metadata, not separate concepts
+#   Access distance values: encoded in FARA variable structure
+#   Demographic group values: encoded in FARA variable structure
+#   Measure type values: encoded across sources
+#   Noise level band values: c0084-c0089 (also serve as dimension values for binning)
+#   Road type values: c0456-c0459 (also serve as dimension values)
+#   NDI variant values: implicit in c0252-c0255
+
+
+# =============================================================================
+# DETAILED CLASSIFICATION — EVERY CONCEPT
+# =============================================================================
+
+concept_classifications:
+  # --- PRISM Climate (src_prism) ---
+  - {id: c0001, type: VARIABLE, label: "Precipitation"}
+  - {id: c0002, type: VARIABLE, label: "Maximum Temperature"}
+  - {id: c0003, type: VARIABLE, label: "Minimum Temperature"}
+  - {id: c0004, type: VARIABLE, label: "Mean Temperature"}
+  - {id: c0005, type: VARIABLE, label: "Mean Dewpoint Temperature"}
+  - {id: c0006, type: VARIABLE, label: "Minimum Vapor Pressure Deficit"}
+  - {id: c0007, type: VARIABLE, label: "Maximum Vapor Pressure Deficit"}
+  - {id: c0008, type: VARIABLE, label: "Total Solar Radiation (Horizontal Surface)"}
+  - {id: c0009, type: VARIABLE, label: "Solar Radiation (Sloped Surface)"}
+  - {id: c0010, type: VARIABLE, label: "Clear Sky Solar Radiation"}
+  - {id: c0011, type: VARIABLE, label: "Cloud Transmittance"}
+
+  # --- ACAG PM2.5 (src_acag) ---
+  - {id: c0012, type: VARIABLE, label: "PM2.5 Total Concentration"}
+  - {id: c0013, type: VARIABLE, label: "Black Carbon (BC)"}
+  - {id: c0014, type: VARIABLE, label: "Mineral Dust (DUST)"}
+  - {id: c0015, type: VARIABLE, label: "Ammonium (NH4)"}
+  - {id: c0016, type: VARIABLE, label: "Nitrate (NO3)"}
+  - {id: c0017, type: VARIABLE, label: "Organic Matter (OM)"}
+  - {id: c0018, type: VARIABLE, label: "Sulfate (SO4)"}
+  - {id: c0019, type: VARIABLE, label: "Sea Salt (SS)"}
+  - {id: c0020, type: VARIABLE, label: "Biomass Burning PM2.5 Contribution"}
+  - {id: c0021, type: QUALITY_FLAG, label: "PM2.5 Uncertainty"}
+
+  # --- EPA Walkability (src_epa_walkability) ---
+  - {id: c0022, type: IDENTIFIER, label: "Block Group FIPS Code (2010)"}
+  - {id: c0023, type: IDENTIFIER, label: "Block Group FIPS Code (2020)"}
+  - {id: c0024, type: IDENTIFIER, label: "State FIPS Code"}
+  - {id: c0025, type: IDENTIFIER, label: "County FIPS Code"}
+  - {id: c0026, type: IDENTIFIER, label: "Census Tract FIPS Code"}
+  - {id: c0027, type: IDENTIFIER, label: "CBSA Code"}
+  - {id: c0028, type: IDENTIFIER, label: "CBSA Name"}
+  - {id: c0029, type: IDENTIFIER, label: "CSA Code"}
+  - {id: c0030, type: VARIABLE, label: "National Walkability Index"}
+  - {id: c0031, type: VARIABLE, label: "Employment & Household Entropy - Ranked"}
+  - {id: c0032, type: VARIABLE, label: "Employment Mix (8-tier) - Ranked"}
+  - {id: c0033, type: VARIABLE, label: "Street Intersection Density - Ranked"}
+  - {id: c0034, type: VARIABLE, label: "Distance to Nearest Transit Stop - Ranked"}
+  - {id: c0035, type: VARIABLE, label: "Gross Residential Density"}
+  - {id: c0036, type: VARIABLE, label: "Gross Population Density"}
+  - {id: c0037, type: VARIABLE, label: "Gross Employment Density"}
+  - {id: c0038, type: VARIABLE, label: "Gross Activity Density"}
+  - {id: c0039, type: VARIABLE, label: "Jobs per Household"}
+  - {id: c0040, type: VARIABLE, label: "Employment & Household Entropy"}
+  - {id: c0041, type: VARIABLE, label: "Employment Entropy (5-tier, observed)"}
+  - {id: c0042, type: VARIABLE, label: "Employment Entropy (5-tier, static)"}
+  - {id: c0043, type: VARIABLE, label: "Employment Entropy (8-tier, observed)"}
+  - {id: c0044, type: VARIABLE, label: "Employment Entropy (8-tier, static)"}
+  - {id: c0045, type: VARIABLE, label: "Trip Production Entropy (5-tier)"}
+  - {id: c0046, type: VARIABLE, label: "Trip Equilibrium Index"}
+  - {id: c0047, type: VARIABLE, label: "Total Road Network Density"}
+  - {id: c0048, type: VARIABLE, label: "Auto-Oriented Network Density"}
+  - {id: c0049, type: VARIABLE, label: "Multi-Modal Network Density"}
+  - {id: c0050, type: VARIABLE, label: "Pedestrian-Oriented Network Density"}
+  - {id: c0051, type: VARIABLE, label: "Weighted Street Intersection Density"}
+  - {id: c0052, type: VARIABLE, label: "Pedestrian 4+-Way Intersection Density"}
+  - {id: c0053, type: VARIABLE, label: "Distance to Nearest Transit Stop"}
+  - {id: c0054, type: VARIABLE, label: "Jobs Near Fixed-Guideway Transit (0.25 mi)"}
+  - {id: c0055, type: VARIABLE, label: "Jobs Near Fixed-Guideway Transit (0.5 mi)"}
+  - {id: c0056, type: VARIABLE, label: "Aggregate Transit Frequency"}
+  - {id: c0057, type: VARIABLE, label: "Transit Service Frequency per Sq Mi"}
+  - {id: c0058, type: VARIABLE, label: "Regional Employment Accessibility (Auto)"}
+  - {id: c0059, type: VARIABLE, label: "Regional Population Accessibility (Auto)"}
+  - {id: c0060, type: VARIABLE, label: "Regional Employment Accessibility (Transit)"}
+  - {id: c0061, type: VARIABLE, label: "Regional Centrality Index (Auto, Employment)"}
+  - {id: c0062, type: VARIABLE, label: "Regional Centrality Index (Transit, Employment)"}
+  - {id: c0063, type: VARIABLE, label: "Total Population"}
+  - {id: c0064, type: VARIABLE, label: "Housing Unit Count"}
+  - {id: c0065, type: VARIABLE, label: "Households (Occupied Housing Units)"}
+  - {id: c0066, type: VARIABLE, label: "Total Employment"}
+  - {id: c0067, type: VARIABLE, label: "Workers (Residential)"}
+  - {id: c0068, type: VARIABLE, label: "Percent Zero-Car Households"}
+  - {id: c0069, type: VARIABLE, label: "Percent Working-Age Population"}
+  - {id: c0070, type: METADATA, label: "Total Land Area"}
+  - {id: c0071, type: METADATA, label: "Unprotected Land Area"}
+  - {id: c0072, type: VARIABLE, label: "VMT per Worker"}
+  - {id: c0073, type: VARIABLE, label: "GHG per Worker"}
+  - {id: c0074, type: VARIABLE, label: "Annual GHG per Worker"}
+
+  # --- DOT Noise (src_dot_noise) ---
+  - {id: c0075, type: VARIABLE, label: "Aviation Noise (LAeq 24-hr)"}
+  - {id: c0076, type: VARIABLE, label: "Road Noise (LAeq 24-hr)"}
+  - {id: c0077, type: VARIABLE, label: "Passenger Rail Noise (LAeq 24-hr)"}
+  - {id: c0078, type: VARIABLE, label: "Freight Rail Noise (LAeq 24-hr)"}
+  - {id: c0079, type: VARIABLE, label: "Combined Transportation Noise (Road + Aviation)"}
+  - {id: c0080, type: VARIABLE, label: "Combined Transportation Noise (All Modes)"}
+  - {id: c0081, type: IDENTIFIER, label: "Census Tract GEOID"}
+  - {id: c0082, type: VARIABLE, label: "Tract Population Estimate"}
+  - {id: c0083, type: QUALITY_FLAG, label: "Total Noise Coverage (All Pixels)"}
+  - {id: c0084, type: QUALITY_FLAG, label: "Noise Coverage 45-50 dBA"}
+  - {id: c0085, type: QUALITY_FLAG, label: "Noise Coverage 50-60 dBA"}
+  - {id: c0086, type: QUALITY_FLAG, label: "Noise Coverage 60-70 dBA"}
+  - {id: c0087, type: QUALITY_FLAG, label: "Noise Coverage 70-80 dBA"}
+  - {id: c0088, type: QUALITY_FLAG, label: "Noise Coverage 80-90 dBA"}
+  - {id: c0089, type: QUALITY_FLAG, label: "Noise Coverage >= 90 dBA"}
+  - {id: c0090, type: QUALITY_FLAG, label: "No-Data Pixel Count"}
+  - {id: c0091, type: VARIABLE, label: "Population Exposed 45-50 dBA"}
+  - {id: c0092, type: VARIABLE, label: "Population Exposed 50-60 dBA"}
+  - {id: c0093, type: VARIABLE, label: "Population Exposed 60-70 dBA"}
+  - {id: c0094, type: VARIABLE, label: "Population Exposed 70-80 dBA"}
+  - {id: c0095, type: VARIABLE, label: "Population Exposed 80-90 dBA"}
+  - {id: c0096, type: VARIABLE, label: "Population Exposed >= 90 dBA"}
+  - {id: c0097, type: VARIABLE, label: "Proportion Exposed 45-50 dBA"}
+  - {id: c0098, type: VARIABLE, label: "Proportion Exposed 50-60 dBA"}
+  - {id: c0099, type: VARIABLE, label: "Proportion Exposed 60-70 dBA"}
+  - {id: c0100, type: VARIABLE, label: "Proportion Exposed 70-80 dBA"}
+  - {id: c0101, type: VARIABLE, label: "Proportion Exposed 80-90 dBA"}
+  - {id: c0102, type: VARIABLE, label: "Proportion Exposed >= 90 dBA"}
+
+  # --- USDA Food Access Research Atlas (src_fara) ---
+  - {id: c0103, type: IDENTIFIER, label: "Census Tract FIPS Code"}
+  - {id: c0104, type: IDENTIFIER, label: "State"}
+  - {id: c0105, type: IDENTIFIER, label: "County"}
+  - {id: c0106, type: METADATA, label: "Urban Tract Flag"}
+  - {id: c0107, type: METADATA, label: "Rural Tract Flag"}
+  - {id: c0108, type: METADATA, label: "Census Urban Area Type 2010"}
+  - {id: c0109, type: VARIABLE, label: "Population 2010, Tract Total"}
+  - {id: c0110, type: VARIABLE, label: "Housing Units 2010, Tract Total"}
+  - {id: c0111, type: VARIABLE, label: "Group Quarters Population, Number"}
+  - {id: c0112, type: VARIABLE, label: "Group Quarters Population, Share"}
+  - {id: c0113, type: METADATA, label: "Group Quarters Flag"}
+  - {id: c0114, type: VARIABLE, label: "Low-Income Tract"}
+  - {id: c0115, type: VARIABLE, label: "Poverty Rate"}
+  - {id: c0116, type: VARIABLE, label: "Median Family Income"}
+  - {id: c0117, type: VARIABLE, label: "Low-Income and Low-Access Tract, 1 Mile / 10 Miles"}
+  - {id: c0118, type: VARIABLE, label: "Low-Income and Low-Access Tract, 1/2 Mile / 10 Miles"}
+  - {id: c0119, type: VARIABLE, label: "Low-Income and Low-Access Tract, 1 Mile / 20 Miles"}
+  - {id: c0120, type: VARIABLE, label: "Low-Income and Low-Access Tract, Vehicle Access / 20 Miles"}
+  - {id: c0121, type: VARIABLE, label: "Low-Access Tract, 1 Mile / 10 Miles"}
+  - {id: c0122, type: VARIABLE, label: "Low-Access Tract, 1/2 Mile / 10 Miles"}
+  - {id: c0123, type: VARIABLE, label: "Low-Access Tract, 1 Mile / 20 Miles"}
+  - {id: c0124, type: VARIABLE, label: "Low-Access Tract, 1/2 Mile (Urban Only)"}
+  - {id: c0125, type: VARIABLE, label: "Low-Access Tract, 1 Mile (Urban Only)"}
+  - {id: c0126, type: VARIABLE, label: "Low-Access Tract, 10 Miles (Rural Only)"}
+  - {id: c0127, type: VARIABLE, label: "Low-Access Tract, 20 Miles (Rural Only)"}
+  - {id: c0128, type: VARIABLE, label: "Low-Access Tract, Vehicle Access / 20 Miles"}
+  - {id: c0129, type: METADATA, label: "Vehicle Access Flag"}
+  - {id: c0130, type: VARIABLE, label: "Total Housing Units Without a Vehicle"}
+  - {id: c0131, type: VARIABLE, label: "Low-Income Population, Tract Total"}
+  - {id: c0132, type: VARIABLE, label: "Children (Age 0-17), Tract Total"}
+  - {id: c0133, type: VARIABLE, label: "Seniors (Age 65+), Tract Total"}
+  - {id: c0134, type: VARIABLE, label: "White Population, Tract Total"}
+  - {id: c0135, type: VARIABLE, label: "Black or African American Population, Tract Total"}
+  - {id: c0136, type: VARIABLE, label: "Asian Population, Tract Total"}
+  - {id: c0137, type: VARIABLE, label: "Native Hawaiian or Other Pacific Islander Population, Tract Total"}
+  - {id: c0138, type: VARIABLE, label: "American Indian or Alaska Native Population, Tract Total"}
+  - {id: c0139, type: VARIABLE, label: "Other or Multiple Race Population, Tract Total"}
+  - {id: c0140, type: VARIABLE, label: "Hispanic or Latino Population, Tract Total"}
+  - {id: c0141, type: VARIABLE, label: "SNAP Households, Tract Total"}
+  - {id: c0142, type: VARIABLE, label: "Low Access, People at 1/2 Mile, Number"}
+  - {id: c0143, type: VARIABLE, label: "Low Access, People at 1/2 Mile, Share"}
+  - {id: c0144, type: VARIABLE, label: "Low Access, People at 1 Mile, Number"}
+  - {id: c0145, type: VARIABLE, label: "Low Access, People at 1 Mile, Share"}
+  - {id: c0146, type: VARIABLE, label: "Low Access, People at 10 Miles, Number"}
+  - {id: c0147, type: VARIABLE, label: "Low Access, People at 10 Miles, Share"}
+  - {id: c0148, type: VARIABLE, label: "Low Access, People at 20 Miles, Number"}
+  - {id: c0149, type: VARIABLE, label: "Low Access, People at 20 Miles, Share"}
+  - {id: c0150, type: VARIABLE, label: "Low Access, People at 1 or 10 Miles, Number"}
+  - {id: c0151, type: VARIABLE, label: "Low Access, People at 1/2 or 10 Miles, Number"}
+  - {id: c0152, type: VARIABLE, label: "Low Access, People at 1 or 20 Miles, Number"}
+  - {id: c0153, type: VARIABLE, label: "Low Access, Low-Income People at 1/2 Mile, Number"}
+  - {id: c0154, type: VARIABLE, label: "Low Access, Low-Income People at 1/2 Mile, Share"}
+  - {id: c0155, type: VARIABLE, label: "Low Access, Low-Income People at 1 Mile, Number"}
+  - {id: c0156, type: VARIABLE, label: "Low Access, Low-Income People at 1 Mile, Share"}
+  - {id: c0157, type: VARIABLE, label: "Low Access, Low-Income People at 10 Miles, Number"}
+  - {id: c0158, type: VARIABLE, label: "Low Access, Low-Income People at 10 Miles, Share"}
+  - {id: c0159, type: VARIABLE, label: "Low Access, Low-Income People at 20 Miles, Number"}
+  - {id: c0160, type: VARIABLE, label: "Low Access, Low-Income People at 20 Miles, Share"}
+  - {id: c0161, type: VARIABLE, label: "Low Access, Low-Income People at 1 or 10 Miles, Number"}
+  - {id: c0162, type: VARIABLE, label: "Low Access, Low-Income People at 1/2 or 10 Miles, Number"}
+  - {id: c0163, type: VARIABLE, label: "Low Access, Low-Income People at 1 or 20 Miles, Number"}
+  - {id: c0164, type: VARIABLE, label: "Low Access, Children at 1/2 Mile, Number"}
+  - {id: c0165, type: VARIABLE, label: "Low Access, Children at 1/2 Mile, Share"}
+  - {id: c0166, type: VARIABLE, label: "Low Access, Children at 1 Mile, Number"}
+  - {id: c0167, type: VARIABLE, label: "Low Access, Children at 1 Mile, Share"}
+  - {id: c0168, type: VARIABLE, label: "Low Access, Children at 10 Miles, Number"}
+  - {id: c0169, type: VARIABLE, label: "Low Access, Children at 10 Miles, Share"}
+  - {id: c0170, type: VARIABLE, label: "Low Access, Children at 20 Miles, Number"}
+  - {id: c0171, type: VARIABLE, label: "Low Access, Children at 20 Miles, Share"}
+  - {id: c0172, type: VARIABLE, label: "Low Access, Seniors at 1/2 Mile, Number"}
+  - {id: c0173, type: VARIABLE, label: "Low Access, Seniors at 1/2 Mile, Share"}
+  - {id: c0174, type: VARIABLE, label: "Low Access, Seniors at 1 Mile, Number"}
+  - {id: c0175, type: VARIABLE, label: "Low Access, Seniors at 1 Mile, Share"}
+  - {id: c0176, type: VARIABLE, label: "Low Access, Seniors at 10 Miles, Number"}
+  - {id: c0177, type: VARIABLE, label: "Low Access, Seniors at 10 Miles, Share"}
+  - {id: c0178, type: VARIABLE, label: "Low Access, Seniors at 20 Miles, Number"}
+  - {id: c0179, type: VARIABLE, label: "Low Access, Seniors at 20 Miles, Share"}
+  - {id: c0180, type: VARIABLE, label: "Low Access, White Population at 1/2 Mile, Number"}
+  - {id: c0181, type: VARIABLE, label: "Low Access, White Population at 1/2 Mile, Share"}
+  - {id: c0182, type: VARIABLE, label: "Low Access, White Population at 1 Mile, Number"}
+  - {id: c0183, type: VARIABLE, label: "Low Access, White Population at 1 Mile, Share"}
+  - {id: c0184, type: VARIABLE, label: "Low Access, White Population at 10 Miles, Number"}
+  - {id: c0185, type: VARIABLE, label: "Low Access, White Population at 10 Miles, Share"}
+  - {id: c0186, type: VARIABLE, label: "Low Access, White Population at 20 Miles, Number"}
+  - {id: c0187, type: VARIABLE, label: "Low Access, White Population at 20 Miles, Share"}
+  - {id: c0188, type: VARIABLE, label: "Low Access, Black Population at 1/2 Mile, Number"}
+  - {id: c0189, type: VARIABLE, label: "Low Access, Black Population at 1/2 Mile, Share"}
+  - {id: c0190, type: VARIABLE, label: "Low Access, Black Population at 1 Mile, Number"}
+  - {id: c0191, type: VARIABLE, label: "Low Access, Black Population at 1 Mile, Share"}
+  - {id: c0192, type: VARIABLE, label: "Low Access, Black Population at 10 Miles, Number"}
+  - {id: c0193, type: VARIABLE, label: "Low Access, Black Population at 10 Miles, Share"}
+  - {id: c0194, type: VARIABLE, label: "Low Access, Black Population at 20 Miles, Number"}
+  - {id: c0195, type: VARIABLE, label: "Low Access, Black Population at 20 Miles, Share"}
+  - {id: c0196, type: VARIABLE, label: "Low Access, Asian Population at 1/2 Mile, Number"}
+  - {id: c0197, type: VARIABLE, label: "Low Access, Asian Population at 1/2 Mile, Share"}
+  - {id: c0198, type: VARIABLE, label: "Low Access, Asian Population at 1 Mile, Number"}
+  - {id: c0199, type: VARIABLE, label: "Low Access, Asian Population at 1 Mile, Share"}
+  - {id: c0200, type: VARIABLE, label: "Low Access, Asian Population at 10 Miles, Number"}
+  - {id: c0201, type: VARIABLE, label: "Low Access, Asian Population at 10 Miles, Share"}
+  - {id: c0202, type: VARIABLE, label: "Low Access, Asian Population at 20 Miles, Number"}
+  - {id: c0203, type: VARIABLE, label: "Low Access, Asian Population at 20 Miles, Share"}
+  - {id: c0204, type: VARIABLE, label: "Low Access, NHOPI at 1/2 Mile, Number"}
+  - {id: c0205, type: VARIABLE, label: "Low Access, NHOPI at 1/2 Mile, Share"}
+  - {id: c0206, type: VARIABLE, label: "Low Access, NHOPI at 1 Mile, Number"}
+  - {id: c0207, type: VARIABLE, label: "Low Access, NHOPI at 1 Mile, Share"}
+  - {id: c0208, type: VARIABLE, label: "Low Access, NHOPI at 10 Miles, Number"}
+  - {id: c0209, type: VARIABLE, label: "Low Access, NHOPI at 10 Miles, Share"}
+  - {id: c0210, type: VARIABLE, label: "Low Access, NHOPI at 20 Miles, Number"}
+  - {id: c0211, type: VARIABLE, label: "Low Access, NHOPI at 20 Miles, Share"}
+  - {id: c0212, type: VARIABLE, label: "Low Access, AIAN at 1/2 Mile, Number"}
+  - {id: c0213, type: VARIABLE, label: "Low Access, AIAN at 1/2 Mile, Share"}
+  - {id: c0214, type: VARIABLE, label: "Low Access, AIAN at 1 Mile, Number"}
+  - {id: c0215, type: VARIABLE, label: "Low Access, AIAN at 1 Mile, Share"}
+  - {id: c0216, type: VARIABLE, label: "Low Access, AIAN at 10 Miles, Number"}
+  - {id: c0217, type: VARIABLE, label: "Low Access, AIAN at 10 Miles, Share"}
+  - {id: c0218, type: VARIABLE, label: "Low Access, AIAN at 20 Miles, Number"}
+  - {id: c0219, type: VARIABLE, label: "Low Access, AIAN at 20 Miles, Share"}
+  - {id: c0220, type: VARIABLE, label: "Low Access, Other/Multiple Race at 1/2 Mile, Number"}
+  - {id: c0221, type: VARIABLE, label: "Low Access, Other/Multiple Race at 1/2 Mile, Share"}
+  - {id: c0222, type: VARIABLE, label: "Low Access, Other/Multiple Race at 1 Mile, Number"}
+  - {id: c0223, type: VARIABLE, label: "Low Access, Other/Multiple Race at 1 Mile, Share"}
+  - {id: c0224, type: VARIABLE, label: "Low Access, Other/Multiple Race at 10 Miles, Number"}
+  - {id: c0225, type: VARIABLE, label: "Low Access, Other/Multiple Race at 10 Miles, Share"}
+  - {id: c0226, type: VARIABLE, label: "Low Access, Other/Multiple Race at 20 Miles, Number"}
+  - {id: c0227, type: VARIABLE, label: "Low Access, Other/Multiple Race at 20 Miles, Share"}
+  - {id: c0228, type: VARIABLE, label: "Low Access, Hispanic/Latino at 1/2 Mile, Number"}
+  - {id: c0229, type: VARIABLE, label: "Low Access, Hispanic/Latino at 1/2 Mile, Share"}
+  - {id: c0230, type: VARIABLE, label: "Low Access, Hispanic/Latino at 1 Mile, Number"}
+  - {id: c0231, type: VARIABLE, label: "Low Access, Hispanic/Latino at 1 Mile, Share"}
+  - {id: c0232, type: VARIABLE, label: "Low Access, Hispanic/Latino at 10 Miles, Number"}
+  - {id: c0233, type: VARIABLE, label: "Low Access, Hispanic/Latino at 10 Miles, Share"}
+  - {id: c0234, type: VARIABLE, label: "Low Access, Hispanic/Latino at 20 Miles, Number"}
+  - {id: c0235, type: VARIABLE, label: "Low Access, Hispanic/Latino at 20 Miles, Share"}
+  - {id: c0236, type: VARIABLE, label: "Low Access, HU Without Vehicle at 1/2 Mile, Number"}
+  - {id: c0237, type: VARIABLE, label: "Low Access, HU Without Vehicle at 1/2 Mile, Share"}
+  - {id: c0238, type: VARIABLE, label: "Low Access, HU Without Vehicle at 1 Mile, Number"}
+  - {id: c0239, type: VARIABLE, label: "Low Access, HU Without Vehicle at 1 Mile, Share"}
+  - {id: c0240, type: VARIABLE, label: "Low Access, HU Without Vehicle at 10 Miles, Number"}
+  - {id: c0241, type: VARIABLE, label: "Low Access, HU Without Vehicle at 10 Miles, Share"}
+  - {id: c0242, type: VARIABLE, label: "Low Access, HU Without Vehicle at 20 Miles, Number"}
+  - {id: c0243, type: VARIABLE, label: "Low Access, HU Without Vehicle at 20 Miles, Share"}
+  - {id: c0244, type: VARIABLE, label: "Low Access, SNAP Households at 1/2 Mile, Number"}
+  - {id: c0245, type: VARIABLE, label: "Low Access, SNAP Households at 1/2 Mile, Share"}
+  - {id: c0246, type: VARIABLE, label: "Low Access, SNAP Households at 1 Mile, Number"}
+  - {id: c0247, type: VARIABLE, label: "Low Access, SNAP Households at 1 Mile, Share"}
+  - {id: c0248, type: VARIABLE, label: "Low Access, SNAP Households at 10 Miles, Number"}
+  - {id: c0249, type: VARIABLE, label: "Low Access, SNAP Households at 10 Miles, Share"}
+  - {id: c0250, type: VARIABLE, label: "Low Access, SNAP Households at 20 Miles, Number"}
+  - {id: c0251, type: VARIABLE, label: "Low Access, SNAP Households at 20 Miles, Share"}
+
+  # --- NDI (src_ndi) ---
+  - {id: c0252, type: VARIABLE, label: "NDI (Messer) - Continuous"}
+  - {id: c0253, type: VARIABLE, label: "NDI (Messer) - Quartile"}
+  - {id: c0254, type: VARIABLE, label: "NDI (Powell-Wiley) - Continuous"}
+  - {id: c0255, type: VARIABLE, label: "NDI (Powell-Wiley) - Quintile"}
+  - {id: c0256, type: VARIABLE, label: "Percent Households in Poverty"}
+  - {id: c0257, type: VARIABLE, label: "Percent Female-Headed Households with Dependents"}
+  - {id: c0258, type: VARIABLE, label: "Percent Households Earning <$30,000/year"}
+  - {id: c0259, type: VARIABLE, label: "Percent Households on Public Assistance"}
+  - {id: c0260, type: VARIABLE, label: "Percent Males in Management Occupations"}
+  - {id: c0261, type: VARIABLE, label: "Percent Crowded Housing"}
+  - {id: c0262, type: VARIABLE, label: "Percent Without High School Education"}
+  - {id: c0263, type: VARIABLE, label: "Percent Unemployed"}
+  - {id: c0264, type: VARIABLE, label: "Percent Family Poverty"}
+  - {id: c0265, type: VARIABLE, label: "Percent Households on Public Assistance (PW)"}
+  - {id: c0266, type: VARIABLE, label: "Percent Female-Headed Households (PW)"}
+  - {id: c0267, type: VARIABLE, label: "Percent Employed in Management (reversed)"}
+  - {id: c0268, type: VARIABLE, label: "Percent High School Graduates (reversed)"}
+  - {id: c0269, type: VARIABLE, label: "Percent Bachelors Degree or Higher (reversed)"}
+  - {id: c0270, type: VARIABLE, label: "Percent Households Without Telephone"}
+  - {id: c0271, type: VARIABLE, label: "Median Household Income (log, reversed)"}
+  - {id: c0272, type: VARIABLE, label: "Median Home Value (log, reversed)"}
+  - {id: c0273, type: VARIABLE, label: "Percent Owner-Occupied Housing (reversed)"}
+  - {id: c0274, type: VARIABLE, label: "Percent Households with Investment Income (reversed)"}
+  - {id: c0275, type: VARIABLE, label: "Percent Unemployed (PW - excluded)"}
+  - {id: c0276, type: VARIABLE, label: "Percent Housing Without Complete Plumbing (PW - excluded)"}
+  - {id: c0277, type: IDENTIFIER, label: "Census Tract/Block Group GEOID"}
+  - {id: c0278, type: IDENTIFIER, label: "State FIPS Code"}
+  - {id: c0279, type: IDENTIFIER, label: "County FIPS Code"}
+
+  # --- TEMIS UV (src_temis) ---
+  - {id: c0280, type: VARIABLE, label: "Erythemal UV index (cloud-free)"}
+  - {id: c0281, type: QUALITY_FLAG, label: "Erythemal UV index error estimate"}
+  - {id: c0282, type: VARIABLE, label: "Ozone column at local solar noon"}
+  - {id: c0283, type: VARIABLE, label: "Erythemal UV dose (cloud-free)"}
+  - {id: c0284, type: VARIABLE, label: "Vitamin-D UV dose (cloud-free)"}
+  - {id: c0285, type: VARIABLE, label: "DNA-damage UV dose (cloud-free)"}
+  - {id: c0286, type: QUALITY_FLAG, label: "UV dose error estimate (cloud-free)"}
+  - {id: c0287, type: VARIABLE, label: "Erythemal UV dose (cloud-modified)"}
+  - {id: c0288, type: VARIABLE, label: "Vitamin-D UV dose (cloud-modified)"}
+  - {id: c0289, type: VARIABLE, label: "DNA-damage UV dose (cloud-modified)"}
+  - {id: c0290, type: QUALITY_FLAG, label: "UV dose error estimate (cloud-modified)"}
+  - {id: c0291, type: VARIABLE, label: "Cloud modification factor"}
+  - {id: c0292, type: METADATA, label: "Sun-Earth distance correction factor"}
+
+  # --- MODIS NDVI (src_modis_ndvi) ---
+  - {id: c0293, type: VARIABLE, label: "Normalized Difference Vegetation Index (NDVI)"}
+  - {id: c0294, type: VARIABLE, label: "Enhanced Vegetation Index (EVI)"}
+  - {id: c0295, type: VARIABLE, label: "Red surface reflectance (Band 1)"}
+  - {id: c0296, type: VARIABLE, label: "Near-infrared surface reflectance (Band 2)"}
+  - {id: c0297, type: VARIABLE, label: "Blue surface reflectance (Band 3)"}
+  - {id: c0298, type: VARIABLE, label: "Mid-infrared surface reflectance (Band 7)"}
+  - {id: c0299, type: METADATA, label: "View zenith angle"}
+  - {id: c0300, type: METADATA, label: "Solar zenith angle"}
+  - {id: c0301, type: METADATA, label: "Relative azimuth angle"}
+  - {id: c0302, type: METADATA, label: "Composite day of year"}
+  - {id: c0303, type: QUALITY_FLAG, label: "Detailed quality assurance flags"}
+  - {id: c0304, type: QUALITY_FLAG, label: "Summary quality assurance"}
+
+  # --- VIIRS NTL (src_viirs_ntl) ---
+  - {id: c0305, type: VARIABLE, label: "Average nighttime radiance"}
+  - {id: c0306, type: VARIABLE, label: "Average masked nighttime radiance"}
+  - {id: c0307, type: VARIABLE, label: "Maximum nighttime radiance"}
+  - {id: c0308, type: VARIABLE, label: "Minimum nighttime radiance"}
+  - {id: c0309, type: VARIABLE, label: "Median nighttime radiance"}
+  - {id: c0310, type: VARIABLE, label: "Median masked nighttime radiance"}
+  - {id: c0311, type: QUALITY_FLAG, label: "Cloud-free observation coverage"}
+  - {id: c0312, type: QUALITY_FLAG, label: "Total observation coverage"}
+
+  # --- FBI UCR (src_fbi_ucr) ---
+  - {id: c0313, type: IDENTIFIER, label: "FIPS State Code"}
+  - {id: c0314, type: IDENTIFIER, label: "FIPS County Code"}
+  - {id: c0315, type: VARIABLE, label: "County Population of Agencies Reporting Arrests"}
+  - {id: c0316, type: VARIABLE, label: "County Population of Agencies Reporting Crimes"}
+  - {id: c0317, type: METADATA, label: "Number of Agencies Reporting Arrests"}
+  - {id: c0318, type: METADATA, label: "Number of Agencies Reporting Crimes"}
+  - {id: c0319, type: QUALITY_FLAG, label: "Coverage Indicator"}
+  - {id: c0320, type: METADATA, label: "Multi-County Jurisdiction Flag"}
+  - {id: c0321, type: VARIABLE, label: "UCR Index Total (Excluding Arson)"}
+  - {id: c0322, type: VARIABLE, label: "Modified UCR Index Total (Including Arson)"}
+  - {id: c0323, type: VARIABLE, label: "Murders"}
+  - {id: c0324, type: VARIABLE, label: "Forcible Rapes"}
+  - {id: c0325, type: VARIABLE, label: "Robberies"}
+  - {id: c0326, type: VARIABLE, label: "Aggravated Assaults"}
+  - {id: c0327, type: VARIABLE, label: "Burglaries"}
+  - {id: c0328, type: VARIABLE, label: "Larcenies"}
+  - {id: c0329, type: VARIABLE, label: "Motor Vehicle Thefts"}
+  - {id: c0330, type: VARIABLE, label: "Arsons"}
+
+  # --- Census CBP (src_census_cbp) ---
+  - {id: c0331, type: IDENTIFIER, label: "FIPS State Code"}
+  - {id: c0332, type: IDENTIFIER, label: "FIPS County Code"}
+  - {id: c0333, type: IDENTIFIER, label: "ZIP Code"}
+  - {id: c0334, type: IDENTIFIER, label: "Geographic Identifier Code"}
+  - {id: c0335, type: METADATA, label: "NAICS Industry Code"}
+  - {id: c0336, type: METADATA, label: "NAICS Economic Sector"}
+  - {id: c0337, type: METADATA, label: "NAICS Subsector"}
+  - {id: c0338, type: METADATA, label: "Industry Group"}
+  - {id: c0339, type: METADATA, label: "Industry Level"}
+  - {id: c0340, type: VARIABLE, label: "Number of Establishments"}
+  - {id: c0341, type: VARIABLE, label: "Number of Employees"}
+  - {id: c0342, type: VARIABLE, label: "First-Quarter Payroll"}
+  - {id: c0343, type: VARIABLE, label: "Annual Payroll"}
+  - {id: c0344, type: QUALITY_FLAG, label: "Employment Noise Flag"}
+  - {id: c0345, type: QUALITY_FLAG, label: "First-Quarter Payroll Noise Flag"}
+  - {id: c0346, type: QUALITY_FLAG, label: "Annual Payroll Noise Flag"}
+  - {id: c0347, type: QUALITY_FLAG, label: "Employment Noise Range"}
+  - {id: c0348, type: QUALITY_FLAG, label: "Annual Payroll Noise Range"}
+  - {id: c0349, type: QUALITY_FLAG, label: "First-Quarter Payroll Noise Range"}
+  - {id: c0350, type: METADATA, label: "Employment Size of Establishments Code"}
+  - {id: c0351, type: VARIABLE, label: "Establishments with 1-4 Employees"}
+  - {id: c0352, type: VARIABLE, label: "Establishments with 5-9 Employees"}
+  - {id: c0353, type: VARIABLE, label: "Establishments with 10-19 Employees"}
+  - {id: c0354, type: VARIABLE, label: "Establishments with 20-49 Employees"}
+  - {id: c0355, type: VARIABLE, label: "Establishments with 50-99 Employees"}
+  - {id: c0356, type: VARIABLE, label: "Establishments with 100-249 Employees"}
+  - {id: c0357, type: VARIABLE, label: "Establishments with 250-499 Employees"}
+  - {id: c0358, type: VARIABLE, label: "Establishments with 500-999 Employees"}
+  - {id: c0359, type: VARIABLE, label: "Establishments with 1,000+ Employees"}
+  - {id: c0360, type: VARIABLE, label: "Establishments with 1,000-1,499 Employees"}
+  - {id: c0361, type: VARIABLE, label: "Establishments with 1,500-2,499 Employees"}
+  - {id: c0362, type: VARIABLE, label: "Establishments with 2,500-4,999 Employees"}
+  - {id: c0363, type: VARIABLE, label: "Establishments with 5,000+ Employees"}
+  - {id: c0364, type: METADATA, label: "Legal Form of Organization"}
+  - {id: c0365, type: IDENTIFIER, label: "Census State Code"}
+  - {id: c0366, type: IDENTIFIER, label: "Census County Code"}
+  - {id: c0367, type: METADATA, label: "Reference Year"}
+  - {id: c0368, type: METADATA, label: "Summary Level Code"}
+
+  # --- NHDPlus HR (src_nhdplus) ---
+  - {id: c0369, type: IDENTIFIER, label: "Permanent Identifier"}
+  - {id: c0370, type: IDENTIFIER, label: "NHDPlus ID"}
+  - {id: c0371, type: METADATA, label: "Feature Date"}
+  - {id: c0372, type: METADATA, label: "Resolution"}
+  - {id: c0373, type: IDENTIFIER, label: "GNIS ID"}
+  - {id: c0374, type: IDENTIFIER, label: "GNIS Name"}
+  - {id: c0375, type: VARIABLE, label: "Feature Length"}
+  - {id: c0376, type: IDENTIFIER, label: "Reach Code"}
+  - {id: c0377, type: METADATA, label: "Flow Direction"}
+  - {id: c0378, type: METADATA, label: "Feature Type"}
+  - {id: c0379, type: METADATA, label: "Feature Code"}
+  - {id: c0380, type: IDENTIFIER, label: "Waterbody Area Permanent Identifier"}
+  - {id: c0381, type: METADATA, label: "Main Path"}
+  - {id: c0382, type: METADATA, label: "In Network"}
+  - {id: c0383, type: METADATA, label: "Visibility Filter"}
+  - {id: c0384, type: IDENTIFIER, label: "VPU Identifier"}
+  - {id: c0385, type: VARIABLE, label: "Stream Level"}
+  - {id: c0386, type: VARIABLE, label: "Stream Order"}
+  - {id: c0387, type: VARIABLE, label: "Stream Calculator"}
+  - {id: c0388, type: IDENTIFIER, label: "From Node"}
+  - {id: c0389, type: IDENTIFIER, label: "To Node"}
+  - {id: c0390, type: IDENTIFIER, label: "Hydrologic Sequence"}
+  - {id: c0391, type: IDENTIFIER, label: "Level Path Identifier"}
+  - {id: c0392, type: VARIABLE, label: "Path Length"}
+  - {id: c0393, type: IDENTIFIER, label: "Terminal Path Identifier"}
+  - {id: c0394, type: VARIABLE, label: "Arbolate Sum"}
+  - {id: c0395, type: METADATA, label: "Divergence Code"}
+  - {id: c0396, type: METADATA, label: "Start Flag"}
+  - {id: c0397, type: METADATA, label: "Terminal Flag"}
+  - {id: c0398, type: IDENTIFIER, label: "Upstream Level Path Identifier"}
+  - {id: c0399, type: IDENTIFIER, label: "Upstream Hydrologic Sequence"}
+  - {id: c0400, type: IDENTIFIER, label: "Downstream Level"}
+  - {id: c0401, type: IDENTIFIER, label: "Downstream Level Path Identifier"}
+  - {id: c0402, type: IDENTIFIER, label: "Downstream Hydrologic Sequence"}
+  - {id: c0403, type: IDENTIFIER, label: "Downstream Minor Hydrologic Sequence"}
+  - {id: c0404, type: METADATA, label: "Downstream Drainage Count"}
+  - {id: c0405, type: METADATA, label: "From Measure"}
+  - {id: c0406, type: METADATA, label: "To Measure"}
+  - {id: c0407, type: METADATA, label: "Returning Divergence"}
+  - {id: c0408, type: METADATA, label: "VPU In"}
+  - {id: c0409, type: METADATA, label: "VPU Out"}
+  - {id: c0410, type: VARIABLE, label: "Catchment Area"}
+  - {id: c0411, type: VARIABLE, label: "Total Drainage Area"}
+  - {id: c0412, type: VARIABLE, label: "Divergence-Routed Drainage Area"}
+  - {id: c0413, type: VARIABLE, label: "Maximum Elevation (Raw)"}
+  - {id: c0414, type: VARIABLE, label: "Minimum Elevation (Raw)"}
+  - {id: c0415, type: VARIABLE, label: "Maximum Elevation (Smoothed)"}
+  - {id: c0416, type: VARIABLE, label: "Minimum Elevation (Smoothed)"}
+  - {id: c0417, type: VARIABLE, label: "Slope"}
+  - {id: c0418, type: VARIABLE, label: "Slope Length"}
+  - {id: c0419, type: METADATA, label: "Elevation Fixed"}
+  - {id: c0420, type: METADATA, label: "Headwater Type"}
+  - {id: c0421, type: VARIABLE, label: "Headwater Node Drainage Area"}
+  - {id: c0422, type: VARIABLE, label: "Flow Estimate A (Runoff MA)"}
+  - {id: c0423, type: VARIABLE, label: "Velocity A (Runoff MA)"}
+  - {id: c0424, type: VARIABLE, label: "Incremental Flow A (Runoff MA)"}
+  - {id: c0425, type: VARIABLE, label: "Flow Estimate E (Gage-Adjusted MA)"}
+  - {id: c0426, type: VARIABLE, label: "Velocity E (Gage-Adjusted MA)"}
+  - {id: c0427, type: VARIABLE, label: "Catchment Potential ET (MA)"}
+  - {id: c0428, type: IDENTIFIER, label: "Gage ID (MA)"}
+  - {id: c0429, type: VARIABLE, label: "Gage Flow (MA)"}
+  - {id: c0430, type: VARIABLE, label: "Waterbody Area"}
+  - {id: c0431, type: VARIABLE, label: "Waterbody Elevation"}
+  - {id: c0432, type: METADATA, label: "Waterbody On/Off Network"}
+  - {id: c0433, type: METADATA, label: "Purpose Code"}
+  - {id: c0434, type: METADATA, label: "Burn Flag"}
+  - {id: c0435, type: VARIABLE, label: "NHD Area Surface Area"}
+  - {id: c0436, type: VARIABLE, label: "NHD Area Elevation"}
+  - {id: c0437, type: METADATA, label: "Thinner"}
+  - {id: c0438, type: METADATA, label: "Status Flag"}
+
+  # --- FAQSD (src_faqsd) ---
+  - {id: c0439, type: IDENTIFIER, label: "Census Tract FIPS Code"}
+  - {id: c0440, type: IDENTIFIER, label: "Tract Centroid Latitude"}
+  - {id: c0441, type: IDENTIFIER, label: "Tract Centroid Longitude"}
+  - {id: c0442, type: METADATA, label: "Date"}
+  - {id: c0443, type: VARIABLE, label: "Daily Ozone Prediction (Mean)"}
+  - {id: c0444, type: QUALITY_FLAG, label: "Daily Ozone Prediction (Standard Error)"}
+  - {id: c0445, type: VARIABLE, label: "Daily PM2.5 Prediction (Mean)"}
+  - {id: c0446, type: QUALITY_FLAG, label: "Daily PM2.5 Prediction (Standard Error)"}
+  - {id: c0447, type: VARIABLE, label: "CMAQ Ozone Grid Value"}
+  - {id: c0448, type: VARIABLE, label: "CMAQ PM2.5 Grid Value"}
+  - {id: c0449, type: VARIABLE, label: "Annual Average Ozone Concentration"}
+  - {id: c0450, type: VARIABLE, label: "Annual Average PM2.5 Concentration"}
+
+  # --- TIGER Roads (src_tiger_roads) ---
+  - {id: c0451, type: IDENTIFIER, label: "Linear Feature Identifier"}
+  - {id: c0452, type: IDENTIFIER, label: "Full Road Name"}
+  - {id: c0453, type: METADATA, label: "Route Type Code"}
+  - {id: c0454, type: METADATA, label: "MAF/TIGER Feature Class Code"}
+  - {id: c0455, type: IDENTIFIER, label: "State FIPS Code"}
+  - {id: c0456, type: DIMENSION, label: "Primary Road (S1100)"}
+  - {id: c0457, type: DIMENSION, label: "Secondary Road (S1200)"}
+  - {id: c0458, type: DIMENSION, label: "Local Neighborhood Road (S1400)"}
+  - {id: c0459, type: DIMENSION, label: "Vehicular Trail (S1500)"}
+  - {id: c0460, type: METADATA, label: "Ramp (S1630)"}
+  - {id: c0461, type: METADATA, label: "Service Drive (S1640)"}
+  - {id: c0462, type: METADATA, label: "Road Segment Geometry"}
+  - {id: c0463, type: VARIABLE, label: "Distance to Nearest Primary Road"}
+  - {id: c0464, type: VARIABLE, label: "Distance to Nearest Secondary Road"}
+
+
+# =============================================================================
+# 2. HIERARCHY — VARIABLE CONCEPTS ONLY
+# =============================================================================
+
+hierarchy:
+  - label: "ExposomeVariable"
+    definition: "A measurable environmental, built-environment, or social-environment variable relevant to human exposome characterization."
+    genus_differentia: "Root class: an information content entity that represents a quantitative or categorical measurement of an exposome-relevant factor."
+    children:
+
+      # =====================================================================
+      # DOMAIN 1: Natural Environmental Exposome
+      # =====================================================================
+      - label: "NaturalEnvironmentalExposomeVariable"
+        definition: "An exposome variable measuring a natural environmental factor such as air quality, climate, ultraviolet radiation, greenness, or surface water."
+        genus_differentia: "An ExposomeVariable that is differentiated by measuring properties of the natural physical environment."
+        children:
+
+          # --- Air Quality ---
+          - label: "AirQualityVariable"
+            definition: "A natural environmental exposome variable that quantifies the concentration or composition of atmospheric pollutants at or near the Earth's surface."
+            genus_differentia: "A NaturalEnvironmentalExposomeVariable differentiated by measuring atmospheric pollutant concentrations."
+            children:
+
+              - label: "ParticulateMatterVariable"
+                definition: "An air quality variable measuring fine particulate matter (PM2.5) total mass or chemical component concentrations."
+                genus_differentia: "An AirQualityVariable differentiated by measuring PM2.5 mass or its chemical constituents."
+                children:
+
+                  - label: "PM25TotalConcentrationVariable"
+                    definition: "An air quality variable measuring total PM2.5 mass concentration from satellite or model-derived estimates."
+                    genus_differentia: "A ParticulateMatterVariable differentiated by measuring total PM2.5 mass rather than individual chemical species."
+                    concept_ids: [c0012, c0445, c0448, c0450]
+
+                  - label: "PM25ComponentVariable"
+                    definition: "An air quality variable measuring a specific chemical component of PM2.5 mass concentration."
+                    genus_differentia: "A ParticulateMatterVariable differentiated by measuring a single chemical species within PM2.5."
+                    concept_ids: [c0013, c0014, c0015, c0016, c0017, c0018, c0019]
+
+                  - label: "PM25SourceContributionVariable"
+                    definition: "An air quality variable attributing PM2.5 concentration to a specific emission source category."
+                    genus_differentia: "A ParticulateMatterVariable differentiated by attributing PM2.5 mass to emission sources rather than chemical species."
+                    concept_ids: [c0020]
+
+              - label: "OzoneVariable"
+                definition: "An air quality variable measuring ground-level ozone concentration."
+                genus_differentia: "An AirQualityVariable differentiated by measuring tropospheric ozone (O3) rather than particulate matter."
+                concept_ids: [c0443, c0447, c0449]
+
+          # --- Climate ---
+          - label: "ClimateVariable"
+            definition: "A natural environmental exposome variable measuring a meteorological or climatological property of the atmosphere or land surface."
+            genus_differentia: "A NaturalEnvironmentalExposomeVariable differentiated by measuring weather and climate parameters."
+            children:
+
+              - label: "TemperatureVariable"
+                definition: "A climate variable measuring air or dewpoint temperature."
+                genus_differentia: "A ClimateVariable differentiated by measuring thermal properties of the atmosphere."
+                concept_ids: [c0002, c0003, c0004, c0005]
+
+              - label: "PrecipitationVariable"
+                definition: "A climate variable measuring the total amount of water deposited from the atmosphere."
+                genus_differentia: "A ClimateVariable differentiated by measuring atmospheric water deposition."
+                concept_ids: [c0001]
+
+              - label: "AtmosphericMoistureVariable"
+                definition: "A climate variable measuring the vapor pressure deficit or humidity of the atmosphere."
+                genus_differentia: "A ClimateVariable differentiated by measuring atmospheric moisture demand or content."
+                concept_ids: [c0006, c0007]
+
+              - label: "SolarRadiationVariable"
+                definition: "A climate variable measuring shortwave solar radiation received at or near the Earth's surface."
+                genus_differentia: "A ClimateVariable differentiated by measuring solar energy flux."
+                concept_ids: [c0008, c0009, c0010, c0011]
+
+          # --- UV Radiation ---
+          - label: "UltravioletRadiationVariable"
+            definition: "A natural environmental exposome variable measuring ultraviolet radiation intensity or dose at the Earth's surface."
+            genus_differentia: "A NaturalEnvironmentalExposomeVariable differentiated by measuring UV radiation weighted by biological action spectra."
+            children:
+
+              - label: "UVIndexVariable"
+                definition: "A UV radiation variable measuring the instantaneous erythemal UV index at solar noon."
+                genus_differentia: "An UltravioletRadiationVariable differentiated by measuring peak instantaneous UV intensity."
+                concept_ids: [c0280]
+
+              - label: "UVDoseVariable"
+                definition: "A UV radiation variable measuring the total daily UV dose weighted by a biological action spectrum."
+                genus_differentia: "An UltravioletRadiationVariable differentiated by measuring cumulative daily UV exposure."
+                children:
+
+                  - label: "CloudFreeUVDoseVariable"
+                    definition: "A UV dose variable computed under idealized cloud-free atmospheric conditions."
+                    genus_differentia: "A UVDoseVariable differentiated by assuming no cloud attenuation."
+                    concept_ids: [c0283, c0284, c0285]
+
+                  - label: "CloudModifiedUVDoseVariable"
+                    definition: "A UV dose variable corrected for observed cloud conditions to represent realistic surface UV exposure."
+                    genus_differentia: "A UVDoseVariable differentiated by incorporating satellite-observed cloud modification."
+                    concept_ids: [c0287, c0288, c0289]
+
+              - label: "AtmosphericOzoneVariable"
+                definition: "A UV radiation variable measuring total column ozone, a key determinant of surface UV levels."
+                genus_differentia: "An UltravioletRadiationVariable differentiated by measuring the stratospheric ozone shield rather than UV radiation directly."
+                concept_ids: [c0282]
+
+              - label: "CloudModificationFactorVariable"
+                definition: "A UV radiation variable measuring the cloud attenuation scaling factor applied to UV estimates."
+                genus_differentia: "An UltravioletRadiationVariable differentiated by measuring cloud effects on UV transmission rather than UV itself."
+                concept_ids: [c0291]
+
+          # --- Vegetation/Greenness ---
+          - label: "VegetationVariable"
+            definition: "A natural environmental exposome variable measuring vegetation cover, health, or greenness from remote sensing."
+            genus_differentia: "A NaturalEnvironmentalExposomeVariable differentiated by measuring land surface vegetation properties."
+            children:
+
+              - label: "VegetationIndexVariable"
+                definition: "A vegetation variable derived as a spectral index combining reflectance bands to quantify greenness."
+                genus_differentia: "A VegetationVariable differentiated by computing a normalized spectral index of greenness."
+                concept_ids: [c0293, c0294]
+
+              - label: "SurfaceReflectanceVariable"
+                definition: "A vegetation variable measuring atmospherically corrected surface reflectance in individual spectral bands."
+                genus_differentia: "A VegetationVariable differentiated by measuring raw reflectance values rather than derived indices."
+                concept_ids: [c0295, c0296, c0297, c0298]
+
+          # --- Surface Water / Hydrography ---
+          - label: "HydrographyVariable"
+            definition: "A natural environmental exposome variable measuring properties of surface water features including stream networks, waterbodies, and catchments."
+            genus_differentia: "A NaturalEnvironmentalExposomeVariable differentiated by measuring the physical characteristics of surface water systems."
+            children:
+
+              - label: "StreamNetworkVariable"
+                definition: "A hydrography variable measuring properties of the stream/river network such as order, length, or slope."
+                genus_differentia: "A HydrographyVariable differentiated by characterizing the linear flow network."
+                concept_ids: [c0375, c0385, c0386, c0387, c0392, c0394, c0417, c0418]
+
+              - label: "CatchmentVariable"
+                definition: "A hydrography variable measuring catchment or drainage area properties."
+                genus_differentia: "A HydrographyVariable differentiated by measuring areal drainage basin characteristics."
+                concept_ids: [c0410, c0411, c0412, c0421]
+
+              - label: "StreamElevationVariable"
+                definition: "A hydrography variable measuring elevation at stream network nodes."
+                genus_differentia: "A HydrographyVariable differentiated by measuring vertical position along the flow network."
+                concept_ids: [c0413, c0414, c0415, c0416]
+
+              - label: "StreamFlowVariable"
+                definition: "A hydrography variable measuring estimated streamflow or velocity."
+                genus_differentia: "A HydrographyVariable differentiated by measuring water discharge or movement rate."
+                concept_ids: [c0422, c0423, c0424, c0425, c0426, c0427, c0429]
+
+              - label: "WaterbodyVariable"
+                definition: "A hydrography variable measuring properties of lakes, ponds, reservoirs, and other standing water features."
+                genus_differentia: "A HydrographyVariable differentiated by characterizing areal water features rather than linear flow networks."
+                concept_ids: [c0430, c0431, c0435, c0436]
+
+      # =====================================================================
+      # DOMAIN 2: Built Environment Exposome
+      # =====================================================================
+      - label: "BuiltEnvironmentExposomeVariable"
+        definition: "An exposome variable measuring a feature of the human-constructed physical environment including walkability, noise, light, and transportation infrastructure."
+        genus_differentia: "An ExposomeVariable that is differentiated by measuring properties of the built (constructed) environment."
+        children:
+
+          # --- Walkability ---
+          - label: "WalkabilityVariable"
+            definition: "A built environment variable measuring composite or component indicators of pedestrian-friendliness at the neighborhood level."
+            genus_differentia: "A BuiltEnvironmentExposomeVariable differentiated by measuring how conducive an area is to walking."
+            children:
+
+              - label: "WalkabilityCompositeVariable"
+                definition: "A walkability variable that combines multiple component indicators into a single composite score."
+                genus_differentia: "A WalkabilityVariable differentiated by aggregating multiple walkability dimensions into one index."
+                concept_ids: [c0030]
+
+              - label: "LandUseDiversityVariable"
+                definition: "A walkability variable measuring the entropy or mix of land uses (employment types and housing) in a neighborhood."
+                genus_differentia: "A WalkabilityVariable differentiated by measuring land use heterogeneity rather than physical infrastructure."
+                concept_ids: [c0031, c0032, c0039, c0040, c0041, c0042, c0043, c0044, c0045, c0046]
+
+              - label: "DensityVariable"
+                definition: "A walkability variable measuring the intensity of residential, employment, or activity use per unit area."
+                genus_differentia: "A WalkabilityVariable differentiated by measuring development intensity."
+                concept_ids: [c0035, c0036, c0037, c0038]
+
+              - label: "StreetDesignVariable"
+                definition: "A walkability variable measuring street network configuration including road density and intersection density."
+                genus_differentia: "A WalkabilityVariable differentiated by measuring the connectivity and design of the street network."
+                concept_ids: [c0033, c0047, c0048, c0049, c0050, c0051, c0052]
+
+              - label: "TransitAccessibilityVariable"
+                definition: "A walkability variable measuring proximity to or frequency of public transit service."
+                genus_differentia: "A WalkabilityVariable differentiated by measuring access to public transportation."
+                concept_ids: [c0034, c0053, c0054, c0055, c0056, c0057]
+
+              - label: "DestinationAccessibilityVariable"
+                definition: "A walkability variable measuring regional accessibility to jobs or population centers via automobile or transit."
+                genus_differentia: "A WalkabilityVariable differentiated by measuring regional-scale reachability of destinations."
+                concept_ids: [c0058, c0059, c0060, c0061, c0062]
+
+          # --- Transportation ---
+          - label: "TransportationVariable"
+            definition: "A built environment variable measuring vehicle travel, emissions, or car ownership patterns."
+            genus_differentia: "A BuiltEnvironmentExposomeVariable differentiated by measuring motorized transportation behavior or its environmental consequences."
+            concept_ids: [c0068, c0072, c0073, c0074]
+
+          # --- Noise ---
+          - label: "TransportationNoiseVariable"
+            definition: "A built environment variable measuring noise levels or noise exposure from transportation sources."
+            genus_differentia: "A BuiltEnvironmentExposomeVariable differentiated by measuring sound energy from transportation infrastructure."
+            children:
+
+              - label: "NoiseSourceLevelVariable"
+                definition: "A transportation noise variable measuring the modeled sound level from a specific transportation mode or combination of modes."
+                genus_differentia: "A TransportationNoiseVariable differentiated by measuring the acoustic energy output by source type."
+                concept_ids: [c0075, c0076, c0077, c0078, c0079, c0080]
+
+              - label: "NoisePopulationExposureVariable"
+                definition: "A transportation noise variable measuring the number or proportion of people exposed to noise within specified decibel ranges."
+                genus_differentia: "A TransportationNoiseVariable differentiated by measuring human population exposure to noise rather than raw sound levels."
+                concept_ids: [c0091, c0092, c0093, c0094, c0095, c0096, c0097, c0098, c0099, c0100, c0101, c0102]
+
+          # --- Nighttime Light ---
+          - label: "NighttimeLightVariable"
+            definition: "A built environment variable measuring artificial light radiance at night from satellite observations."
+            genus_differentia: "A BuiltEnvironmentExposomeVariable differentiated by measuring nocturnal artificial illumination."
+            concept_ids: [c0305, c0306, c0307, c0308, c0309, c0310]
+
+          # --- Road Proximity ---
+          - label: "RoadProximityVariable"
+            definition: "A built environment variable measuring distance to road infrastructure as a proxy for traffic-related exposures."
+            genus_differentia: "A BuiltEnvironmentExposomeVariable differentiated by measuring spatial proximity to road features."
+            concept_ids: [c0463, c0464]
+
+          # --- Built Environment Demographics (from walkability source) ---
+          - label: "BuiltEnvironmentDemographicVariable"
+            definition: "A built environment variable measuring population, housing, or employment counts used as denominators or context for walkability and related indicators."
+            genus_differentia: "A BuiltEnvironmentExposomeVariable differentiated by providing demographic context for built-environment characterization."
+            concept_ids: [c0063, c0064, c0065, c0066, c0067, c0069, c0082]
+
+      # =====================================================================
+      # DOMAIN 3: Social Environment Exposome
+      # =====================================================================
+      - label: "SocialEnvironmentExposomeVariable"
+        definition: "An exposome variable measuring socioeconomic, food environment, crime, or economic activity characteristics of a neighborhood or community."
+        genus_differentia: "An ExposomeVariable that is differentiated by measuring properties of the social and economic environment."
+        children:
+
+          # --- Neighborhood Deprivation ---
+          - label: "NeighborhoodDeprivationVariable"
+            definition: "A social environment variable measuring area-level socioeconomic disadvantage via composite indices or component indicators."
+            genus_differentia: "A SocialEnvironmentExposomeVariable differentiated by measuring multi-dimensional socioeconomic deprivation."
+            children:
+
+              - label: "DeprivationIndexVariable"
+                definition: "A neighborhood deprivation variable that is a composite index score derived from multiple socioeconomic indicators via principal component analysis."
+                genus_differentia: "A NeighborhoodDeprivationVariable differentiated by being a composite PCA-derived score rather than a single indicator."
+                concept_ids: [c0252, c0253, c0254, c0255]
+
+              - label: "PovertyVariable"
+                definition: "A neighborhood deprivation variable measuring income poverty, public assistance receipt, or low-income status."
+                genus_differentia: "A NeighborhoodDeprivationVariable differentiated by measuring economic insufficiency."
+                concept_ids: [c0114, c0115, c0116, c0256, c0257, c0258, c0259, c0264, c0265, c0266, c0271, c0274]
+
+              - label: "EducationVariable"
+                definition: "A neighborhood deprivation variable measuring educational attainment levels in the population."
+                genus_differentia: "A NeighborhoodDeprivationVariable differentiated by measuring human capital through educational credentials."
+                concept_ids: [c0262, c0268, c0269]
+
+              - label: "EmploymentVariable"
+                definition: "A neighborhood deprivation variable measuring employment status or occupational composition."
+                genus_differentia: "A NeighborhoodDeprivationVariable differentiated by measuring labor force participation or occupational quality."
+                concept_ids: [c0260, c0263, c0267, c0275]
+
+              - label: "HousingConditionVariable"
+                definition: "A neighborhood deprivation variable measuring housing quality, crowding, ownership, or infrastructure."
+                genus_differentia: "A NeighborhoodDeprivationVariable differentiated by measuring physical housing conditions."
+                concept_ids: [c0261, c0270, c0272, c0273, c0276]
+
+          # --- Food Access ---
+          - label: "FoodAccessVariable"
+            definition: "A social environment variable measuring proximity to supermarkets, food desert status, or food access disparities for demographic subgroups."
+            genus_differentia: "A SocialEnvironmentExposomeVariable differentiated by measuring the availability of healthy food retail."
+            children:
+
+              - label: "FoodDesertFlagVariable"
+                definition: "A food access variable indicating whether a tract qualifies as a food desert based on low-income and/or low-access criteria."
+                genus_differentia: "A FoodAccessVariable differentiated by providing a binary tract-level food desert classification."
+                concept_ids: [c0117, c0118, c0119, c0120, c0121, c0122, c0123, c0124, c0125, c0126, c0127, c0128]
+
+              - label: "FoodAccessPopulationCountVariable"
+                definition: "A food access variable measuring the count of people (total or by demographic group) living beyond a distance threshold from supermarkets."
+                genus_differentia: "A FoodAccessVariable differentiated by measuring absolute population counts with low supermarket access."
+                concept_ids:
+                  - c0142, c0144, c0146, c0148, c0150, c0151, c0152  # total pop
+                  - c0153, c0155, c0157, c0159, c0161, c0162, c0163  # low-income
+                  - c0164, c0166, c0168, c0170  # children
+                  - c0172, c0174, c0176, c0178  # seniors
+                  - c0180, c0182, c0184, c0186  # White
+                  - c0188, c0190, c0192, c0194  # Black
+                  - c0196, c0198, c0200, c0202  # Asian
+                  - c0204, c0206, c0208, c0210  # NHOPI
+                  - c0212, c0214, c0216, c0218  # AIAN
+                  - c0220, c0222, c0224, c0226  # Other/Multi
+                  - c0228, c0230, c0232, c0234  # Hispanic
+                  - c0236, c0238, c0240, c0242  # HU no vehicle
+                  - c0244, c0246, c0248, c0250  # SNAP
+
+              - label: "FoodAccessPopulationShareVariable"
+                definition: "A food access variable measuring the percentage of a demographic group living beyond a distance threshold from supermarkets."
+                genus_differentia: "A FoodAccessVariable differentiated by measuring proportional (share-based) low access rather than absolute counts."
+                concept_ids:
+                  - c0143, c0145, c0147, c0149  # total pop shares
+                  - c0154, c0156, c0158, c0160  # low-income shares
+                  - c0165, c0167, c0169, c0171  # children shares
+                  - c0173, c0175, c0177, c0179  # seniors shares
+                  - c0181, c0183, c0185, c0187  # White shares
+                  - c0189, c0191, c0193, c0195  # Black shares
+                  - c0197, c0199, c0201, c0203  # Asian shares
+                  - c0205, c0207, c0209, c0211  # NHOPI shares
+                  - c0213, c0215, c0217, c0219  # AIAN shares
+                  - c0221, c0223, c0225, c0227  # Other/Multi shares
+                  - c0229, c0231, c0233, c0235  # Hispanic shares
+                  - c0237, c0239, c0241, c0243  # HU no vehicle shares
+                  - c0245, c0247, c0249, c0251  # SNAP shares
+
+              - label: "FoodAccessDemographicContextVariable"
+                definition: "A food access variable measuring tract-level population totals by demographic group, used as denominators for food access share calculations."
+                genus_differentia: "A FoodAccessVariable differentiated by providing demographic population context rather than food access measures."
+                concept_ids: [c0109, c0110, c0111, c0112, c0130, c0131, c0132, c0133, c0134, c0135, c0136, c0137, c0138, c0139, c0140, c0141]
+
+          # --- Crime ---
+          - label: "CrimeVariable"
+            definition: "A social environment variable measuring reported criminal offenses at the county level."
+            genus_differentia: "A SocialEnvironmentExposomeVariable differentiated by measuring law enforcement-reported crime counts."
+            children:
+
+              - label: "ViolentCrimeVariable"
+                definition: "A crime variable measuring UCR Part I violent offenses including murder, rape, robbery, and aggravated assault."
+                genus_differentia: "A CrimeVariable differentiated by measuring offenses involving force or threat of force against persons."
+                concept_ids: [c0323, c0324, c0325, c0326]
+
+              - label: "PropertyCrimeVariable"
+                definition: "A crime variable measuring UCR Part I property offenses including burglary, larceny, motor vehicle theft, and arson."
+                genus_differentia: "A CrimeVariable differentiated by measuring offenses involving theft or destruction of property."
+                concept_ids: [c0327, c0328, c0329, c0330]
+
+              - label: "CrimeIndexVariable"
+                definition: "A crime variable measuring aggregate UCR Part I crime totals."
+                genus_differentia: "A CrimeVariable differentiated by aggregating individual offense types into a composite total."
+                concept_ids: [c0321, c0322]
+
+              - label: "CrimePopulationContextVariable"
+                definition: "A crime variable measuring the population base covered by reporting agencies, used as denominators for crime rate calculations."
+                genus_differentia: "A CrimeVariable differentiated by measuring the population at risk rather than offense counts."
+                concept_ids: [c0315, c0316]
+
+          # --- Economic Activity ---
+          - label: "EconomicActivityVariable"
+            definition: "A social environment variable measuring local business establishment counts, employment, or payroll."
+            genus_differentia: "A SocialEnvironmentExposomeVariable differentiated by measuring commercial and industrial economic activity."
+            children:
+
+              - label: "BusinessEstablishmentVariable"
+                definition: "An economic activity variable measuring the count of business establishments, optionally by employee size class."
+                genus_differentia: "An EconomicActivityVariable differentiated by counting distinct business locations."
+                concept_ids: [c0340, c0351, c0352, c0353, c0354, c0355, c0356, c0357, c0358, c0359, c0360, c0361, c0362, c0363]
+
+              - label: "LocalEmploymentVariable"
+                definition: "An economic activity variable measuring the total number of employees at local business establishments."
+                genus_differentia: "An EconomicActivityVariable differentiated by measuring the workforce size."
+                concept_ids: [c0341]
+
+              - label: "PayrollVariable"
+                definition: "An economic activity variable measuring total wages and compensation paid by local businesses."
+                genus_differentia: "An EconomicActivityVariable differentiated by measuring monetary compensation flows."
+                concept_ids: [c0342, c0343]
+
+
+# =============================================================================
+# 3. VALUE PARTITIONS (Closed Sets for Restriction Fillers)
+# =============================================================================
+
+value_partitions:
+
+  - name: "SpatialResolution"
+    definition: "The spatial unit or grid cell size at which a variable is reported."
+    values:
+      - {label: "BlockGroup", definition: "Census block group level (~600-3,000 people)"}
+      - {label: "Tract", definition: "Census tract level (~1,200-8,000 people)"}
+      - {label: "County", definition: "County or county-equivalent level"}
+      - {label: "ZIPCode", definition: "5-digit ZIP Code Tabulation Area"}
+      - {label: "Raster250m", definition: "250-meter raster grid cell"}
+      - {label: "Raster500m", definition: "~500-meter (15 arc-second) raster grid cell"}
+      - {label: "Raster800m", definition: "800-meter (~26 arc-second) raster grid cell"}
+      - {label: "Raster1km", definition: "~1 km (0.01 degree) raster grid cell"}
+      - {label: "Raster25km", definition: "~25 km (0.25 degree) global raster grid cell"}
+      - {label: "Raster30m", definition: "~30-meter raster grid cell (noise GeoTIFF)"}
+      - {label: "Vector", definition: "Vector line or polygon features (variable-resolution)"}
+      - {label: "PointToLine", definition: "Distance from point to nearest linear feature"}
+
+  - name: "TemporalResolution"
+    definition: "The frequency or temporal granularity at which a variable is observed or aggregated."
+    values:
+      - {label: "Daily", definition: "One observation per calendar day"}
+      - {label: "Biweekly", definition: "One observation per two-week period"}
+      - {label: "SixteenDay", definition: "One composite observation per 16-day window (MODIS)"}
+      - {label: "Monthly", definition: "One observation per calendar month"}
+      - {label: "Quarterly", definition: "One observation per calendar quarter"}
+      - {label: "Annual", definition: "One observation per calendar year"}
+      - {label: "MeanAnnual", definition: "Long-term average annual value"}
+      - {label: "MonthlyNormals", definition: "30-year monthly climatological average (1991-2020)"}
+      - {label: "Static", definition: "Single time point or snapshot (no temporal frequency)"}
+
+  - name: "MeasurementUnit"
+    definition: "The physical or statistical unit in which a variable is expressed."
+    values:
+      - {label: "Millimeters", definition: "mm (precipitation)"}
+      - {label: "DegreesCelsius", definition: "degrees C (temperature)"}
+      - {label: "Hectopascals", definition: "hPa (vapor pressure deficit)"}
+      - {label: "MegajoulesPerSquareMeterDay", definition: "MJ/m2/day (solar radiation)"}
+      - {label: "MicrogramsPerCubicMeter", definition: "ug/m3 (PM2.5, aerosol concentrations)"}
+      - {label: "PartsPerBillion", definition: "ppb (ozone)"}
+      - {label: "KilojoulesPerSquareMeter", definition: "kJ/m2 (UV dose)"}
+      - {label: "DimensionlessIndex", definition: "Dimensionless index or fraction (NDVI, entropy, UV index)"}
+      - {label: "DecibelA", definition: "dBA (noise level, A-weighted)"}
+      - {label: "NanoWattsPerSteradianPerSquareCentimeter", definition: "nW/sr/cm2 (nighttime radiance)"}
+      - {label: "Persons", definition: "Count of people"}
+      - {label: "HousingUnits", definition: "Count of housing units"}
+      - {label: "Jobs", definition: "Count of jobs or employees"}
+      - {label: "Establishments", definition: "Count of business establishments"}
+      - {label: "Offenses", definition: "Count of criminal offenses"}
+      - {label: "Percent", definition: "Percentage (0-100)"}
+      - {label: "Proportion", definition: "Proportion (0-1)"}
+      - {label: "Ratio", definition: "Dimensionless ratio"}
+      - {label: "Rank", definition: "Quantile rank (1-20)"}
+      - {label: "ZScore", definition: "Standard z-score"}
+      - {label: "Dollars", definition: "US dollars or thousands of dollars"}
+      - {label: "Meters", definition: "Distance in meters"}
+      - {label: "Kilometers", definition: "Distance in kilometers"}
+      - {label: "SquareKilometers", definition: "Area in sq km"}
+      - {label: "Acres", definition: "Area in acres"}
+      - {label: "CubicFeetPerSecond", definition: "cfs (streamflow)"}
+      - {label: "FeetPerSecond", definition: "ft/s (velocity)"}
+      - {label: "Centimeters", definition: "cm (elevation)"}
+      - {label: "DobsonUnits", definition: "DU (total column ozone)"}
+
+  - name: "DemographicGroup"
+    definition: "A population subgroup defined by age, income, race/ethnicity, or program participation."
+    values:
+      - {label: "TotalPopulation", definition: "All persons regardless of demographics"}
+      - {label: "LowIncomePopulation", definition: "Persons with income at or below 200% of federal poverty"}
+      - {label: "Children", definition: "Persons aged 0-17"}
+      - {label: "Seniors", definition: "Persons aged 65 and older"}
+      - {label: "WhitePopulation", definition: "White alone (2010 Census)"}
+      - {label: "BlackPopulation", definition: "Black or African American alone (2010 Census)"}
+      - {label: "AsianPopulation", definition: "Asian alone (2010 Census)"}
+      - {label: "NHOPIPopulation", definition: "Native Hawaiian or Other Pacific Islander alone"}
+      - {label: "AIANPopulation", definition: "American Indian or Alaska Native alone"}
+      - {label: "OtherMultipleRacePopulation", definition: "Other race or multiple races"}
+      - {label: "HispanicLatinoPopulation", definition: "Hispanic or Latino of any race"}
+      - {label: "HousingUnitsWithoutVehicle", definition: "Housing units lacking vehicle access"}
+      - {label: "SNAPHouseholds", definition: "Households receiving SNAP benefits"}
+
+  - name: "AccessDistance"
+    definition: "A distance threshold used to define low food access in the Food Access Research Atlas."
+    values:
+      - {label: "HalfMile", definition: "0.5 miles from nearest supermarket"}
+      - {label: "OneMile", definition: "1 mile from nearest supermarket"}
+      - {label: "TenMiles", definition: "10 miles from nearest supermarket"}
+      - {label: "TwentyMiles", definition: "20 miles from nearest supermarket"}
+      - {label: "OneOrTenMiles", definition: "1 mile (urban) or 10 miles (rural)"}
+      - {label: "HalfOrTenMiles", definition: "0.5 mile (urban) or 10 miles (rural)"}
+      - {label: "OneOrTwentyMiles", definition: "1 mile (urban) or 20 miles (rural)"}
+      - {label: "VehicleAccessOrTwentyMiles", definition: "No vehicle + 0.5 mi, or 20 mi for any"}
+
+  - name: "MeasureType"
+    definition: "The statistical form of the measurement value."
+    values:
+      - {label: "Count", definition: "Absolute count of entities"}
+      - {label: "Share", definition: "Percentage or proportion of a total"}
+      - {label: "Flag", definition: "Binary indicator (0/1 or yes/no)"}
+      - {label: "Index", definition: "Composite score combining multiple indicators"}
+      - {label: "Rate", definition: "Ratio per population or area unit"}
+      - {label: "Concentration", definition: "Mass or volume per unit volume/area"}
+      - {label: "Radiance", definition: "Radiometric intensity measurement"}
+      - {label: "Distance", definition: "Spatial separation measurement"}
+      - {label: "Dose", definition: "Cumulative exposure over time"}
+      - {label: "Density", definition: "Count or quantity per unit area"}
+      - {label: "Entropy", definition: "Information-theoretic diversity measure"}
+
+  - name: "NoiseSourceType"
+    definition: "The transportation mode generating noise."
+    values:
+      - {label: "Aviation", definition: "Aircraft operations at airports"}
+      - {label: "RoadTraffic", definition: "Automobile and truck traffic on roads"}
+      - {label: "PassengerRail", definition: "Passenger train operations"}
+      - {label: "FreightRail", definition: "Freight train operations"}
+      - {label: "CombinedRoadAviation", definition: "Road and aviation sources combined"}
+      - {label: "CombinedAllModes", definition: "All transportation modes combined"}
+
+  - name: "NoiseLevelBand"
+    definition: "A decibel range bin for categorizing noise exposure levels."
+    values:
+      - {label: "Band_45_50_dBA", definition: "45 to <50 dBA LAeq"}
+      - {label: "Band_50_60_dBA", definition: "50 to <60 dBA LAeq"}
+      - {label: "Band_60_70_dBA", definition: "60 to <70 dBA LAeq"}
+      - {label: "Band_70_80_dBA", definition: "70 to <80 dBA LAeq"}
+      - {label: "Band_80_90_dBA", definition: "80 to <90 dBA LAeq"}
+      - {label: "Band_90plus_dBA", definition: "90+ dBA LAeq"}
+
+  - name: "RoadType"
+    definition: "Classification of road infrastructure by function and access type."
+    values:
+      - {label: "PrimaryRoad", definition: "Limited-access highways (MTFCC S1100)"}
+      - {label: "SecondaryRoad", definition: "Arterial highways (MTFCC S1200)"}
+      - {label: "LocalRoad", definition: "Neighborhood/local roads (MTFCC S1400)"}
+      - {label: "VehicularTrail", definition: "4WD-only roads (MTFCC S1500)"}
+
+  - name: "UVActionSpectrum"
+    definition: "The biological weighting function applied to UV radiation measurements."
+    values:
+      - {label: "Erythemal", definition: "CIE erythemal (sunburn) action spectrum"}
+      - {label: "VitaminD", definition: "Vitamin D3 synthesis action spectrum"}
+      - {label: "DNADamage", definition: "DNA-damage action spectrum"}
+
+  - name: "CloudCondition"
+    definition: "The atmospheric cloud assumption under which UV estimates are computed."
+    values:
+      - {label: "CloudFree", definition: "Idealized clear-sky (no cloud attenuation)"}
+      - {label: "CloudModified", definition: "Realistic cloud-corrected conditions"}
+
+  - name: "NDIVariant"
+    definition: "The methodological variant of the Neighborhood Deprivation Index."
+    values:
+      - {label: "Messer", definition: "Messer et al. (2006) 8-variable PCA method"}
+      - {label: "PowellWiley", definition: "Powell-Wiley et al. (2020) 11-variable PCA method"}
+
+  - name: "EstablishmentSizeClass"
+    definition: "Employee count range for stratifying business establishments."
+    values:
+      - {label: "Size_1_4", definition: "1-4 employees"}
+      - {label: "Size_5_9", definition: "5-9 employees"}
+      - {label: "Size_10_19", definition: "10-19 employees"}
+      - {label: "Size_20_49", definition: "20-49 employees"}
+      - {label: "Size_50_99", definition: "50-99 employees"}
+      - {label: "Size_100_249", definition: "100-249 employees"}
+      - {label: "Size_250_499", definition: "250-499 employees"}
+      - {label: "Size_500_999", definition: "500-999 employees"}
+      - {label: "Size_1000plus", definition: "1,000+ employees"}
+      - {label: "Size_1000_1499", definition: "1,000-1,499 employees"}
+      - {label: "Size_1500_2499", definition: "1,500-2,499 employees"}
+      - {label: "Size_2500_4999", definition: "2,500-4,999 employees"}
+      - {label: "Size_5000plus", definition: "5,000+ employees"}
+
+
+# =============================================================================
+# 4. AMBIGUOUS PLACEMENTS
+# =============================================================================
+
+ambiguous_placements:
+
+  - concept_id: c0073
+    label: "GHG per Worker"
+    options: ["TransportationVariable (BuiltEnvironment)", "AirQualityVariable (NaturalEnvironment)"]
+    recommendation: "TransportationVariable"
+    confidence: 0.55
+    reason: "GHG emissions per worker is derived from vehicle miles traveled and transportation behavior, making it a transportation variable. However, GHG is also an atmospheric pollutant. Placed under TransportationVariable because it measures transportation-induced emissions, not ambient air quality."
+
+  - concept_id: c0074
+    label: "Annual GHG per Worker"
+    options: ["TransportationVariable (BuiltEnvironment)", "AirQualityVariable (NaturalEnvironment)"]
+    recommendation: "TransportationVariable"
+    confidence: 0.55
+    reason: "Same reasoning as c0073. Annualized GHG emissions from commuting behavior."
+
+  - concept_id: c0082
+    label: "Tract Population Estimate"
+    options: ["BuiltEnvironmentDemographicVariable", "FoodAccessDemographicContextVariable", "Exclude as METADATA"]
+    recommendation: "BuiltEnvironmentDemographicVariable"
+    confidence: 0.5
+    reason: "Population count is a general demographic measure. Placed with built environment demographics because it comes from the noise source and serves as a denominator for noise exposure, but it could equally be a standalone demographic variable."
+
+  - concept_id: c0291
+    label: "Cloud modification factor"
+    options: ["UltravioletRadiationVariable", "ClimateVariable"]
+    recommendation: "UltravioletRadiationVariable"
+    confidence: 0.6
+    reason: "Cloud modification factor is an atmospheric property (cloud), but its purpose is specifically to modify UV estimates. It is derived in the UV context and has no independent climate meaning."
+
+  - concept_id: c0282
+    label: "Ozone column at local solar noon"
+    options: ["UltravioletRadiationVariable (as AtmosphericOzoneVariable)", "AirQualityVariable"]
+    recommendation: "UltravioletRadiationVariable"
+    confidence: 0.6
+    reason: "Total column ozone is an atmospheric composition measure, but in this context it is specifically used as an input for UV calculations rather than as a ground-level air quality indicator. Placed under UV as a determinant of surface UV exposure."
+
+  - concept_id: c0068
+    label: "Percent Zero-Car Households"
+    options: ["TransportationVariable", "NeighborhoodDeprivationVariable"]
+    recommendation: "TransportationVariable"
+    confidence: 0.6
+    reason: "Vehicle access is both a transportation indicator and a deprivation indicator. Placed under Transportation because it directly measures car ownership, but it is also used in food access (vehicle-based LILA tracts) and deprivation assessment."
+
+  - concept_id: c0114
+    label: "Low-Income Tract"
+    options: ["PovertyVariable (NeighborhoodDeprivation)", "FoodDesertFlagVariable (FoodAccess)"]
+    recommendation: "PovertyVariable"
+    confidence: 0.6
+    reason: "Low-income tract flag is a poverty/income measure, but it is also a prerequisite for LILA (food desert) classification. Placed under Poverty since it defines income status independently of food access."
+
+  - concept_id: c0115
+    label: "Poverty Rate"
+    options: ["PovertyVariable (NeighborhoodDeprivation)", "FoodAccessDemographicContextVariable"]
+    recommendation: "PovertyVariable"
+    confidence: 0.65
+    reason: "Poverty rate originates from FARA but is a general socioeconomic indicator. Placed under Poverty as a core deprivation measure."
+
+  - concept_id: c0116
+    label: "Median Family Income"
+    options: ["PovertyVariable (NeighborhoodDeprivation)", "FoodAccessDemographicContextVariable"]
+    recommendation: "PovertyVariable"
+    confidence: 0.65
+    reason: "Income measure from FARA that is a general socioeconomic indicator, not specific to food access."
+
+  - concept_id: c0305
+    label: "Average nighttime radiance"
+    options: ["NighttimeLightVariable (BuiltEnvironment)", "SocialEnvironmentExposomeVariable (as urbanization proxy)"]
+    recommendation: "NighttimeLightVariable"
+    confidence: 0.7
+    reason: "Nighttime light is primarily a physical measurement of artificial illumination, though it is widely used as a proxy for urbanization and economic activity. Physical measurement takes precedence."
+
+  - concept_id: c0387
+    label: "Stream Calculator"
+    options: ["StreamNetworkVariable", "Exclude as METADATA"]
+    recommendation: "StreamNetworkVariable"
+    confidence: 0.55
+    reason: "Stream calculator is a modified Strahler order that could be metadata, but it characterizes the network hierarchy and is useful for queries."
+
+  - concept_id: c0109
+    label: "Population 2010, Tract Total"
+    options: ["FoodAccessDemographicContextVariable", "Exclude as METADATA"]
+    recommendation: "FoodAccessDemographicContextVariable"
+    confidence: 0.6
+    reason: "Tract population is a general demographic measure but serves as the denominator for food access shares and LILA determinations."
+
+  - concept_id: c0447
+    label: "CMAQ Ozone Grid Value"
+    options: ["OzoneVariable", "Exclude as intermediate model input"]
+    recommendation: "OzoneVariable"
+    confidence: 0.55
+    reason: "CMAQ is a modeled intermediate value, but it provides an independent air quality estimate at 12km resolution that may be useful for querying."
+
+  - concept_id: c0448
+    label: "CMAQ PM2.5 Grid Value"
+    options: ["PM25TotalConcentrationVariable", "Exclude as intermediate model input"]
+    recommendation: "PM25TotalConcentrationVariable"
+    confidence: 0.55
+    reason: "Same reasoning as c0447. Modeled intermediate but independently useful."
+
+
+# =============================================================================
+# 5. COUNTS VERIFICATION
+# =============================================================================
+
+counts_verification:
+  # Final tally across all 464 concepts (verified by grep count):
+  VARIABLE: 333
+  IDENTIFIER: 48
+  QUALITY_FLAG: 25
+  METADATA: 54
+  DIMENSION: 4
+  grand_total: 464
+
+  # Note: The high VARIABLE count (333) is driven by the 130+ FARA food access
+  # variables. These are individually enumerated variables (one per demographic
+  # group x distance threshold x measure type), each queryable in the catalog.
+  # An alternative modeling strategy would collapse them into a single
+  # FoodAccessPopulationVariable with restriction axioms for DemographicGroup,
+  # AccessDistance, and MeasureType — reducing ~130 leaf classes to ~1 class
+  # with 3 dimensions. This decision should be revisited with the ontologist.

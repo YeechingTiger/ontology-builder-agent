@@ -1,0 +1,174 @@
+# FAQSD — Fused Air Quality Surface Using Downscaling
+# U.S. Environmental Protection Agency (EPA)
+# Ingested from official documentation and metadata
+# Reference: https://www.epa.gov/hesc/rsig-related-downloadable-data-files
+# Technical metadata: https://www.epa.gov/sites/default/files/2016-07/documents/data_fusion_meta_file_july_2016.pdf
+# Downscaler model: https://19january2017snapshot.epa.gov/air-research/downscaler-model-predicting-daily-air-pollution_.html
+# HRS CDR documentation: https://gero.usc.edu/cbph/cdr/air-pollution-o2-and-pm2-5/
+# Coverage: Continental United States (CONUS); Eastern US only for 2002-2006
+# Spatial resolution: 2010 U.S. Census Tract centroids (NAD83 projection)
+# Temporal resolution: Daily predictions
+# Temporal coverage: 2002-2022
+# Methodology: Bayesian space-time downscaler model fusing daily air monitoring
+#   data from NAMS/SLAMS with 12-km gridded output from the Community Multiscale
+#   Air Quality (CMAQ) model. Produces posterior predictive mean and standard
+#   error at each census tract centroid for each day.
+# File format: Gzip-compressed CSV; ~350-550 MB per year per pollutant
+# Notes: All variables except Date are floating-point real numbers.
+#   Geographic identifiers use 2010 Census Tract FIPS codes (11 digits).
+
+concepts:
+
+  # ── Geographic identifiers ─────────────────────────────────────────────
+
+  - id: c001
+    label: "Census Tract FIPS Code"
+    definition: "11-digit geographic identifier for the 2010 U.S. Census Tract at whose centroid the prediction is made. Composed of 2-digit state FIPS + 3-digit county FIPS + 6-digit tract code."
+    source: "FAQSD"
+    original_id: "LINKCEN2010"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "N/A"
+      temporal_resolution: "N/A"
+      spatial_resolution: "Census tract"
+
+  - id: c002
+    label: "Tract Centroid Latitude"
+    definition: "Latitude of the 2010 Census Tract centroid location where the prediction is generated, in decimal degrees (NAD83)."
+    source: "FAQSD"
+    original_id: "Latitude"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "decimal degrees"
+      temporal_resolution: "N/A"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c003
+    label: "Tract Centroid Longitude"
+    definition: "Longitude of the 2010 Census Tract centroid location where the prediction is generated, in decimal degrees (NAD83)."
+    source: "FAQSD"
+    original_id: "Longitude"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "decimal degrees"
+      temporal_resolution: "N/A"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c004
+    label: "Date"
+    definition: "Calendar date for the daily air quality prediction (YYYYMMDD format)."
+    source: "FAQSD"
+    original_id: "Date"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "date (YYYYMMDD)"
+      temporal_resolution: "Daily"
+      spatial_resolution: "N/A"
+
+  # ── Ozone (O3) predictions ─────────────────────────────────────────────
+
+  - id: c005
+    label: "Daily Ozone Prediction (Mean)"
+    definition: "Posterior predictive mean of the daily maximum 8-hour average ozone concentration at the census tract centroid, produced by the Bayesian space-time downscaler model fusing AQS monitor data with CMAQ 12-km gridded output."
+    source: "FAQSD"
+    original_id: "O3_pred_mean"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ppb"
+      temporal_resolution: "Daily"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c006
+    label: "Daily Ozone Prediction (Standard Error)"
+    definition: "Posterior predictive standard error (uncertainty) associated with the daily ozone mean prediction, quantifying model uncertainty at the census tract centroid."
+    source: "FAQSD"
+    original_id: "O3_pred_se"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ppb"
+      temporal_resolution: "Daily"
+      spatial_resolution: "Census tract centroid"
+
+  # ── Fine Particulate Matter (PM2.5) predictions ────────────────────────
+
+  - id: c007
+    label: "Daily PM2.5 Prediction (Mean)"
+    definition: "Posterior predictive mean of the daily 24-hour average fine particulate matter (PM2.5) concentration at the census tract centroid, produced by the Bayesian space-time downscaler model fusing AQS monitor data with CMAQ 12-km gridded output."
+    source: "FAQSD"
+    original_id: "PM25_pred_mean"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Daily"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c008
+    label: "Daily PM2.5 Prediction (Standard Error)"
+    definition: "Posterior predictive standard error (uncertainty) associated with the daily PM2.5 mean prediction, quantifying model uncertainty at the census tract centroid."
+    source: "FAQSD"
+    original_id: "PM25_pred_se"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Daily"
+      spatial_resolution: "Census tract centroid"
+
+  # ── CMAQ model inputs (archived with output) ───────────────────────────
+
+  - id: c009
+    label: "CMAQ Ozone Grid Value"
+    definition: "Community Multiscale Air Quality (CMAQ) modeled daily maximum 8-hour ozone concentration from the 12-km grid cell covering the census tract centroid. Used as a covariate in the downscaler fusion."
+    source: "FAQSD"
+    original_id: "O3_CMAQ"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ppb"
+      temporal_resolution: "Daily"
+      spatial_resolution: "12 km grid"
+
+  - id: c010
+    label: "CMAQ PM2.5 Grid Value"
+    definition: "Community Multiscale Air Quality (CMAQ) modeled daily 24-hour average PM2.5 concentration from the 12-km grid cell covering the census tract centroid. Used as a covariate in the downscaler fusion."
+    source: "FAQSD"
+    original_id: "PM25_CMAQ"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Daily"
+      spatial_resolution: "12 km grid"
+
+  # ── Derived annual summaries (commonly used in exposure studies) ────────
+
+  - id: c011
+    label: "Annual Average Ozone Concentration"
+    definition: "Annual average of the daily maximum 8-hour ozone predictions at the census tract centroid, computed from the daily FAQSD predictions. Commonly used in epidemiologic exposure assessments."
+    source: "FAQSD"
+    original_id: "O3_annual_avg"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ppb"
+      temporal_resolution: "Annual"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c012
+    label: "Annual Average PM2.5 Concentration"
+    definition: "Annual average of the daily 24-hour PM2.5 predictions at the census tract centroid, computed from the daily FAQSD predictions. Commonly used in epidemiologic exposure assessments."
+    source: "FAQSD"
+    original_id: "PM25_annual_avg"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual"
+      spatial_resolution: "Census tract centroid"

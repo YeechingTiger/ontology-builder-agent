@@ -1,0 +1,489 @@
+# ===========================================================================
+# U.S. Census Bureau - County Business Patterns (CBP) and
+# ZIP Code Business Patterns (ZBP)
+# ===========================================================================
+# Source: U.S. Census Bureau, Economy-Wide Statistics Division
+# URL (CBP): https://www.census.gov/programs-surveys/cbp.html
+# URL (ZBP): https://www.census.gov/programs-surveys/cbp.html
+# API: https://www.census.gov/data/developers/data-sets/cbp-zbp.html
+# Datasets: https://www.census.gov/programs-surveys/cbp/data/datasets.html
+# Record Layout: https://www.census.gov/programs-surveys/cbp/technical-documentation/record-layouts.html
+# Methodology: https://www.census.gov/programs-surveys/cbp/technical-documentation/methodology.html
+# Coverage: CBP - county level, all U.S. counties + PR + Island Areas
+#           ZBP - ZIP code level, all U.S. ZIP codes
+#           Annual series: CBP since 1964, ZBP since 1994
+# Industry classification: NAICS (since 1998); SIC (prior to 1998)
+#   Available at 2- through 6-digit NAICS industry levels
+# Universe: Business establishments with paid employees, excluding:
+#   crop/animal production, rail transportation, National Postal Service,
+#   pension/health/welfare funds, trusts/estates/agencies, private households,
+#   and government entities (public administration)
+# Noise injection: Employment and payroll data are subject to noise
+#   infusion for disclosure avoidance. Noise flags (G/H/J) indicate
+#   low/medium/high noise levels. Establishment counts are not noised.
+# Citation: U.S. Census Bureau. County Business Patterns [year].
+#   Washington, DC.
+# ===========================================================================
+
+concepts:
+  # ---- Geographic Identifiers ----
+  - id: c001
+    label: "FIPS State Code"
+    definition: "Two-character Federal Information Processing Standards code identifying the state or state-equivalent entity."
+    source: "Census CBP"
+    original_id: "FIPSTATE"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "state"
+
+  - id: c002
+    label: "FIPS County Code"
+    definition: "Three-character Federal Information Processing Standards code identifying the county or county-equivalent entity within a state."
+    source: "Census CBP"
+    original_id: "FIPSCTY"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c003
+    label: "ZIP Code"
+    definition: "Five-digit ZIP code geographic identifier. Used in ZBP (ZIP Code Business Patterns) data only."
+    source: "Census ZBP"
+    original_id: "ZIPCODE"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "zip_code"
+
+  - id: c004
+    label: "Geographic Identifier Code"
+    definition: "Full Census geographic identifier code combining summary level, geographic component, and FIPS codes into a single string."
+    source: "Census CBP"
+    original_id: "GEO_ID"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "varies"
+
+  # ---- Industry Classification ----
+  - id: c005
+    label: "NAICS Industry Code"
+    definition: "North American Industry Classification System code at 2- through 6-digit levels, classifying business establishments by economic activity. Based on NAICS 2017 revision (for recent years). A value of '//' or '------' represents all industries combined."
+    source: "Census CBP"
+    original_id: "NAICS"
+    status: raw
+    hints:
+      category: "industry_classification"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c006
+    label: "NAICS Economic Sector"
+    definition: "Two-digit NAICS sector code representing the broadest industry grouping (e.g., 31-33 = Manufacturing, 44-45 = Retail Trade, 62 = Health Care)."
+    source: "Census CBP"
+    original_id: "SECTOR"
+    status: raw
+    hints:
+      category: "industry_classification"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c007
+    label: "NAICS Subsector"
+    definition: "Three-digit NAICS subsector code representing a finer industry grouping within a sector."
+    source: "Census CBP"
+    original_id: "SUBSECTOR"
+    status: raw
+    hints:
+      category: "industry_classification"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c008
+    label: "Industry Group"
+    definition: "Four-digit NAICS industry group code representing a detailed industry classification within a subsector."
+    source: "Census CBP"
+    original_id: "INDGROUP"
+    status: raw
+    hints:
+      category: "industry_classification"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c009
+    label: "Industry Level"
+    definition: "Numeric indicator of the NAICS hierarchy level for the record (e.g., 2 = sector, 3 = subsector, 4 = industry group, 5 = NAICS industry, 6 = national industry)."
+    source: "Census CBP"
+    original_id: "INDLEVEL"
+    status: raw
+    hints:
+      category: "industry_classification"
+      unit: "level (integer)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  # ---- Core Business Statistics ----
+  - id: c010
+    label: "Number of Establishments"
+    definition: "Total number of business establishments operating in the specified geography and industry during the reference year. An establishment is a single physical location where business is conducted. Not subject to noise infusion."
+    source: "Census CBP"
+    original_id: "ESTAB"
+    status: raw
+    hints:
+      category: "business_activity"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c011
+    label: "Number of Employees"
+    definition: "Total number of employees for the pay period including March 12 of the reference year. Includes full- and part-time employees. Subject to noise infusion for disclosure avoidance."
+    source: "Census CBP"
+    original_id: "EMP"
+    status: raw
+    hints:
+      category: "employment"
+      unit: "employees"
+      temporal_resolution: "annual (mid-March reference week)"
+      spatial_resolution: "county"
+
+  - id: c012
+    label: "First-Quarter Payroll"
+    definition: "Total first-quarter payroll for all employees, reported in thousands of dollars ($1,000). Includes wages, salaries, commissions, bonuses, and other compensation paid during January through March. Subject to noise infusion."
+    source: "Census CBP"
+    original_id: "PAYQTR1"
+    status: raw
+    hints:
+      category: "payroll"
+      unit: "thousands of dollars ($1,000)"
+      temporal_resolution: "quarterly (Q1)"
+      spatial_resolution: "county"
+
+  - id: c013
+    label: "Annual Payroll"
+    definition: "Total annual payroll for all employees, reported in thousands of dollars ($1,000). Includes wages, salaries, commissions, bonuses, and other compensation paid during the full calendar year. Subject to noise infusion."
+    source: "Census CBP"
+    original_id: "PAYANN"
+    status: raw
+    hints:
+      category: "payroll"
+      unit: "thousands of dollars ($1,000)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  # ---- Noise / Data Quality Flags ----
+  - id: c014
+    label: "Employment Noise Flag"
+    definition: "Flag indicating the noise level applied to the employment data for disclosure avoidance. Values: G = low noise (0-2% distortion), H = medium noise (2-5% distortion), J = high noise (>5% distortion). Blank = not applicable."
+    source: "Census CBP"
+    original_id: "EMP_NF"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "flag (G/H/J)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c015
+    label: "First-Quarter Payroll Noise Flag"
+    definition: "Flag indicating the noise level applied to first-quarter payroll data. Values: G = low, H = medium, J = high noise."
+    source: "Census CBP"
+    original_id: "QP1_NF"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "flag (G/H/J)"
+      temporal_resolution: "quarterly (Q1)"
+      spatial_resolution: "county"
+
+  - id: c016
+    label: "Annual Payroll Noise Flag"
+    definition: "Flag indicating the noise level applied to annual payroll data. Values: G = low, H = medium, J = high noise."
+    source: "Census CBP"
+    original_id: "AP_NF"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "flag (G/H/J)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c017
+    label: "Employment Noise Range"
+    definition: "Numeric range value quantifying the noise applied to employment data, used in the Census API. Allows users to assess the magnitude of distortion."
+    source: "Census CBP"
+    original_id: "EMP_N"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "employees (range)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c018
+    label: "Annual Payroll Noise Range"
+    definition: "Numeric range value quantifying the noise applied to annual payroll data."
+    source: "Census CBP"
+    original_id: "PAYANN_N"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "thousands of dollars (range)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c019
+    label: "First-Quarter Payroll Noise Range"
+    definition: "Numeric range value quantifying the noise applied to first-quarter payroll data."
+    source: "Census CBP"
+    original_id: "PAYQTR1_N"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "thousands of dollars (range)"
+      temporal_resolution: "quarterly (Q1)"
+      spatial_resolution: "county"
+
+  # ---- Establishment Size Classes ----
+  - id: c020
+    label: "Employment Size of Establishments Code"
+    definition: "Code classifying establishments by number of employees. Used to filter or stratify data by establishment size. Common codes include size ranges like 1-4, 5-9, 10-19, etc."
+    source: "Census CBP"
+    original_id: "EMPSZES"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c021
+    label: "Establishments with 1-4 Employees"
+    definition: "Number of establishments in the specified geography and industry with 1 to 4 employees."
+    source: "Census CBP"
+    original_id: "N<5"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c022
+    label: "Establishments with 5-9 Employees"
+    definition: "Number of establishments in the specified geography and industry with 5 to 9 employees."
+    source: "Census CBP"
+    original_id: "N5_9"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c023
+    label: "Establishments with 10-19 Employees"
+    definition: "Number of establishments in the specified geography and industry with 10 to 19 employees."
+    source: "Census CBP"
+    original_id: "N10_19"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c024
+    label: "Establishments with 20-49 Employees"
+    definition: "Number of establishments in the specified geography and industry with 20 to 49 employees."
+    source: "Census CBP"
+    original_id: "N20_49"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c025
+    label: "Establishments with 50-99 Employees"
+    definition: "Number of establishments in the specified geography and industry with 50 to 99 employees."
+    source: "Census CBP"
+    original_id: "N50_99"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c026
+    label: "Establishments with 100-249 Employees"
+    definition: "Number of establishments in the specified geography and industry with 100 to 249 employees."
+    source: "Census CBP"
+    original_id: "N100_249"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c027
+    label: "Establishments with 250-499 Employees"
+    definition: "Number of establishments in the specified geography and industry with 250 to 499 employees."
+    source: "Census CBP"
+    original_id: "N250_499"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c028
+    label: "Establishments with 500-999 Employees"
+    definition: "Number of establishments in the specified geography and industry with 500 to 999 employees."
+    source: "Census CBP"
+    original_id: "N500_999"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c029
+    label: "Establishments with 1,000+ Employees"
+    definition: "Number of establishments in the specified geography and industry with 1,000 or more employees."
+    source: "Census CBP"
+    original_id: "N1000"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c030
+    label: "Establishments with 1,000-1,499 Employees"
+    definition: "Number of establishments in the specified geography and industry with 1,000 to 1,499 employees."
+    source: "Census CBP"
+    original_id: "N1000_1"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c031
+    label: "Establishments with 1,500-2,499 Employees"
+    definition: "Number of establishments in the specified geography and industry with 1,500 to 2,499 employees."
+    source: "Census CBP"
+    original_id: "N1000_2"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c032
+    label: "Establishments with 2,500-4,999 Employees"
+    definition: "Number of establishments in the specified geography and industry with 2,500 to 4,999 employees."
+    source: "Census CBP"
+    original_id: "N1000_3"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c033
+    label: "Establishments with 5,000+ Employees"
+    definition: "Number of establishments in the specified geography and industry with 5,000 or more employees."
+    source: "Census CBP"
+    original_id: "N1000_4"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  # ---- Organization and Administrative ----
+  - id: c034
+    label: "Legal Form of Organization"
+    definition: "Code indicating the legal form of organization of the business (e.g., corporation, partnership, sole proprietorship, tax-exempt organization). Available at U.S. and state levels only."
+    source: "Census CBP"
+    original_id: "LFO"
+    status: raw
+    hints:
+      category: "business_organization"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "state"
+
+  - id: c035
+    label: "Census State Code"
+    definition: "Census Bureau internal state code, distinct from FIPS state code."
+    source: "Census CBP"
+    original_id: "CENSTATE"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "state"
+
+  - id: c036
+    label: "Census County Code"
+    definition: "Census Bureau internal county code, distinct from FIPS county code."
+    source: "Census CBP"
+    original_id: "CENCTY"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c037
+    label: "Reference Year"
+    definition: "The calendar year for which the business patterns data were collected and tabulated."
+    source: "Census CBP"
+    original_id: "YEAR"
+    status: raw
+    hints:
+      category: "temporal"
+      unit: "year"
+      temporal_resolution: "annual"
+      spatial_resolution: "n/a"
+
+  - id: c038
+    label: "Summary Level Code"
+    definition: "Census summary level code specifying the geographic level of the data record (e.g., nation, state, county, metropolitan area)."
+    source: "Census CBP"
+    original_id: "SUMLEVEL"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "varies"

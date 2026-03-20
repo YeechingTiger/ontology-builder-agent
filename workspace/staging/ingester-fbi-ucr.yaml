@@ -1,0 +1,250 @@
+# ===========================================================================
+# FBI Uniform Crime Reporting (UCR) Program
+# County-Level Detailed Arrest and Offense Data
+# ===========================================================================
+# Source: FBI UCR Program, distributed by ICPSR (Inter-university Consortium
+#         for Political and Social Research)
+# URL: https://www.icpsr.umich.edu/web/NACJD/series/57
+# Crime Data Explorer: https://cde.ucr.cjis.gov/
+# Methodology: Agency-level data aggregated to county level by ICPSR.
+#   Data collected from law enforcement agencies via UCR Program.
+#   Imputation applied for agencies reporting <12 months (weighted by
+#   12/months_reported for 3-11 months; rate-based estimation for 0-2 months
+#   using same-state population-group strata). Coverage Indicator (0-100)
+#   provides data quality diagnostic per county.
+# Coverage: All U.S. counties (~3,177 records), annual, 1977-present
+#   (break in series at 1994 due to new imputation algorithm)
+# Spatial resolution: County (FIPS coded)
+# Temporal resolution: Annual
+# Citation: United States Department of Justice. Federal Bureau of
+#   Investigation. Uniform Crime Reporting Program Data: County-Level
+#   Detailed Arrest and Offense Data. ICPSR, Ann Arbor, MI.
+# Notes:
+#   - Part 4 = Crimes Reported (offenses known); Parts 1-3 = Arrests
+#   - Zeroes may represent true zero or missing data; use COVIND to distinguish
+#   - Not official FBI release; provided for research purposes only
+#   - INDEX = MURDER+RAPE+ROBBERY+AGASLT+BURGLRY+LARCENY+MVTHEFT (excl. arson)
+#   - MODINDX = INDEX + ARSON
+# ===========================================================================
+
+concepts:
+  # ---- Geographic Identifiers ----
+  - id: c001
+    label: "FIPS State Code"
+    definition: "Two-digit Federal Information Processing Standards code identifying the state. See FIPS Publication 6-4."
+    source: "FBI UCR / ICPSR"
+    original_id: "FIPS_ST"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "state"
+
+  - id: c002
+    label: "FIPS County Code"
+    definition: "Three-digit Federal Information Processing Standards code identifying the county within a state. See FIPS Publication 6-4. Special codes: 999 = statewide agencies (e.g., State Police for AK, CT, VT; Port Authority); 777 = tribal agencies (from 2008)."
+    source: "FBI UCR / ICPSR"
+    original_id: "FIPS_CTY"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  # ---- Population and Agency Metadata ----
+  - id: c003
+    label: "County Population of Agencies Reporting Arrests"
+    definition: "Total county population served by law enforcement agencies that reported arrest data. For multi-county jurisdictions, population is assigned to the county with the largest population component."
+    source: "FBI UCR / ICPSR"
+    original_id: "CPOPARST"
+    status: raw
+    hints:
+      category: "population"
+      unit: "persons"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c004
+    label: "County Population of Agencies Reporting Crimes"
+    definition: "Total county population served by law enforcement agencies that reported crimes (offenses known). For multi-county jurisdictions, population is proportioned to each county (up to three) in which the jurisdiction is located."
+    source: "FBI UCR / ICPSR"
+    original_id: "CPOPCRIM"
+    status: raw
+    hints:
+      category: "population"
+      unit: "persons"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c005
+    label: "Number of Agencies Reporting Arrests"
+    definition: "Count of law enforcement agencies in the county that reported arrest data to the UCR Program for the reference year."
+    source: "FBI UCR / ICPSR"
+    original_id: "AG_ARRST"
+    status: raw
+    hints:
+      category: "metadata"
+      unit: "agencies"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c006
+    label: "Number of Agencies Reporting Crimes"
+    definition: "Count of law enforcement agencies in the county that reported offense (crimes known) data to the UCR Program for the reference year."
+    source: "FBI UCR / ICPSR"
+    original_id: "AG_OFF"
+    status: raw
+    hints:
+      category: "metadata"
+      unit: "agencies"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c007
+    label: "Coverage Indicator"
+    definition: "Diagnostic measure of aggregated data quality for a county, ranging from 0 to 100. Value of 0 = no data reported, all imputed. Value of 100 = all ORIs reported for all 12 months. Calculated as: CI = 100 * (1 - SUM_i{[ORIPOP_i/COUNTYPOP] * [(12 - MONTHSREPORTED_i)/12]}). Does not capture estimation for ORIs without population (e.g., parks, universities, state police)."
+    source: "FBI UCR / ICPSR"
+    original_id: "COVIND"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "percentage (0-100)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c008
+    label: "Multi-County Jurisdiction Flag"
+    definition: "Flag indicating whether county data are affected by a jurisdiction spanning multiple counties. 0 = not affected; 1 = affected by multi-county jurisdiction."
+    source: "FBI UCR / ICPSR"
+    original_id: "JURFLAG"
+    status: raw
+    hints:
+      category: "metadata"
+      unit: "flag (0/1)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  # ---- Crime Index Aggregates ----
+  - id: c009
+    label: "UCR Index Total (Excluding Arson)"
+    definition: "Total number of UCR Part I Index crimes reported, excluding arson. Computed as the sum of MURDER + RAPE + ROBBERY + AGASLT + BURGLRY + LARCENY + MVTHEFT."
+    source: "FBI UCR / ICPSR"
+    original_id: "INDEX"
+    status: raw
+    hints:
+      category: "crime_index"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c010
+    label: "Modified UCR Index Total (Including Arson)"
+    definition: "Total number of UCR Part I Index crimes reported, including arson. Computed as the sum of MURDER + RAPE + ROBBERY + AGASLT + BURGLRY + LARCENY + MVTHEFT + ARSON."
+    source: "FBI UCR / ICPSR"
+    original_id: "MODINDX"
+    status: raw
+    hints:
+      category: "crime_index"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  # ---- Part I Violent Crimes ----
+  - id: c011
+    label: "Murders"
+    definition: "Count of murder and nonnegligent manslaughter offenses reported. FBI Offense Code 011. The willful killing of one human being by another."
+    source: "FBI UCR / ICPSR"
+    original_id: "MURDER"
+    status: raw
+    hints:
+      category: "violent_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c012
+    label: "Forcible Rapes"
+    definition: "Count of forcible rape offenses reported. FBI Offense Code 02. Includes forcible rape of a female by a male and attempts. Excludes statutory rape, sodomy, incest (see SEXOFF), and prostitution (see COMVICE)."
+    source: "FBI UCR / ICPSR"
+    original_id: "RAPE"
+    status: raw
+    hints:
+      category: "violent_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c013
+    label: "Robberies"
+    definition: "Count of robbery offenses reported. FBI Offense Code 03. The taking or attempting to take anything of value from the care, custody, or control of a person by force or threat of force."
+    source: "FBI UCR / ICPSR"
+    original_id: "ROBBERY"
+    status: raw
+    hints:
+      category: "violent_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c014
+    label: "Aggravated Assaults"
+    definition: "Count of aggravated assault offenses reported. FBI Offense Code 04. An unlawful attack by one person upon another for the purpose of inflicting severe bodily injury, usually involving a weapon."
+    source: "FBI UCR / ICPSR"
+    original_id: "AGASLT"
+    status: raw
+    hints:
+      category: "violent_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  # ---- Part I Property Crimes ----
+  - id: c015
+    label: "Burglaries"
+    definition: "Count of burglary offenses reported. FBI Offense Code 05. The unlawful entry of a structure to commit a felony or theft."
+    source: "FBI UCR / ICPSR"
+    original_id: "BURGLRY"
+    status: raw
+    hints:
+      category: "property_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c016
+    label: "Larcenies"
+    definition: "Count of larceny-theft offenses reported. FBI Offense Code 06. The unlawful taking of property from the possession of another without force, violence, or fraud."
+    source: "FBI UCR / ICPSR"
+    original_id: "LARCENY"
+    status: raw
+    hints:
+      category: "property_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c017
+    label: "Motor Vehicle Thefts"
+    definition: "Count of motor vehicle theft offenses reported. FBI Offense Code 07. The theft or attempted theft of a motor vehicle (automobile, truck, bus, motorcycle, etc.)."
+    source: "FBI UCR / ICPSR"
+    original_id: "MVTHEFT"
+    status: raw
+    hints:
+      category: "property_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c018
+    label: "Arsons"
+    definition: "Count of arson offenses reported. FBI Offense Code 09. Any willful or malicious burning or attempt to burn a dwelling house, public building, motor vehicle, aircraft, or personal property of another."
+    source: "FBI UCR / ICPSR"
+    original_id: "ARSON"
+    status: raw
+    hints:
+      category: "property_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"

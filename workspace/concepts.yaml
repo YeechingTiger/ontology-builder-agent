@@ -1,0 +1,5023 @@
+schema_version: 1
+
+meta:
+  created: "2026-03-20"
+  total_sources: 14
+  total_concepts: 464
+
+sources:
+  - id: src_prism
+    name: "PRISM Climate Data"
+    provider: "PRISM Climate Group, Oregon State University"
+    description: "High-resolution spatial climate datasets for the conterminous United States, including precipitation, temperature, dewpoint, vapor pressure deficit, and solar radiation variables."
+    spatial_resolution: "800m (~26 arc-seconds); also available at 4km"
+    temporal_resolution: "Daily 1981-present, Monthly 1895-present, Annual 1895-present; Normals 1991-2020"
+    url: "https://prism.oregonstate.edu/"
+
+  - id: src_acag
+    name: "ACAG Satellite-Derived PM2.5 (V5)"
+    provider: "Atmospheric Composition Analysis Group, Washington University in St. Louis"
+    description: "Satellite-derived surface PM2.5 estimates with chemical composition, combining AOD retrievals from MODIS, MISR, SeaWiFS, and VIIRS with GEOS-Chem CTM and GWR calibration."
+    spatial_resolution: "0.01 deg (~1 km)"
+    temporal_resolution: "Annual, Monthly, Biweekly; 2000-2023"
+    url: "https://sites.wustl.edu/acag/datasets/surface-pm2-5/"
+
+  - id: src_epa_walkability
+    name: "EPA National Walkability Index"
+    provider: "U.S. Environmental Protection Agency, Smart Location Database v3.0"
+    description: "Block group-level composite walkability scores and component variables including density, diversity, design, transit accessibility, and destination accessibility metrics."
+    spatial_resolution: "Census Block Group"
+    temporal_resolution: "Static (2021 release, 2018 ACS data)"
+    url: "https://www.epa.gov/smartgrowth/national-walkability-index-user-guide-and-methodology"
+
+  - id: src_dot_noise
+    name: "DOT/BTS National Transportation Noise Map"
+    provider: "Bureau of Transportation Statistics, U.S. Department of Transportation"
+    description: "Modeled 24-hour A-weighted equivalent sound levels (LAeq, dBA) from aviation, road, and rail transportation sources, plus census tract-level population noise exposure estimates."
+    spatial_resolution: "Raster GeoTIFF ~30m; Census Tract for population exposure"
+    temporal_resolution: "Static snapshots for 2016, 2018, 2020"
+    url: "https://data.bts.gov/stories/s/National-Transportation-Noise-Map/ri89-bhxh"
+
+  - id: src_fara
+    name: "USDA Food Access Research Atlas"
+    provider: "U.S. Department of Agriculture, Economic Research Service"
+    description: "Census tract-level food access indicators including low-income and low-access flags, population counts by distance to supermarkets, and demographic breakdowns by race/ethnicity, age, income, vehicle access, and SNAP participation."
+    spatial_resolution: "Census Tract"
+    temporal_resolution: "Static (2019 store directory, 2010 Census, 2014-18 ACS)"
+    url: "https://www.ers.usda.gov/data-products/food-access-research-atlas/"
+
+  - id: src_ndi
+    name: "Neighborhood Deprivation Index (NDI)"
+    provider: "Derived from ACS 5-Year Estimates via U.S. Census Bureau; Messer et al. (2006) and Powell-Wiley et al. (2020) methodologies"
+    description: "Composite neighborhood deprivation indices computed via PCA from ACS variables spanning poverty, education, employment, occupation, housing, and income domains. Includes both Messer and Powell-Wiley variants."
+    spatial_resolution: "Census Block Group or Census Tract"
+    temporal_resolution: "Annual (ACS 5-year estimates, 2010 onward)"
+    url: "https://cran.r-project.org/package=ndi"
+
+  - id: src_temis
+    name: "TEMIS UV Radiation"
+    provider: "KNMI (Royal Netherlands Meteorological Institute) / ESA"
+    description: "UV index and dose estimates from satellite-derived ozone fields, including erythemal, vitamin-D, and DNA-damage action spectra under cloud-free and cloud-modified conditions."
+    spatial_resolution: "0.25 x 0.25 degrees (global)"
+    temporal_resolution: "Daily, 2002-present (operational); 1960-present (re-analysis)"
+    url: "https://www.temis.nl/uvradiation/UVarchive.php"
+
+  - id: src_modis_ndvi
+    name: "MODIS Vegetation Indices (MOD13Q1/MYD13Q1 v061)"
+    provider: "NASA LP DAAC (Land Processes Distributed Active Archive Center)"
+    description: "16-day composite NDVI and EVI vegetation indices with surface reflectance bands, observation geometry, and quality assurance flags from MODIS on Terra and Aqua satellites."
+    spatial_resolution: "250m"
+    temporal_resolution: "16-day composite; Terra from 2000, Aqua from 2002"
+    url: "https://lpdaac.usgs.gov/products/mod13q1v061/"
+
+  - id: src_viirs_ntl
+    name: "VIIRS Day/Night Band Nighttime Lights Annual Composites (V2.1)"
+    provider: "Earth Observation Group, Colorado School of Mines / NOAA NCEI"
+    description: "Annual composites of cloud-free nighttime radiance from the VIIRS Day/Night Band, including average, median, maximum, minimum radiance and observation coverage statistics."
+    spatial_resolution: "15 arc-seconds (~463.83 m)"
+    temporal_resolution: "Annual composite, 2012-2021"
+    url: "https://eogdata.mines.edu/products/vnl/"
+
+  - id: src_fbi_ucr
+    name: "FBI Uniform Crime Reporting (UCR) Program"
+    provider: "FBI UCR Program, distributed by ICPSR"
+    description: "County-level detailed arrest and offense data including Part I violent crimes, Part I property crimes, crime index aggregates, and data quality indicators."
+    spatial_resolution: "County (FIPS coded)"
+    temporal_resolution: "Annual, 1977-present"
+    url: "https://cde.ucr.cjis.gov/"
+
+  - id: src_census_cbp
+    name: "U.S. Census Bureau County Business Patterns (CBP/ZBP)"
+    provider: "U.S. Census Bureau, Economy-Wide Statistics Division"
+    description: "Annual county- and ZIP code-level business establishment counts, employment, payroll, and establishment size class distributions by NAICS industry classification."
+    spatial_resolution: "County and ZIP Code"
+    temporal_resolution: "Annual; CBP since 1964, ZBP since 1994"
+    url: "https://www.census.gov/programs-surveys/cbp.html"
+
+  - id: src_nhdplus
+    name: "NHDPlus High Resolution (NHDPlus HR)"
+    provider: "U.S. Geological Survey"
+    description: "Integrated hydrologic network with value-added attributes for navigation, elevation-derived catchments, drainage areas, flow estimation, and waterbody/area features derived from NHD flowlines, 3DEP 10m DEM, and WBD."
+    spatial_resolution: "Vector (1:24,000 scale); 10m DEM for derived attributes"
+    temporal_resolution: "Snapshot (periodically updated)"
+    url: "https://www.usgs.gov/national-hydrography/nhdplus-high-resolution"
+
+  - id: src_faqsd
+    name: "FAQSD (Fused Air Quality Surface Using Downscaling)"
+    provider: "U.S. Environmental Protection Agency"
+    description: "Daily census tract-level ozone and PM2.5 predictions from a Bayesian space-time downscaler model fusing AQS monitor data with CMAQ 12-km gridded output, plus derived annual summaries."
+    spatial_resolution: "2010 U.S. Census Tract centroids"
+    temporal_resolution: "Daily predictions, 2002-2022"
+    url: "https://www.epa.gov/hesc/rsig-related-downloadable-data-files"
+
+  - id: src_tiger_roads
+    name: "TIGER/Line Roads (Primary and Secondary)"
+    provider: "U.S. Census Bureau"
+    description: "Vector road network features from the MAF/TIGER database including primary (limited-access highways), secondary (arterial highways), and local roads with classification codes and derived distance-to-road exposure variables."
+    spatial_resolution: "Vector line features from MAF/TIGER database"
+    temporal_resolution: "Annual vintage (updated yearly)"
+    url: "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html"
+
+concepts:
+  - id: c0001
+    label: "Precipitation"
+    definition: "Total precipitation including rain and melted snow. 30-year average of monthly total precipitation ranges from 0.03 to 1046.09 mm across CONUS."
+    source_id: src_prism
+    original_id: "ppt"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "mm"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c0002
+    label: "Maximum Temperature"
+    definition: "Daily maximum air temperature. 30-year normals range from -10.78 to 46.63 degrees Celsius across CONUS."
+    source_id: src_prism
+    original_id: "tmax"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "degrees Celsius"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c0003
+    label: "Minimum Temperature"
+    definition: "Daily minimum air temperature. 30-year normals range from -21.9 to 29.79 degrees Celsius across CONUS."
+    source_id: src_prism
+    original_id: "tmin"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "degrees Celsius"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c0004
+    label: "Mean Temperature"
+    definition: "Mean daily air temperature, calculated as (tmin + tmax) / 2. 30-year normals range from -16.15 to 37.88 degrees Celsius across CONUS."
+    source_id: src_prism
+    original_id: "tmean"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "degrees Celsius"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c0005
+    label: "Mean Dewpoint Temperature"
+    definition: "Mean daily dewpoint temperature, a measure of atmospheric moisture content. 30-year normals range from -19.07 to 25.22 degrees Celsius across CONUS."
+    source_id: src_prism
+    original_id: "tdmean"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "degrees Celsius"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c0006
+    label: "Minimum Vapor Pressure Deficit"
+    definition: "Daily minimum vapor pressure deficit, the difference between saturation vapor pressure and actual vapor pressure. Indicates atmospheric moisture demand at its daily low point. 30-year normals range from 0 to 33.11 hPa across CONUS."
+    source_id: src_prism
+    original_id: "vpdmin"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "hPa"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c0007
+    label: "Maximum Vapor Pressure Deficit"
+    definition: "Daily maximum vapor pressure deficit, the difference between saturation vapor pressure and actual vapor pressure. Indicates peak atmospheric moisture demand. 30-year normals range from 0.37 to 94.11 hPa across CONUS."
+    source_id: src_prism
+    original_id: "vpdmax"
+    status: raw
+    hints:
+      category: "Climate"
+      unit: "hPa"
+      temporal_resolution: "Daily, Monthly, Annual"
+      spatial_resolution: "800m"
+
+  - id: c0008
+    label: "Total Solar Radiation (Horizontal Surface)"
+    definition: "Global shortwave solar radiation received on a horizontal surface. Computed using the TOPORAD model with cloud transmittance as input. Available as 30-year monthly normals only."
+    source_id: src_prism
+    original_id: "soltotal"
+    status: raw
+    hints:
+      category: "Climate - Solar Radiation"
+      unit: "MJ m-2 day-1"
+      temporal_resolution: "Monthly normals (1991-2020)"
+      spatial_resolution: "800m"
+
+  - id: c0009
+    label: "Solar Radiation (Sloped Surface)"
+    definition: "Global shortwave solar radiation received on a sloped surface, as defined by a 30-arc-second digital elevation model. Similar to soltotal but accounts for terrain slope and aspect. Available as 30-year monthly normals only."
+    source_id: src_prism
+    original_id: "solslope"
+    status: raw
+    hints:
+      category: "Climate - Solar Radiation"
+      unit: "MJ m-2 day-1"
+      temporal_resolution: "Monthly normals (1991-2020)"
+      spatial_resolution: "800m"
+
+  - id: c0010
+    label: "Clear Sky Solar Radiation"
+    definition: "Global shortwave solar radiation received on a horizontal surface under clear sky conditions (no clouds). Available as 30-year monthly normals only."
+    source_id: src_prism
+    original_id: "solclear"
+    status: raw
+    hints:
+      category: "Climate - Solar Radiation"
+      unit: "MJ m-2 day-1"
+      temporal_resolution: "Monthly normals (1991-2020)"
+      spatial_resolution: "800m"
+
+  - id: c0011
+    label: "Cloud Transmittance"
+    definition: "Effective atmospheric transmittance due to cloudiness. A dimensionless fraction between 0 and 1, where 1 represents perfectly clear skies. Available as 30-year monthly normals only."
+    source_id: src_prism
+    original_id: "soltrans"
+    status: raw
+    hints:
+      category: "Climate - Solar Radiation"
+      unit: "dimensionless (fraction 0-1)"
+      temporal_resolution: "Monthly normals (1991-2020)"
+      spatial_resolution: "800m"
+
+  - id: c0012
+    label: "PM2.5 Total Concentration"
+    definition: "Satellite-derived estimate of total ground-level fine particulate matter (PM2.5) mass concentration, combining AOD retrievals from MODIS, MISR, SeaWiFS, and VIIRS with GEOS-Chem simulation and GWR calibration against ground monitors."
+    source_id: src_acag
+    original_id: "PM25"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c0013
+    label: "Black Carbon (BC)"
+    definition: "Satellite-derived estimate of ground-level black carbon component of PM2.5 mass concentration. BC originates primarily from incomplete combustion of fossil fuels and biomass."
+    source_id: src_acag
+    original_id: "BC"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c0014
+    label: "Mineral Dust (DUST)"
+    definition: "Satellite-derived estimate of ground-level mineral dust component of PM2.5 mass concentration. Dust originates from wind erosion of arid and semi-arid surfaces."
+    source_id: src_acag
+    original_id: "DUST"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c0015
+    label: "Ammonium (NH4)"
+    definition: "Satellite-derived estimate of ground-level ammonium component of PM2.5 mass concentration. NH4 forms through neutralization of sulfuric and nitric acids by ammonia, primarily from agricultural emissions."
+    source_id: src_acag
+    original_id: "NH4"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c0016
+    label: "Nitrate (NO3)"
+    definition: "Satellite-derived estimate of ground-level nitrate component of PM2.5 mass concentration. NO3 forms from atmospheric oxidation of nitrogen oxides (NOx) emitted by combustion sources and soils."
+    source_id: src_acag
+    original_id: "NO3"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c0017
+    label: "Organic Matter (OM)"
+    definition: "Satellite-derived estimate of ground-level organic matter component of PM2.5 mass concentration. OM includes primary organic aerosol from combustion and secondary organic aerosol formed through atmospheric oxidation of volatile organic compounds."
+    source_id: src_acag
+    original_id: "OM"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c0018
+    label: "Sulfate (SO4)"
+    definition: "Satellite-derived estimate of ground-level sulfate component of PM2.5 mass concentration. SO4 forms from atmospheric oxidation of sulfur dioxide (SO2), primarily emitted by coal combustion and industrial processes."
+    source_id: src_acag
+    original_id: "SO4"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c0019
+    label: "Sea Salt (SS)"
+    definition: "Satellite-derived estimate of ground-level sea salt component of PM2.5 mass concentration. SS originates from ocean spray and is composed primarily of sodium chloride and other dissolved ocean salts."
+    source_id: src_acag
+    original_id: "SS"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c0020
+    label: "Biomass Burning PM2.5 Contribution"
+    definition: "Satellite-derived estimate of the biomass burning (wildfire and prescribed fire) contribution to total ground-level PM2.5 mass concentration. Includes both total and component-level fire attribution."
+    source_id: src_acag
+    original_id: "BB"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly, Biweekly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c0021
+    label: "PM2.5 Uncertainty"
+    definition: "Estimated uncertainty of the satellite-derived PM2.5 total concentration, reflecting combined uncertainties from AOD retrieval, model simulation, and GWR calibration."
+    source_id: src_acag
+    original_id: "PM25_UNC"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual, Monthly"
+      spatial_resolution: "0.01 deg (~1 km)"
+
+  - id: c0022
+    label: "Block Group FIPS Code (2010)"
+    definition: "Census block group 12-digit FIPS code from the 2010 Census."
+    source_id: src_epa_walkability
+    original_id: "GEOID10"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c0023
+    label: "Block Group FIPS Code (2020)"
+    definition: "Census block group 12-digit FIPS code from the 2020 Census."
+    source_id: src_epa_walkability
+    original_id: "GEOID20"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c0024
+    label: "State FIPS Code"
+    definition: "State FIPS code for the block group."
+    source_id: src_epa_walkability
+    original_id: "STATEFP"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c0025
+    label: "County FIPS Code"
+    definition: "County FIPS code for the block group."
+    source_id: src_epa_walkability
+    original_id: "COUNTYFP"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c0026
+    label: "Census Tract FIPS Code"
+    definition: "Census tract FIPS code in which the block group resides."
+    source_id: src_epa_walkability
+    original_id: "TRACTCE"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c0027
+    label: "CBSA Code"
+    definition: "FIPS code for Core-Based Statistical Area in which the block group resides."
+    source_id: src_epa_walkability
+    original_id: "CBSA"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c0028
+    label: "CBSA Name"
+    definition: "Name of the Core-Based Statistical Area in which the block group resides."
+    source_id: src_epa_walkability
+    original_id: "CBSA_Name"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "text"
+
+  - id: c0029
+    label: "CSA Code"
+    definition: "Combined Statistical Area code for the block group."
+    source_id: src_epa_walkability
+    original_id: "CSA"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c0030
+    label: "National Walkability Index"
+    definition: "Composite walkability score from 1 (least walkable) to 20 (most walkable), derived from ranked scores of employment-household entropy (D2A), employment mix (D2B), intersection density (D3B), and transit proximity (D4A). Formula: NatWalkInd = (D2A_Ranked + D2B_Ranked + D3B_Ranked + D4A_Ranked) / 4, then placed into 20 quantiles."
+    source_id: src_epa_walkability
+    original_id: "NatWalkInd"
+    status: raw
+    hints:
+      category: "walkability"
+      unit: "index (1-20)"
+
+  - id: c0031
+    label: "Employment & Household Entropy — Ranked"
+    definition: "Quantile rank (1-20) of D2A_EPHHM: employment and household entropy. A block group with a diverse set of employment types (office, retail, service) plus occupied housing has a high value."
+    source_id: src_epa_walkability
+    original_id: "D2A_Ranked"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "rank (1-20)"
+
+  - id: c0032
+    label: "Employment Mix (8-tier) — Ranked"
+    definition: "Quantile rank (1-20) of D2B_E8MIXA: 8-tier employment entropy using a static denominator of 8 employment types."
+    source_id: src_epa_walkability
+    original_id: "D2B_Ranked"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "rank (1-20)"
+
+  - id: c0033
+    label: "Street Intersection Density — Ranked"
+    definition: "Quantile rank (1-20) of D3B: weighted street intersection density. Auto-oriented intersections receive zero weight; pedestrian-oriented 3-way and 4+-way intersections receive increasing weights."
+    source_id: src_epa_walkability
+    original_id: "D3B_Ranked"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "rank (1-20)"
+
+  - id: c0034
+    label: "Distance to Nearest Transit Stop — Ranked"
+    definition: "Quantile rank (1, 13-20) of D4A: distance from population-weighted centroid to nearest transit stop (meters). Shorter distances yield higher walkability. Block groups with no transit within 0.75 mi receive rank 1."
+    source_id: src_epa_walkability
+    original_id: "D4A_Ranked"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "rank (1 or 13-20)"
+
+  - id: c0035
+    label: "Gross Residential Density"
+    definition: "Housing units per acre on unprotected land in the block group."
+    source_id: src_epa_walkability
+    original_id: "D1A"
+    status: raw
+    hints:
+      category: "density"
+      unit: "housing units / acre"
+
+  - id: c0036
+    label: "Gross Population Density"
+    definition: "People per acre on unprotected land in the block group."
+    source_id: src_epa_walkability
+    original_id: "D1B"
+    status: raw
+    hints:
+      category: "density"
+      unit: "people / acre"
+
+  - id: c0037
+    label: "Gross Employment Density"
+    definition: "Jobs per acre on unprotected land in the block group."
+    source_id: src_epa_walkability
+    original_id: "D1C"
+    status: raw
+    hints:
+      category: "density"
+      unit: "jobs / acre"
+
+  - id: c0038
+    label: "Gross Activity Density"
+    definition: "Employment plus housing units per acre on unprotected land."
+    source_id: src_epa_walkability
+    original_id: "D1D"
+    status: raw
+    hints:
+      category: "density"
+      unit: "(jobs + HU) / acre"
+
+  - id: c0039
+    label: "Jobs per Household"
+    definition: "Ratio of total employment to occupied housing units in the block group."
+    source_id: src_epa_walkability
+    original_id: "D2A_JPHH"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "ratio"
+
+  - id: c0040
+    label: "Employment & Household Entropy"
+    definition: "Entropy measure of the mix among employment categories and occupied housing. Ranges from 0 (single use) to 1 (perfectly balanced)."
+    source_id: src_epa_walkability
+    original_id: "D2A_EPHHM"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c0041
+    label: "Employment Entropy (5-tier, observed)"
+    definition: "Entropy of employment across 5 categories (retail, office, industrial, service, entertainment) using observed number of types as denominator."
+    source_id: src_epa_walkability
+    original_id: "D2B_E5MIX"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c0042
+    label: "Employment Entropy (5-tier, static)"
+    definition: "Entropy of employment across 5 categories using a static denominator of 5."
+    source_id: src_epa_walkability
+    original_id: "D2B_E5MIXA"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c0043
+    label: "Employment Entropy (8-tier, observed)"
+    definition: "Entropy of employment across 8 categories using observed number of types as denominator."
+    source_id: src_epa_walkability
+    original_id: "D2B_E8MIX"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c0044
+    label: "Employment Entropy (8-tier, static)"
+    definition: "Entropy of employment across 8 categories (retail, office, industrial, service, entertainment, education, health, public admin) using static denominator of 8."
+    source_id: src_epa_walkability
+    original_id: "D2B_E8MIXA"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c0045
+    label: "Trip Production Entropy (5-tier)"
+    definition: "Trip-production-based entropy across all 5 employment types plus households."
+    source_id: src_epa_walkability
+    original_id: "D2C_TRPMX1"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "entropy (0-1)"
+
+  - id: c0046
+    label: "Trip Equilibrium Index"
+    definition: "Trip equilibrium index; value of 1 indicates a balance between trip production and attraction."
+    source_id: src_epa_walkability
+    original_id: "D2C_TRIPEQ"
+    status: raw
+    hints:
+      category: "land use diversity"
+      unit: "index (0-1)"
+
+  - id: c0047
+    label: "Total Road Network Density"
+    definition: "Facility miles of total road network per square mile."
+    source_id: src_epa_walkability
+    original_id: "D3A"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "road miles / sq mi"
+
+  - id: c0048
+    label: "Auto-Oriented Network Density"
+    definition: "Facility miles of auto-oriented links per square mile."
+    source_id: src_epa_walkability
+    original_id: "D3AAO"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "road miles / sq mi"
+
+  - id: c0049
+    label: "Multi-Modal Network Density"
+    definition: "Facility miles of multi-modal links per square mile."
+    source_id: src_epa_walkability
+    original_id: "D3AMM"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "road miles / sq mi"
+
+  - id: c0050
+    label: "Pedestrian-Oriented Network Density"
+    definition: "Facility miles of pedestrian-oriented links per square mile."
+    source_id: src_epa_walkability
+    original_id: "D3APO"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "road miles / sq mi"
+
+  - id: c0051
+    label: "Weighted Street Intersection Density"
+    definition: "Weighted street intersection density combining auto, multi-modal, and pedestrian intersection types, per square mile. Auto intersections receive zero weight."
+    source_id: src_epa_walkability
+    original_id: "D3B"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "intersections / sq mi"
+
+  - id: c0052
+    label: "Pedestrian 4+-Way Intersection Density"
+    definition: "Pedestrian-oriented 4-or-more-leg intersection density per square mile."
+    source_id: src_epa_walkability
+    original_id: "D3BPO4"
+    status: raw
+    hints:
+      category: "street design"
+      unit: "intersections / sq mi"
+
+  - id: c0053
+    label: "Distance to Nearest Transit Stop"
+    definition: "Distance in meters from the population-weighted centroid of the block group to the nearest transit stop."
+    source_id: src_epa_walkability
+    original_id: "D4A"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "meters"
+
+  - id: c0054
+    label: "Jobs Near Fixed-Guideway Transit (0.25 mi)"
+    definition: "Proportion of employment within 0.25 miles of a fixed-guideway transit stop."
+    source_id: src_epa_walkability
+    original_id: "D4B025"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "proportion"
+
+  - id: c0055
+    label: "Jobs Near Fixed-Guideway Transit (0.5 mi)"
+    definition: "Proportion of employment within 0.5 miles of a fixed-guideway transit stop."
+    source_id: src_epa_walkability
+    original_id: "D4B050"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "proportion"
+
+  - id: c0056
+    label: "Aggregate Transit Frequency"
+    definition: "Aggregate frequency of transit service within 0.25 miles of block group boundary per hour during peak service."
+    source_id: src_epa_walkability
+    original_id: "D4C"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "trips / hour"
+
+  - id: c0057
+    label: "Transit Service Frequency per Sq Mi"
+    definition: "Aggregate frequency of transit service per square mile."
+    source_id: src_epa_walkability
+    original_id: "D4D"
+    status: raw
+    hints:
+      category: "transit accessibility"
+      unit: "trips / sq mi"
+
+  - id: c0058
+    label: "Regional Employment Accessibility (Auto)"
+    definition: "Jobs within 45-minute automobile travel time, weighted by time-decay function."
+    source_id: src_epa_walkability
+    original_id: "D5AR"
+    status: raw
+    hints:
+      category: "destination accessibility"
+      unit: "weighted job count"
+
+  - id: c0059
+    label: "Regional Population Accessibility (Auto)"
+    definition: "Working-age population within 45-minute automobile travel time, weighted by time-decay function."
+    source_id: src_epa_walkability
+    original_id: "D5AE"
+    status: raw
+    hints:
+      category: "destination accessibility"
+      unit: "weighted population count"
+
+  - id: c0060
+    label: "Regional Employment Accessibility (Transit)"
+    definition: "Jobs within 45-minute transit commute, weighted by time-decay function."
+    source_id: src_epa_walkability
+    original_id: "D5BR"
+    status: raw
+    hints:
+      category: "destination accessibility"
+      unit: "weighted job count"
+
+  - id: c0061
+    label: "Regional Centrality Index (Auto, Employment)"
+    definition: "Ratio of block group auto-based job accessibility to the regional (CBSA) median."
+    source_id: src_epa_walkability
+    original_id: "D5CRI"
+    status: raw
+    hints:
+      category: "destination accessibility"
+      unit: "ratio"
+
+  - id: c0062
+    label: "Regional Centrality Index (Transit, Employment)"
+    definition: "Ratio of block group transit-based job accessibility to the regional (CBSA) median."
+    source_id: src_epa_walkability
+    original_id: "D5DRI"
+    status: raw
+    hints:
+      category: "destination accessibility"
+      unit: "ratio"
+
+  - id: c0063
+    label: "Total Population"
+    definition: "Total population of the block group (2018 ACS)."
+    source_id: src_epa_walkability
+    original_id: "TotPop"
+    status: raw
+    hints:
+      category: "demographics"
+      unit: "persons"
+
+  - id: c0064
+    label: "Housing Unit Count"
+    definition: "Total housing units in the block group (2018 ACS)."
+    source_id: src_epa_walkability
+    original_id: "CountHU"
+    status: raw
+    hints:
+      category: "demographics"
+      unit: "housing units"
+
+  - id: c0065
+    label: "Households (Occupied Housing Units)"
+    definition: "Total occupied housing units (households) in the block group (2018 ACS)."
+    source_id: src_epa_walkability
+    original_id: "HH"
+    status: raw
+    hints:
+      category: "demographics"
+      unit: "households"
+
+  - id: c0066
+    label: "Total Employment"
+    definition: "Total employment in the block group (LEHD 2017)."
+    source_id: src_epa_walkability
+    original_id: "TotEmp"
+    status: raw
+    hints:
+      category: "employment"
+      unit: "jobs"
+
+  - id: c0067
+    label: "Workers (Residential)"
+    definition: "Count of workers living in the block group (LEHD 2017)."
+    source_id: src_epa_walkability
+    original_id: "Workers"
+    status: raw
+    hints:
+      category: "employment"
+      unit: "workers"
+
+  - id: c0068
+    label: "Percent Zero-Car Households"
+    definition: "Percent of households with zero automobiles available (2018 ACS)."
+    source_id: src_epa_walkability
+    original_id: "Pct_AO0"
+    status: raw
+    hints:
+      category: "transportation"
+      unit: "percent"
+
+  - id: c0069
+    label: "Percent Working-Age Population"
+    definition: "Percent of population aged 18-64 (2018 ACS)."
+    source_id: src_epa_walkability
+    original_id: "P_WrkAge"
+    status: raw
+    hints:
+      category: "demographics"
+      unit: "percent"
+
+  - id: c0070
+    label: "Total Land Area"
+    definition: "Total land area of the block group in acres."
+    source_id: src_epa_walkability
+    original_id: "Ac_Land"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "acres"
+
+  - id: c0071
+    label: "Unprotected Land Area"
+    definition: "Total unprotected land area (acres) available for development."
+    source_id: src_epa_walkability
+    original_id: "Ac_Unpr"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "acres"
+
+  - id: c0072
+    label: "VMT per Worker"
+    definition: "Modeled mean total work-related vehicle miles traveled per worker."
+    source_id: src_epa_walkability
+    original_id: "VMT_per_worker"
+    status: raw
+    hints:
+      category: "transportation"
+      unit: "miles / worker / day"
+
+  - id: c0073
+    label: "GHG per Worker"
+    definition: "Estimated average daily greenhouse gas emissions per worker in the block group."
+    source_id: src_epa_walkability
+    original_id: "GHG_per_worker"
+    status: raw
+    hints:
+      category: "environment"
+      unit: "CO2e / worker / day"
+
+  - id: c0074
+    label: "Annual GHG per Worker"
+    definition: "Estimated annual greenhouse gas emissions per worker (assumes 260 working days)."
+    source_id: src_epa_walkability
+    original_id: "Annual_GHG"
+    status: raw
+    hints:
+      category: "environment"
+      unit: "CO2e / worker / year"
+
+  - id: c0075
+    label: "Aviation Noise (LAeq 24-hr)"
+    definition: "Modeled 24-hour A-weighted equivalent continuous sound level (LAeq) from aviation sources. Generated using FAA Aviation Environmental Design Tool (AEDT) for 685-747 airports. Values in dBA; pixels below 45 dBA are NoData."
+    source_id: src_dot_noise
+    original_id: "aviation_laeq"
+    status: raw
+    hints:
+      category: "noise — aviation"
+      unit: "dBA (LAeq 24-hr)"
+
+  - id: c0076
+    label: "Road Noise (LAeq 24-hr)"
+    definition: "Modeled 24-hour A-weighted equivalent continuous sound level (LAeq) from road traffic. Generated using FHWA Traffic Noise Model (TNM) with Highway Performance Monitoring System (HPMS) traffic counts for automobiles, medium trucks, and heavy trucks. Values in dBA; pixels below 45 dBA are NoData."
+    source_id: src_dot_noise
+    original_id: "road_laeq"
+    status: raw
+    hints:
+      category: "noise — road"
+      unit: "dBA (LAeq 24-hr)"
+
+  - id: c0077
+    label: "Passenger Rail Noise (LAeq 24-hr)"
+    definition: "Modeled 24-hour A-weighted equivalent continuous sound level (LAeq) from passenger rail. Calculated on a 30 m receptor grid for the contiguous U.S. Values in dBA; pixels below 45 dBA are NoData."
+    source_id: src_dot_noise
+    original_id: "rail_laeq"
+    status: raw
+    hints:
+      category: "noise — rail"
+      unit: "dBA (LAeq 24-hr)"
+
+  - id: c0078
+    label: "Freight Rail Noise (LAeq 24-hr)"
+    definition: "Modeled 24-hour A-weighted equivalent continuous sound level (LAeq) from freight rail operations. Available in later releases. Values in dBA."
+    source_id: src_dot_noise
+    original_id: "freight_rail_laeq"
+    status: raw
+    hints:
+      category: "noise — rail"
+      unit: "dBA (LAeq 24-hr)"
+
+  - id: c0079
+    label: "Combined Transportation Noise (Road + Aviation)"
+    definition: "Composite raster of 24-hour LAeq combining road and aviation noise sources on a common grid."
+    source_id: src_dot_noise
+    original_id: "combined_road_aviation_laeq"
+    status: raw
+    hints:
+      category: "noise — combined"
+      unit: "dBA (LAeq 24-hr)"
+
+  - id: c0080
+    label: "Combined Transportation Noise (All Modes)"
+    definition: "Composite raster of 24-hour LAeq combining road, aviation, and rail noise sources on a common grid."
+    source_id: src_dot_noise
+    original_id: "combined_all_laeq"
+    status: raw
+    hints:
+      category: "noise — combined"
+      unit: "dBA (LAeq 24-hr)"
+
+  - id: c0081
+    label: "Census Tract GEOID"
+    definition: "Census tract FIPS identifier used for joining noise exposure to demographic data."
+    source_id: src_dot_noise
+    original_id: "GEOID"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c0082
+    label: "Tract Population Estimate"
+    definition: "5-year ACS total population estimate (B01003_001) for the census tract, 2016-2020."
+    source_id: src_dot_noise
+    original_id: "estimate"
+    status: raw
+    hints:
+      category: "demographics"
+      unit: "persons"
+
+  - id: c0083
+    label: "Total Noise Coverage (All Pixels)"
+    definition: "Total count of raster pixels within the census tract boundary."
+    source_id: src_dot_noise
+    original_id: "coverage_all"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c0084
+    label: "Noise Coverage — 45-50 dBA"
+    definition: "Count of raster pixels with LAeq in the 45 to <50 dBA range within the census tract."
+    source_id: src_dot_noise
+    original_id: "coverage_4050"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c0085
+    label: "Noise Coverage — 50-60 dBA"
+    definition: "Count of raster pixels with LAeq in the 50 to <60 dBA range within the census tract."
+    source_id: src_dot_noise
+    original_id: "coverage_5060"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c0086
+    label: "Noise Coverage — 60-70 dBA"
+    definition: "Count of raster pixels with LAeq in the 60 to <70 dBA range within the census tract."
+    source_id: src_dot_noise
+    original_id: "coverage_6070"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c0087
+    label: "Noise Coverage — 70-80 dBA"
+    definition: "Count of raster pixels with LAeq in the 70 to <80 dBA range within the census tract."
+    source_id: src_dot_noise
+    original_id: "coverage_7080"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c0088
+    label: "Noise Coverage — 80-90 dBA"
+    definition: "Count of raster pixels with LAeq in the 80 to <90 dBA range within the census tract."
+    source_id: src_dot_noise
+    original_id: "coverage_8090"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c0089
+    label: "Noise Coverage >= 90 dBA"
+    definition: "Count of raster pixels with LAeq at or above 90 dBA within the census tract."
+    source_id: src_dot_noise
+    original_id: "coverage_90"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c0090
+    label: "No-Data Pixel Count"
+    definition: "Count of raster pixels with missing/NoData values (below 45 dBA threshold or outside modeled area) within the census tract."
+    source_id: src_dot_noise
+    original_id: "coverage_na"
+    status: raw
+    hints:
+      category: "noise exposure"
+      unit: "pixel count"
+
+  - id: c0091
+    label: "Population Exposed 45-50 dBA"
+    definition: "Estimated number of persons exposed to transportation noise in the 45-50 dBA LAeq range."
+    source_id: src_dot_noise
+    original_id: "noise4050n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  - id: c0092
+    label: "Population Exposed 50-60 dBA"
+    definition: "Estimated number of persons exposed to transportation noise in the 50-60 dBA LAeq range."
+    source_id: src_dot_noise
+    original_id: "noise5060n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  - id: c0093
+    label: "Population Exposed 60-70 dBA"
+    definition: "Estimated number of persons exposed to transportation noise in the 60-70 dBA LAeq range."
+    source_id: src_dot_noise
+    original_id: "noise6070n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  - id: c0094
+    label: "Population Exposed 70-80 dBA"
+    definition: "Estimated number of persons exposed to transportation noise in the 70-80 dBA LAeq range."
+    source_id: src_dot_noise
+    original_id: "noise7080n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  - id: c0095
+    label: "Population Exposed 80-90 dBA"
+    definition: "Estimated number of persons exposed to transportation noise in the 80-90 dBA LAeq range."
+    source_id: src_dot_noise
+    original_id: "noise8090n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  - id: c0096
+    label: "Population Exposed >= 90 dBA"
+    definition: "Estimated number of persons exposed to transportation noise at or above 90 dBA LAeq."
+    source_id: src_dot_noise
+    original_id: "noise90n"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "persons"
+
+  - id: c0097
+    label: "Proportion Exposed 45-50 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise in the 45-50 dBA LAeq range."
+    source_id: src_dot_noise
+    original_id: "noise4050p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"
+
+  - id: c0098
+    label: "Proportion Exposed 50-60 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise in the 50-60 dBA LAeq range."
+    source_id: src_dot_noise
+    original_id: "noise5060p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"
+
+  - id: c0099
+    label: "Proportion Exposed 60-70 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise in the 60-70 dBA LAeq range."
+    source_id: src_dot_noise
+    original_id: "noise6070p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"
+
+  - id: c0100
+    label: "Proportion Exposed 70-80 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise in the 70-80 dBA LAeq range."
+    source_id: src_dot_noise
+    original_id: "noise7080p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"
+
+  - id: c0101
+    label: "Proportion Exposed 80-90 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise in the 80-90 dBA LAeq range."
+    source_id: src_dot_noise
+    original_id: "noise8090p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"
+
+  - id: c0102
+    label: "Proportion Exposed >= 90 dBA"
+    definition: "Estimated proportion of tract population exposed to transportation noise at or above 90 dBA LAeq."
+    source_id: src_dot_noise
+    original_id: "noise90p"
+    status: raw
+    hints:
+      category: "noise exposure — population"
+      unit: "proportion (0-1)"
+
+  - id: c0103
+    label: "Census Tract FIPS Code"
+    definition: "11-digit Federal Information Processing Standard (FIPS) code uniquely identifying each census tract."
+    source_id: src_fara
+    original_id: "CensusTract"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0104
+    label: "State"
+    definition: "State name where the census tract is located."
+    source_id: src_fara
+    original_id: "State"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0105
+    label: "County"
+    definition: "County name where the census tract is located."
+    source_id: src_fara
+    original_id: "County"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0106
+    label: "Urban Tract Flag"
+    definition: "Flag indicating whether the tract is classified as urban, based on 2010 Census population-weighted centroid (urban if population >= 2,500)."
+    source_id: src_fara
+    original_id: "Urban"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0107
+    label: "Rural Tract Flag"
+    definition: "Flag indicating whether the tract is classified as rural, based on 2010 Census population-weighted centroid (rural if population < 2,500)."
+    source_id: src_fara
+    original_id: "Rural"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0108
+    label: "Census Urban Area Type 2010"
+    definition: "Census urban or rural area type classification from the 2010 Census."
+    source_id: src_fara
+    original_id: "UATYP10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0109
+    label: "Population 2010, Tract Total"
+    definition: "Total number of individuals residing in a tract, from the 2010 Census of Population and Housing aggregated at the census tract level."
+    source_id: src_fara
+    original_id: "POP2010"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0110
+    label: "Housing Units 2010, Tract Total"
+    definition: "Total count of housing units in the census tract, from the 2010 Census aerially allocated to half-km grids."
+    source_id: src_fara
+    original_id: "OHU2010"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0111
+    label: "Group Quarters, Tract Population Residing In, Number"
+    definition: "Number of people in the tract residing in group quarters such as dormitories, military bases, or institutions (2010 Census)."
+    source_id: src_fara
+    original_id: "NUMGQTRS"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0112
+    label: "Group Quarters, Tract Population Residing In, Share"
+    definition: "Percentage of the tract population residing in group quarters such as dormitories, military bases, or institutions (2010 Census)."
+    source_id: src_fara
+    original_id: "PCTGQTRS"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0113
+    label: "Group Quarters Flag"
+    definition: "Flag indicating a tract where 67% or more of the population lives in group quarters such as dormitories, military bases, or institutions (2010 Census)."
+    source_id: src_fara
+    original_id: "GroupQuartersFlag"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0114
+    label: "Low-Income Tract"
+    definition: "Tract with a poverty rate of 20% or more, or median family income at or below 80% of the state-wide or metropolitan area median family income. Uses Treasury Department New Markets Tax Credit (NMTC) criteria. Income data from 2014-18 American Community Survey."
+    source_id: src_fara
+    original_id: "LowIncomeTracts"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0115
+    label: "Poverty Rate"
+    definition: "Share of the tract population living with income at or below the Federal poverty thresholds by family size (2014-18 ACS)."
+    source_id: src_fara
+    original_id: "PovertyRate"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0116
+    label: "Median Family Income"
+    definition: "Median family income distribution including families with no income for the census tract (2014-18 ACS)."
+    source_id: src_fara
+    original_id: "MedianFamilyIncome"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0117
+    label: "Low-Income and Low-Access Tract, 1 Mile / 10 Miles"
+    definition: "Low-income tract where at least 500 people or 33% of the population lives more than 1 mile (urban) or 10 miles (rural) from the nearest supermarket, supercenter, or large grocery store. Uses 2019 STARS/TDLinx store directory, 2010 Census, and 2014-18 ACS."
+    source_id: src_fara
+    original_id: "LILATracts_1And10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0118
+    label: "Low-Income and Low-Access Tract, 1/2 Mile / 10 Miles"
+    definition: "Low-income tract where at least 500 people or 33% of the population lives more than 1/2 mile (urban) or 10 miles (rural) from the nearest supermarket. Uses 2019 store directory, 2010 Census, and 2014-18 ACS."
+    source_id: src_fara
+    original_id: "LILATracts_halfAnd10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0119
+    label: "Low-Income and Low-Access Tract, 1 Mile / 20 Miles"
+    definition: "Low-income tract where at least 500 people or 33% of the population lives more than 1 mile (urban) or 20 miles (rural) from the nearest supermarket. Uses 2019 STARS/TDLinx store directory, 2010 Census, and 2014-18 ACS."
+    source_id: src_fara
+    original_id: "LILATracts_1And20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0120
+    label: "Low-Income and Low-Access Tract, Vehicle Access / 20 Miles"
+    definition: "Low-income tract where at least 100 households are more than 1/2 mile from the nearest supermarket and have no vehicle access, OR at least 500 people or 33% live more than 20 miles from supermarket. Uses 2019 store directory, 2010 Census, and 2014-18 ACS."
+    source_id: src_fara
+    original_id: "LILATracts_Vehicle"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0121
+    label: "Low-Access Tract, 1 Mile / 10 Miles"
+    definition: "Tract (all income levels) where at least 500 people or 33% of the population lives more than 1 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "LA1and10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0122
+    label: "Low-Access Tract, 1/2 Mile / 10 Miles"
+    definition: "Tract (all income levels) where at least 500 people or 33% of the population lives more than 1/2 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "LAhalfand10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0123
+    label: "Low-Access Tract, 1 Mile / 20 Miles"
+    definition: "Tract (all income levels) where at least 500 people or 33% of the population lives more than 1 mile (urban) or 20 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "LA1and20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0124
+    label: "Low-Access Tract, 1/2 Mile (Urban Only)"
+    definition: "Urban tract where at least 500 people or 33% of the population lives more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "LATracts_half"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0125
+    label: "Low-Access Tract, 1 Mile (Urban Only)"
+    definition: "Urban tract where at least 500 people or 33% of the population lives more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "LATracts1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0126
+    label: "Low-Access Tract, 10 Miles (Rural Only)"
+    definition: "Rural tract where at least 500 people or 33% of the population lives more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "LATracts10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0127
+    label: "Low-Access Tract, 20 Miles (Rural Only)"
+    definition: "Rural tract where at least 500 people or 33% of the population lives more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "LATracts20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0128
+    label: "Low-Access Tract, Vehicle Access / 20 Miles"
+    definition: "Tract where at least 100 households are more than 1/2 mile from the nearest supermarket and have no vehicle, OR at least 500 people or 33% live more than 20 miles from supermarket (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source_id: src_fara
+    original_id: "LATractsVehicle_20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0129
+    label: "Vehicle Access Flag, Low Vehicle Access Tract"
+    definition: "Flag for tract with at least 100 households more than 1/2 mile from the nearest supermarket and without vehicle access (2014-18 ACS)."
+    source_id: src_fara
+    original_id: "HUNVFlag"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0130
+    label: "Total Housing Units Without a Vehicle"
+    definition: "Total count of all housing units in the tract that lack vehicle access (2014-18 ACS)."
+    source_id: src_fara
+    original_id: "TractHUNV"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0131
+    label: "Low-Income Population, Tract Total"
+    definition: "Total count of low-income individuals (income at or below 200% of Federal poverty thresholds) in the tract (2014-18 ACS)."
+    source_id: src_fara
+    original_id: "TractLOWI"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0132
+    label: "Children (Age 0-17), Tract Total"
+    definition: "Total count of individuals aged 0-17 in the tract (2010 Census)."
+    source_id: src_fara
+    original_id: "TractKids"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0133
+    label: "Seniors (Age 65+), Tract Total"
+    definition: "Total count of individuals aged 65 and older in the tract (2010 Census)."
+    source_id: src_fara
+    original_id: "TractSeniors"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0134
+    label: "White Population, Tract Total"
+    definition: "Total count of White individuals in the tract (2010 Census)."
+    source_id: src_fara
+    original_id: "TractWhite"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0135
+    label: "Black or African American Population, Tract Total"
+    definition: "Total count of Black or African American individuals in the tract (2010 Census)."
+    source_id: src_fara
+    original_id: "TractBlack"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0136
+    label: "Asian Population, Tract Total"
+    definition: "Total count of Asian individuals in the tract (2010 Census)."
+    source_id: src_fara
+    original_id: "TractAsian"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0137
+    label: "Native Hawaiian or Other Pacific Islander Population, Tract Total"
+    definition: "Total count of Native Hawaiian or Other Pacific Islander individuals in the tract (2010 Census)."
+    source_id: src_fara
+    original_id: "TractNHOPI"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0138
+    label: "American Indian or Alaska Native Population, Tract Total"
+    definition: "Total count of American Indian or Alaska Native individuals in the tract (2010 Census)."
+    source_id: src_fara
+    original_id: "TractAIAN"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0139
+    label: "Other or Multiple Race Population, Tract Total"
+    definition: "Total count of individuals identifying as other race or multiple races in the tract (2010 Census)."
+    source_id: src_fara
+    original_id: "TractOMultir"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0140
+    label: "Hispanic or Latino Population, Tract Total"
+    definition: "Total count of Hispanic or Latino individuals in the tract (2010 Census)."
+    source_id: src_fara
+    original_id: "TractHispanic"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0141
+    label: "SNAP Households, Tract Total"
+    definition: "Total count of households receiving Supplemental Nutrition Assistance Program (SNAP) benefits in the tract (2014-18 ACS)."
+    source_id: src_fara
+    original_id: "TractSNAP"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0142
+    label: "Low Access, People at 1/2 Mile, Number"
+    definition: "Count of all individuals living more than 1/2 mile from the nearest supermarket, supercenter, or large grocery store (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lapophalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0143
+    label: "Low Access, People at 1/2 Mile, Share"
+    definition: "Percentage of the tract population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lapophalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0144
+    label: "Low Access, People at 1 Mile, Number"
+    definition: "Count of all individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lapop1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0145
+    label: "Low Access, People at 1 Mile, Share"
+    definition: "Percentage of the tract population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lapop1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0146
+    label: "Low Access, People at 10 Miles, Number"
+    definition: "Count of all individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lapop10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0147
+    label: "Low Access, People at 10 Miles, Share"
+    definition: "Percentage of the tract population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lapop10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0148
+    label: "Low Access, People at 20 Miles, Number"
+    definition: "Count of all individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lapop20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0149
+    label: "Low Access, People at 20 Miles, Share"
+    definition: "Percentage of the tract population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lapop20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0150
+    label: "Low Access, People at 1 or 10 Miles, Number"
+    definition: "Count of all individuals living more than 1 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lapop1_10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0151
+    label: "Low Access, People at 1/2 or 10 Miles, Number"
+    definition: "Count of all individuals living more than 1/2 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lapop05_10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0152
+    label: "Low Access, People at 1 or 20 Miles, Number"
+    definition: "Count of all individuals living more than 1 mile (urban) or 20 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lapop1_20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0153
+    label: "Low Access, Low-Income People at 1/2 Mile, Number"
+    definition: "Count of low-income individuals (income at or below 200% of Federal poverty thresholds) living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lalowihalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0154
+    label: "Low Access, Low-Income People at 1/2 Mile, Share"
+    definition: "Percentage of low-income population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lalowihalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0155
+    label: "Low Access, Low-Income People at 1 Mile, Number"
+    definition: "Count of low-income individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lalowi1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0156
+    label: "Low Access, Low-Income People at 1 Mile, Share"
+    definition: "Percentage of low-income population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lalowi1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0157
+    label: "Low Access, Low-Income People at 10 Miles, Number"
+    definition: "Count of low-income individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lalowi10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0158
+    label: "Low Access, Low-Income People at 10 Miles, Share"
+    definition: "Percentage of low-income population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lalowi10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0159
+    label: "Low Access, Low-Income People at 20 Miles, Number"
+    definition: "Count of low-income individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lalowi20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0160
+    label: "Low Access, Low-Income People at 20 Miles, Share"
+    definition: "Percentage of low-income population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lalowi20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0161
+    label: "Low Access, Low-Income People at 1 or 10 Miles, Number"
+    definition: "Count of low-income individuals living more than 1 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lalowi1_10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0162
+    label: "Low Access, Low-Income People at 1/2 or 10 Miles, Number"
+    definition: "Count of low-income individuals living more than 1/2 mile (urban) or 10 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lalowi05_10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0163
+    label: "Low Access, Low-Income People at 1 or 20 Miles, Number"
+    definition: "Count of low-income individuals living more than 1 mile (urban) or 20 miles (rural) from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lalowi1_20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0164
+    label: "Low Access, Children Age 0-17 at 1/2 Mile, Number"
+    definition: "Count of individuals aged 0-17 living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lakidshalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0165
+    label: "Low Access, Children Age 0-17 at 1/2 Mile, Share"
+    definition: "Percentage of children aged 0-17 living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lakidshalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0166
+    label: "Low Access, Children Age 0-17 at 1 Mile, Number"
+    definition: "Count of individuals aged 0-17 living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lakids1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0167
+    label: "Low Access, Children Age 0-17 at 1 Mile, Share"
+    definition: "Percentage of children aged 0-17 living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lakids1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0168
+    label: "Low Access, Children Age 0-17 at 10 Miles, Number"
+    definition: "Count of individuals aged 0-17 living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lakids10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0169
+    label: "Low Access, Children Age 0-17 at 10 Miles, Share"
+    definition: "Percentage of children aged 0-17 living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lakids10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0170
+    label: "Low Access, Children Age 0-17 at 20 Miles, Number"
+    definition: "Count of individuals aged 0-17 living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lakids20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0171
+    label: "Low Access, Children Age 0-17 at 20 Miles, Share"
+    definition: "Percentage of children aged 0-17 living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lakids20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0172
+    label: "Low Access, Seniors Age 65+ at 1/2 Mile, Number"
+    definition: "Count of individuals aged 65 and older living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laseniorshalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0173
+    label: "Low Access, Seniors Age 65+ at 1/2 Mile, Share"
+    definition: "Percentage of seniors aged 65+ living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laseniorshalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0174
+    label: "Low Access, Seniors Age 65+ at 1 Mile, Number"
+    definition: "Count of individuals aged 65 and older living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laseniors1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0175
+    label: "Low Access, Seniors Age 65+ at 1 Mile, Share"
+    definition: "Percentage of seniors aged 65+ living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laseniors1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0176
+    label: "Low Access, Seniors Age 65+ at 10 Miles, Number"
+    definition: "Count of individuals aged 65 and older living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laseniors10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0177
+    label: "Low Access, Seniors Age 65+ at 10 Miles, Share"
+    definition: "Percentage of seniors aged 65+ living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laseniors10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0178
+    label: "Low Access, Seniors Age 65+ at 20 Miles, Number"
+    definition: "Count of individuals aged 65 and older living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laseniors20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0179
+    label: "Low Access, Seniors Age 65+ at 20 Miles, Share"
+    definition: "Percentage of seniors aged 65+ living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laseniors20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0180
+    label: "Low Access, White Population at 1/2 Mile, Number"
+    definition: "Count of White individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lawhitehalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0181
+    label: "Low Access, White Population at 1/2 Mile, Share"
+    definition: "Percentage of White population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lawhitehalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0182
+    label: "Low Access, White Population at 1 Mile, Number"
+    definition: "Count of White individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lawhite1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0183
+    label: "Low Access, White Population at 1 Mile, Share"
+    definition: "Percentage of White population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lawhite1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0184
+    label: "Low Access, White Population at 10 Miles, Number"
+    definition: "Count of White individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lawhite10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0185
+    label: "Low Access, White Population at 10 Miles, Share"
+    definition: "Percentage of White population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lawhite10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0186
+    label: "Low Access, White Population at 20 Miles, Number"
+    definition: "Count of White individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lawhite20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0187
+    label: "Low Access, White Population at 20 Miles, Share"
+    definition: "Percentage of White population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lawhite20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0188
+    label: "Low Access, Black Population at 1/2 Mile, Number"
+    definition: "Count of Black or African American individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lablackhalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0189
+    label: "Low Access, Black Population at 1/2 Mile, Share"
+    definition: "Percentage of Black or African American population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lablackhalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0190
+    label: "Low Access, Black Population at 1 Mile, Number"
+    definition: "Count of Black or African American individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lablack1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0191
+    label: "Low Access, Black Population at 1 Mile, Share"
+    definition: "Percentage of Black or African American population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lablack1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0192
+    label: "Low Access, Black Population at 10 Miles, Number"
+    definition: "Count of Black or African American individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lablack10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0193
+    label: "Low Access, Black Population at 10 Miles, Share"
+    definition: "Percentage of Black or African American population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lablack10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0194
+    label: "Low Access, Black Population at 20 Miles, Number"
+    definition: "Count of Black or African American individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lablack20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0195
+    label: "Low Access, Black Population at 20 Miles, Share"
+    definition: "Percentage of Black or African American population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lablack20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0196
+    label: "Low Access, Asian Population at 1/2 Mile, Number"
+    definition: "Count of Asian individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laasianhalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0197
+    label: "Low Access, Asian Population at 1/2 Mile, Share"
+    definition: "Percentage of Asian population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laasianhalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0198
+    label: "Low Access, Asian Population at 1 Mile, Number"
+    definition: "Count of Asian individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laasian1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0199
+    label: "Low Access, Asian Population at 1 Mile, Share"
+    definition: "Percentage of Asian population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laasian1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0200
+    label: "Low Access, Asian Population at 10 Miles, Number"
+    definition: "Count of Asian individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laasian10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0201
+    label: "Low Access, Asian Population at 10 Miles, Share"
+    definition: "Percentage of Asian population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laasian10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0202
+    label: "Low Access, Asian Population at 20 Miles, Number"
+    definition: "Count of Asian individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laasian20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0203
+    label: "Low Access, Asian Population at 20 Miles, Share"
+    definition: "Percentage of Asian population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laasian20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0204
+    label: "Low Access, Native Hawaiian/Pacific Islander at 1/2 Mile, Number"
+    definition: "Count of Native Hawaiian or Other Pacific Islander individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lanhopihalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0205
+    label: "Low Access, Native Hawaiian/Pacific Islander at 1/2 Mile, Share"
+    definition: "Percentage of Native Hawaiian or Other Pacific Islander population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lanhopihalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0206
+    label: "Low Access, Native Hawaiian/Pacific Islander at 1 Mile, Number"
+    definition: "Count of Native Hawaiian or Other Pacific Islander individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lanhopi1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0207
+    label: "Low Access, Native Hawaiian/Pacific Islander at 1 Mile, Share"
+    definition: "Percentage of Native Hawaiian or Other Pacific Islander population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lanhopi1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0208
+    label: "Low Access, Native Hawaiian/Pacific Islander at 10 Miles, Number"
+    definition: "Count of Native Hawaiian or Other Pacific Islander individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lanhopi10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0209
+    label: "Low Access, Native Hawaiian/Pacific Islander at 10 Miles, Share"
+    definition: "Percentage of Native Hawaiian or Other Pacific Islander population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lanhopi10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0210
+    label: "Low Access, Native Hawaiian/Pacific Islander at 20 Miles, Number"
+    definition: "Count of Native Hawaiian or Other Pacific Islander individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lanhopi20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0211
+    label: "Low Access, Native Hawaiian/Pacific Islander at 20 Miles, Share"
+    definition: "Percentage of Native Hawaiian or Other Pacific Islander population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lanhopi20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0212
+    label: "Low Access, American Indian/Alaska Native at 1/2 Mile, Number"
+    definition: "Count of American Indian or Alaska Native individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laianhalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0213
+    label: "Low Access, American Indian/Alaska Native at 1/2 Mile, Share"
+    definition: "Percentage of American Indian or Alaska Native population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laianhalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0214
+    label: "Low Access, American Indian/Alaska Native at 1 Mile, Number"
+    definition: "Count of American Indian or Alaska Native individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laian1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0215
+    label: "Low Access, American Indian/Alaska Native at 1 Mile, Share"
+    definition: "Percentage of American Indian or Alaska Native population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laian1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0216
+    label: "Low Access, American Indian/Alaska Native at 10 Miles, Number"
+    definition: "Count of American Indian or Alaska Native individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laian10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0217
+    label: "Low Access, American Indian/Alaska Native at 10 Miles, Share"
+    definition: "Percentage of American Indian or Alaska Native population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laian10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0218
+    label: "Low Access, American Indian/Alaska Native at 20 Miles, Number"
+    definition: "Count of American Indian or Alaska Native individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laian20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0219
+    label: "Low Access, American Indian/Alaska Native at 20 Miles, Share"
+    definition: "Percentage of American Indian or Alaska Native population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laian20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0220
+    label: "Low Access, Other/Multiple Race at 1/2 Mile, Number"
+    definition: "Count of individuals identifying as other race or multiple races living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laomultirhalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0221
+    label: "Low Access, Other/Multiple Race at 1/2 Mile, Share"
+    definition: "Percentage of other/multiple race population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laomultirhalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0222
+    label: "Low Access, Other/Multiple Race at 1 Mile, Number"
+    definition: "Count of individuals identifying as other race or multiple races living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laomultir1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0223
+    label: "Low Access, Other/Multiple Race at 1 Mile, Share"
+    definition: "Percentage of other/multiple race population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laomultir1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0224
+    label: "Low Access, Other/Multiple Race at 10 Miles, Number"
+    definition: "Count of individuals identifying as other race or multiple races living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laomultir10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0225
+    label: "Low Access, Other/Multiple Race at 10 Miles, Share"
+    definition: "Percentage of other/multiple race population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laomultir10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0226
+    label: "Low Access, Other/Multiple Race at 20 Miles, Number"
+    definition: "Count of individuals identifying as other race or multiple races living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laomultir20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0227
+    label: "Low Access, Other/Multiple Race at 20 Miles, Share"
+    definition: "Percentage of other/multiple race population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "laomultir20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0228
+    label: "Low Access, Hispanic/Latino at 1/2 Mile, Number"
+    definition: "Count of Hispanic or Latino individuals living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahisphalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0229
+    label: "Low Access, Hispanic/Latino at 1/2 Mile, Share"
+    definition: "Percentage of Hispanic or Latino population living more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahisphalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0230
+    label: "Low Access, Hispanic/Latino at 1 Mile, Number"
+    definition: "Count of Hispanic or Latino individuals living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahisp1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0231
+    label: "Low Access, Hispanic/Latino at 1 Mile, Share"
+    definition: "Percentage of Hispanic or Latino population living more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahisp1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0232
+    label: "Low Access, Hispanic/Latino at 10 Miles, Number"
+    definition: "Count of Hispanic or Latino individuals living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahisp10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0233
+    label: "Low Access, Hispanic/Latino at 10 Miles, Share"
+    definition: "Percentage of Hispanic or Latino population living more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahisp10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0234
+    label: "Low Access, Hispanic/Latino at 20 Miles, Number"
+    definition: "Count of Hispanic or Latino individuals living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahisp20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0235
+    label: "Low Access, Hispanic/Latino at 20 Miles, Share"
+    definition: "Percentage of Hispanic or Latino population living more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahisp20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0236
+    label: "Low Access, Housing Units Without Vehicle at 1/2 Mile, Number"
+    definition: "Count of housing units more than 1/2 mile from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahunvhalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0237
+    label: "Low Access, Housing Units Without Vehicle at 1/2 Mile, Share"
+    definition: "Percentage of housing units more than 1/2 mile from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahunvhalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0238
+    label: "Low Access, Housing Units Without Vehicle at 1 Mile, Number"
+    definition: "Count of housing units more than 1 mile from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahunv1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0239
+    label: "Low Access, Housing Units Without Vehicle at 1 Mile, Share"
+    definition: "Percentage of housing units more than 1 mile from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahunv1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0240
+    label: "Low Access, Housing Units Without Vehicle at 10 Miles, Number"
+    definition: "Count of housing units more than 10 miles from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahunv10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0241
+    label: "Low Access, Housing Units Without Vehicle at 10 Miles, Share"
+    definition: "Percentage of housing units more than 10 miles from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahunv10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0242
+    label: "Low Access, Housing Units Without Vehicle at 20 Miles, Number"
+    definition: "Count of housing units more than 20 miles from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahunv20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0243
+    label: "Low Access, Housing Units Without Vehicle at 20 Miles, Share"
+    definition: "Percentage of housing units more than 20 miles from the nearest supermarket and without vehicle access (2019 store directory, 2014-18 ACS, 2010 Census)."
+    source_id: src_fara
+    original_id: "lahunv20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0244
+    label: "Low Access, SNAP Households at 1/2 Mile, Number"
+    definition: "Count of SNAP-receiving households more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lasnaphalf"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0245
+    label: "Low Access, SNAP Households at 1/2 Mile, Share"
+    definition: "Percentage of SNAP-receiving households more than 1/2 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lasnaphalfshare"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0246
+    label: "Low Access, SNAP Households at 1 Mile, Number"
+    definition: "Count of SNAP-receiving households more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lasnap1"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0247
+    label: "Low Access, SNAP Households at 1 Mile, Share"
+    definition: "Percentage of SNAP-receiving households more than 1 mile from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lasnap1share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0248
+    label: "Low Access, SNAP Households at 10 Miles, Number"
+    definition: "Count of SNAP-receiving households more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lasnap10"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0249
+    label: "Low Access, SNAP Households at 10 Miles, Share"
+    definition: "Percentage of SNAP-receiving households more than 10 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lasnap10share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0250
+    label: "Low Access, SNAP Households at 20 Miles, Number"
+    definition: "Count of SNAP-receiving households more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lasnap20"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0251
+    label: "Low Access, SNAP Households at 20 Miles, Share"
+    definition: "Percentage of SNAP-receiving households more than 20 miles from the nearest supermarket (2019 store directory, 2010 Census, 2014-18 ACS)."
+    source_id: src_fara
+    original_id: "lasnap20share"
+    status: raw
+    hints:
+      category: "Food Access"
+
+  - id: c0252
+    label: "NDI (Messer) — Continuous"
+    definition: "Continuous Neighborhood Deprivation Index based on Messer et al. (2006). Computed via principal component analysis of 8 ACS variables spanning poverty, education, employment, occupation, and housing domains. Z-transformed; higher values indicate greater deprivation."
+    source_id: src_ndi
+    original_id: "NDI_messer_continuous"
+    status: raw
+    hints:
+      category: "socioeconomic deprivation"
+      unit: "z-score"
+
+  - id: c0253
+    label: "NDI (Messer) — Quartile"
+    definition: "Categorical NDI quartiles (1-4) of the Messer continuous score, population-weighted so each quartile contains approximately 25% of the population."
+    source_id: src_ndi
+    original_id: "NDI_messer_quartile"
+    status: raw
+    hints:
+      category: "socioeconomic deprivation"
+      unit: "quartile (1-4)"
+
+  - id: c0254
+    label: "NDI (Powell-Wiley) — Continuous"
+    definition: "Continuous Neighborhood Deprivation Index based on Powell-Wiley et al. (2020) / Andrews et al. (2020). Computed via PCA of 11 ACS variables (from an initial set of 13) spanning education, employment, housing, income/wealth, and occupation. Z-transformed; higher values indicate greater deprivation."
+    source_id: src_ndi
+    original_id: "NDI_powell_wiley_continuous"
+    status: raw
+    hints:
+      category: "socioeconomic deprivation"
+      unit: "z-score"
+
+  - id: c0255
+    label: "NDI (Powell-Wiley) — Quintile"
+    definition: "Categorical NDI quintiles (1-5) of the Powell-Wiley continuous score, population-weighted so each quintile contains approximately 20% of the population."
+    source_id: src_ndi
+    original_id: "NDI_powell_wiley_quintile"
+    status: raw
+    hints:
+      category: "socioeconomic deprivation"
+      unit: "quintile (1-5)"
+
+  - id: c0256
+    label: "Percent Households in Poverty"
+    definition: "Percent of households with income below the poverty level in the past 12 months. From ACS table B17017 (Poverty Status by Household Type)."
+    source_id: src_ndi
+    original_id: "B17017"
+    status: raw
+    hints:
+      category: "poverty"
+      unit: "percent"
+
+  - id: c0257
+    label: "Percent Female-Headed Households with Dependents"
+    definition: "Percent of households headed by a female householder with own children under 18, no spouse present. From ACS table B25115 (Tenure by Household Type and Age of Householder)."
+    source_id: src_ndi
+    original_id: "B25115"
+    status: raw
+    hints:
+      category: "poverty"
+      unit: "percent"
+
+  - id: c0258
+    label: "Percent Households Earning <$30,000/year"
+    definition: "Percent of households with annual income less than $30,000. From ACS table B19001 (Household Income in the Past 12 Months)."
+    source_id: src_ndi
+    original_id: "B19001"
+    status: raw
+    hints:
+      category: "poverty"
+      unit: "percent"
+
+  - id: c0259
+    label: "Percent Households on Public Assistance"
+    definition: "Percent of households receiving public assistance income or Food Stamps/SNAP in the past 12 months. From ACS table B19058 (Public Assistance Income)."
+    source_id: src_ndi
+    original_id: "B19058"
+    status: raw
+    hints:
+      category: "poverty"
+      unit: "percent"
+
+  - id: c0260
+    label: "Percent Males in Management, Science, and Arts Occupations"
+    definition: "Percent of employed males in management, business, science, and arts occupations. From ACS table C24030 (Sex by Industry by Class of Worker). Note: entered as a protective factor (higher = less deprivation)."
+    source_id: src_ndi
+    original_id: "C24030"
+    status: raw
+    hints:
+      category: "occupation"
+      unit: "percent"
+
+  - id: c0261
+    label: "Percent Crowded Housing"
+    definition: "Percent of occupied housing units with more than one occupant per room (overcrowded). From ACS table B25014 (Tenure by Occupants per Room)."
+    source_id: src_ndi
+    original_id: "B25014"
+    status: raw
+    hints:
+      category: "housing"
+      unit: "percent"
+
+  - id: c0262
+    label: "Percent Without High School Education"
+    definition: "Percent of population aged 25+ with less than a high school diploma or equivalency. From ACS table B06009 (Place of Birth by Educational Attainment)."
+    source_id: src_ndi
+    original_id: "B06009"
+    status: raw
+    hints:
+      category: "education"
+      unit: "percent"
+
+  - id: c0263
+    label: "Percent Unemployed"
+    definition: "Percent of civilian labor force (16+) that is unemployed. From ACS table B23025 (Employment Status, 2011 onward) or B23001 (2010 only)."
+    source_id: src_ndi
+    original_id: "B23025"
+    status: raw
+    hints:
+      category: "employment"
+      unit: "percent"
+
+  - id: c0264
+    label: "Percent Family Poverty"
+    definition: "Percent of families with income below the poverty level. Used in Powell-Wiley NDI."
+    source_id: src_ndi
+    original_id: "PW_pct_family_poverty"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "percent"
+
+  - id: c0265
+    label: "Percent Households on Public Assistance (PW)"
+    definition: "Percent of households receiving public assistance income. Used in Powell-Wiley NDI."
+    source_id: src_ndi
+    original_id: "PW_pct_public_assistance"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "percent"
+
+  - id: c0266
+    label: "Percent Female-Headed Households (PW)"
+    definition: "Percent of households headed by a female householder with own children. Used in Powell-Wiley NDI."
+    source_id: src_ndi
+    original_id: "PW_pct_female_headed_hh"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "percent"
+
+  - id: c0267
+    label: "Percent Employed in Management (reversed)"
+    definition: "Percent of employed persons in management, business, science, and arts occupations. Reverse-coded: higher management employment indicates less deprivation."
+    source_id: src_ndi
+    original_id: "PW_pct_management"
+    status: raw
+    hints:
+      category: "employment and occupation"
+      unit: "percent"
+
+  - id: c0268
+    label: "Percent High School Graduates (reversed)"
+    definition: "Percent of population aged 25+ with at least a high school diploma. Reverse-coded in PCA."
+    source_id: src_ndi
+    original_id: "PW_pct_hs_grad"
+    status: raw
+    hints:
+      category: "education"
+      unit: "percent"
+
+  - id: c0269
+    label: "Percent Bachelor's Degree or Higher (reversed)"
+    definition: "Percent of population aged 25+ with a bachelor's degree or higher. Reverse-coded in PCA."
+    source_id: src_ndi
+    original_id: "PW_pct_bachelors"
+    status: raw
+    hints:
+      category: "education"
+      unit: "percent"
+
+  - id: c0270
+    label: "Percent Households Without Telephone"
+    definition: "Percent of occupied housing units without telephone service available."
+    source_id: src_ndi
+    original_id: "PW_pct_no_telephone"
+    status: raw
+    hints:
+      category: "housing conditions"
+      unit: "percent"
+
+  - id: c0271
+    label: "Median Household Income (log, reversed)"
+    definition: "Median household income in the past 12 months (log-transformed). Reverse-coded: higher income indicates less deprivation."
+    source_id: src_ndi
+    original_id: "PW_median_hh_income"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "dollars (log-transformed)"
+
+  - id: c0272
+    label: "Median Home Value (log, reversed)"
+    definition: "Median value of owner-occupied housing units (log-transformed). Reverse-coded: higher value indicates less deprivation."
+    source_id: src_ndi
+    original_id: "PW_median_home_value"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "dollars (log-transformed)"
+
+  - id: c0273
+    label: "Percent Owner-Occupied Housing (reversed)"
+    definition: "Percent of occupied housing units that are owner-occupied. Reverse-coded: higher owner-occupancy indicates less deprivation."
+    source_id: src_ndi
+    original_id: "PW_pct_owner_occupied"
+    status: raw
+    hints:
+      category: "housing conditions"
+      unit: "percent"
+
+  - id: c0274
+    label: "Percent Households with Interest/Dividend/Rental Income (reversed)"
+    definition: "Percent of households receiving interest, dividends, or net rental income. Reverse-coded: receiving investment income indicates less deprivation."
+    source_id: src_ndi
+    original_id: "PW_pct_interest_dividend_rental"
+    status: raw
+    hints:
+      category: "income and wealth"
+      unit: "percent"
+
+  - id: c0275
+    label: "Percent Unemployed (PW — excluded)"
+    definition: "Percent of civilian labor force that is unemployed. Excluded from final Powell-Wiley NDI due to low factor loading (<0.25)."
+    source_id: src_ndi
+    original_id: "PW_pct_unemployed_EXCLUDED"
+    status: raw
+    hints:
+      category: "employment"
+      unit: "percent"
+
+  - id: c0276
+    label: "Percent Housing Without Complete Plumbing (PW — excluded)"
+    definition: "Percent of occupied housing units lacking complete plumbing facilities. Excluded from final Powell-Wiley NDI due to low factor loading."
+    source_id: src_ndi
+    original_id: "PW_pct_no_plumbing_EXCLUDED"
+    status: raw
+    hints:
+      category: "housing conditions"
+      unit: "percent"
+
+  - id: c0277
+    label: "Census Tract/Block Group GEOID"
+    definition: "Census FIPS code for the geographic unit (tract or block group) at which NDI is computed."
+    source_id: src_ndi
+    original_id: "GEOID"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c0278
+    label: "State FIPS Code"
+    definition: "Two-digit state FIPS code."
+    source_id: src_ndi
+    original_id: "STATEFP"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c0279
+    label: "County FIPS Code"
+    definition: "Three-digit county FIPS code."
+    source_id: src_ndi
+    original_id: "COUNTYFP"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "FIPS code"
+
+  - id: c0280
+    label: "Erythemal UV index (cloud-free)"
+    definition: "Erythemal UV index at local solar noon under cloud-free conditions, derived from assimilated ozone fields with corrections for sun-earth distance, surface albedo, elevation, and aerosols."
+    source_id: src_temis
+    original_id: "uvi_clear"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "dimensionless"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0281
+    label: "Erythemal UV index error estimate"
+    definition: "Error estimate associated with the cloud-free erythemal UV index value at local solar noon."
+    source_id: src_temis
+    original_id: "uvi_clear_error"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "dimensionless"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0282
+    label: "Ozone column at local solar noon"
+    definition: "Total ozone column measured at local solar noon, used as input for UV index and dose calculations."
+    source_id: src_temis
+    original_id: "ozone_column"
+    status: raw
+    hints:
+      category: "atmospheric composition"
+      unit: "DU (Dobson Units)"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0283
+    label: "Erythemal UV dose (cloud-free)"
+    definition: "Total daily erythemal UV dose under cloud-free conditions. Integrated from first scattered sunlight at solar zenith angle ~102 degrees across the full day. Weighted by the CIE erythemal action spectrum."
+    source_id: src_temis
+    original_id: "uvd_clear (erythemal)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0284
+    label: "Vitamin-D UV dose (cloud-free)"
+    definition: "Total daily vitamin-D weighted UV dose under cloud-free conditions. Integrated across the full day, weighted by the vitamin-D action spectrum relevant to cutaneous vitamin D3 synthesis."
+    source_id: src_temis
+    original_id: "uvd_clear (vitamin-D)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0285
+    label: "DNA-damage UV dose (cloud-free)"
+    definition: "Total daily DNA-damage weighted UV dose under cloud-free conditions. Integrated across the full day, weighted by the DNA-damage action spectrum reflecting genetic material impact from UV radiation."
+    source_id: src_temis
+    original_id: "uvd_clear (DNA-damage)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0286
+    label: "UV dose error estimate (cloud-free)"
+    definition: "Error estimate associated with the cloud-free UV dose value for any action spectrum."
+    source_id: src_temis
+    original_id: "uvd_clear_error"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0287
+    label: "Erythemal UV dose (cloud-modified)"
+    definition: "Total daily erythemal UV dose corrected for cloud presence using a cloud modification factor. Represents realistic surface-level UV exposure conditions."
+    source_id: src_temis
+    original_id: "uvd_cloudy (erythemal)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0288
+    label: "Vitamin-D UV dose (cloud-modified)"
+    definition: "Total daily vitamin-D weighted UV dose corrected for cloud presence. Represents realistic conditions for estimating cutaneous vitamin D3 production potential."
+    source_id: src_temis
+    original_id: "uvd_cloudy (vitamin-D)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0289
+    label: "DNA-damage UV dose (cloud-modified)"
+    definition: "Total daily DNA-damage weighted UV dose corrected for cloud presence. Represents realistic conditions for assessing UV-induced genetic damage at the surface."
+    source_id: src_temis
+    original_id: "uvd_cloudy (DNA-damage)"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0290
+    label: "UV dose error estimate (cloud-modified)"
+    definition: "Error estimate associated with the cloud-modified UV dose value for any action spectrum."
+    source_id: src_temis
+    original_id: "uvd_cloudy_error"
+    status: raw
+    hints:
+      category: "ultraviolet radiation"
+      unit: "kJ/m2"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0291
+    label: "Cloud modification factor"
+    definition: "Average cloud modification factor applied to convert cloud-free UV estimates to cloud-modified estimates. Dimensionless scaling factor derived from satellite cloud observations."
+    source_id: src_temis
+    original_id: "cloud_mod_factor"
+    status: raw
+    hints:
+      category: "atmospheric conditions"
+      unit: "dimensionless"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0292
+    label: "Sun-Earth distance correction factor"
+    definition: "Correction factor for the varying Sun-Earth distance throughout the year, applied to UV irradiance calculations."
+    source_id: src_temis
+    original_id: "earth_sun_factor"
+    status: raw
+    hints:
+      category: "astronomical parameter"
+      unit: "dimensionless"
+      temporal_resolution: "daily"
+      spatial_resolution: "0.25 x 0.25 degrees"
+
+  - id: c0293
+    label: "Normalized Difference Vegetation Index (NDVI)"
+    definition: "16-day composite NDVI derived from atmospherically corrected surface reflectance. Serves as continuity index to NOAA-AVHRR NDVI. Computed as (NIR - Red) / (NIR + Red). Valid range -0.2 to 1.0 after scaling."
+    source_id: src_modis_ndvi
+    original_id: "NDVI"
+    status: raw
+    hints:
+      category: "vegetation"
+      unit: "dimensionless (scale factor 0.0001; raw range -2000 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0294
+    label: "Enhanced Vegetation Index (EVI)"
+    definition: "16-day composite EVI that minimizes canopy background variations and maintains sensitivity over dense vegetation conditions. Uses blue band for atmospheric correction. Computed as G * (NIR - Red) / (NIR + C1*Red - C2*Blue + L)."
+    source_id: src_modis_ndvi
+    original_id: "EVI"
+    status: raw
+    hints:
+      category: "vegetation"
+      unit: "dimensionless (scale factor 0.0001; raw range -2000 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0295
+    label: "Red surface reflectance (Band 1)"
+    definition: "Atmospherically corrected bidirectional surface reflectance at 645 nm (red band). Used in NDVI and EVI computation."
+    source_id: src_modis_ndvi
+    original_id: "sur_refl_b01"
+    status: raw
+    hints:
+      category: "surface reflectance"
+      unit: "dimensionless (scale factor 0.0001; raw range 0 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0296
+    label: "Near-infrared surface reflectance (Band 2)"
+    definition: "Atmospherically corrected bidirectional surface reflectance at 858 nm (near-infrared band). Used in NDVI and EVI computation."
+    source_id: src_modis_ndvi
+    original_id: "sur_refl_b02"
+    status: raw
+    hints:
+      category: "surface reflectance"
+      unit: "dimensionless (scale factor 0.0001; raw range 0 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0297
+    label: "Blue surface reflectance (Band 3)"
+    definition: "Atmospherically corrected bidirectional surface reflectance at 469 nm (blue band). Used in EVI computation for atmospheric resistance."
+    source_id: src_modis_ndvi
+    original_id: "sur_refl_b03"
+    status: raw
+    hints:
+      category: "surface reflectance"
+      unit: "dimensionless (scale factor 0.0001; raw range 0 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0298
+    label: "Mid-infrared surface reflectance (Band 7)"
+    definition: "Atmospherically corrected bidirectional surface reflectance at 2130 nm (mid-infrared band, 2105-2155 nm). Sensitive to leaf water content and soil moisture."
+    source_id: src_modis_ndvi
+    original_id: "sur_refl_b07"
+    status: raw
+    hints:
+      category: "surface reflectance"
+      unit: "dimensionless (scale factor 0.0001; raw range 0 to 10000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0299
+    label: "View zenith angle"
+    definition: "Zenith angle of the satellite sensor at the time of observation for the selected best pixel in the 16-day composite."
+    source_id: src_modis_ndvi
+    original_id: "ViewZenith"
+    status: raw
+    hints:
+      category: "observation geometry"
+      unit: "degrees (scale factor 0.01; raw range 0 to 18000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0300
+    label: "Solar zenith angle"
+    definition: "Zenith angle of the sun at the time of observation for the selected best pixel in the 16-day composite."
+    source_id: src_modis_ndvi
+    original_id: "SolarZenith"
+    status: raw
+    hints:
+      category: "observation geometry"
+      unit: "degrees (scale factor 0.01; raw range 0 to 18000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0301
+    label: "Relative azimuth angle"
+    definition: "Relative azimuth angle between the sun and sensor at the time of observation for the selected best pixel in the 16-day composite."
+    source_id: src_modis_ndvi
+    original_id: "RelativeAzimuth"
+    status: raw
+    hints:
+      category: "observation geometry"
+      unit: "degrees (scale factor 0.01; raw range -18000 to 18000)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0302
+    label: "Composite day of year"
+    definition: "Julian day of the year for the observation selected as the best pixel in the 16-day composite period."
+    source_id: src_modis_ndvi
+    original_id: "DayOfYear"
+    status: raw
+    hints:
+      category: "temporal metadata"
+      unit: "Julian day (range 1 to 366)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0303
+    label: "Detailed quality assurance flags"
+    definition: "16-bit bitmask encoding 15 quality flags including VI quality (2 bits), VI usefulness (4 bits), aerosol quantity (2 bits), adjacent cloud detection, atmospheric BRDF correction, mixed clouds, land/water mask, snow/ice flag, and shadow flag."
+    source_id: src_modis_ndvi
+    original_id: "DetailedQA"
+    status: raw
+    hints:
+      category: "quality assurance"
+      unit: "bitmask"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0304
+    label: "Summary quality assurance"
+    definition: "2-bit quality summary indicating overall VI reliability: 0 = good data, 1 = marginal data, 2 = snow/ice, 3 = cloudy. Derived from DetailedQA for simplified filtering."
+    source_id: src_modis_ndvi
+    original_id: "SummaryQA"
+    status: raw
+    hints:
+      category: "quality assurance"
+      unit: "categorical (0-3)"
+      temporal_resolution: "16-day composite"
+      spatial_resolution: "250 m"
+
+  - id: c0305
+    label: "Average nighttime radiance"
+    definition: "Annual average of cloud-free DNB (Day/Night Band) radiance values. Computed from monthly composites after filtering for sunlight, moonlight, and cloud contamination. Includes all detected light sources."
+    source_id: src_viirs_ntl
+    original_id: "average"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c0306
+    label: "Average masked nighttime radiance"
+    definition: "Annual average of cloud-free DNB radiance values with background (non-light) areas set to zero. Outlier removal applied to filter fires and ephemeral lights, isolating stable artificial lighting."
+    source_id: src_viirs_ntl
+    original_id: "average_masked"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c0307
+    label: "Maximum nighttime radiance"
+    definition: "Maximum DNB radiance value observed across all cloud-free observations within the annual composite period. Captures peak lighting intensity including transient sources."
+    source_id: src_viirs_ntl
+    original_id: "maximum"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c0308
+    label: "Minimum nighttime radiance"
+    definition: "Minimum DNB radiance value observed across all cloud-free observations within the annual composite period. Represents baseline stable lighting level."
+    source_id: src_viirs_ntl
+    original_id: "minimum"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c0309
+    label: "Median nighttime radiance"
+    definition: "Median DNB radiance value across all cloud-free observations within the annual composite period. More robust than the mean to outliers from fires or other ephemeral sources."
+    source_id: src_viirs_ntl
+    original_id: "median"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c0310
+    label: "Median masked nighttime radiance"
+    definition: "Median DNB radiance value with background (non-light) areas set to zero. Combines the robustness of median statistics with background removal for stable light isolation."
+    source_id: src_viirs_ntl
+    original_id: "median_masked"
+    status: raw
+    hints:
+      category: "nighttime lights"
+      unit: "nanoWatts/sr/cm2"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c0311
+    label: "Cloud-free observation coverage"
+    definition: "Total number of cloud-free observations that contributed to each pixel in the annual composite. Indicates data reliability and temporal sampling density."
+    source_id: src_viirs_ntl
+    original_id: "cf_cvg"
+    status: raw
+    hints:
+      category: "observation metadata"
+      unit: "count (dimensionless)"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c0312
+    label: "Total observation coverage"
+    definition: "Total number of observations free of sunlight and moonlight for each pixel, regardless of cloud status. Represents the potential observation pool before cloud filtering."
+    source_id: src_viirs_ntl
+    original_id: "cvg"
+    status: raw
+    hints:
+      category: "observation metadata"
+      unit: "count (dimensionless)"
+      temporal_resolution: "annual composite"
+      spatial_resolution: "15 arc-seconds (~463.83 m)"
+
+  - id: c0313
+    label: "FIPS State Code"
+    definition: "Two-digit Federal Information Processing Standards code identifying the state. See FIPS Publication 6-4."
+    source_id: src_fbi_ucr
+    original_id: "FIPS_ST"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "state"
+
+  - id: c0314
+    label: "FIPS County Code"
+    definition: "Three-digit Federal Information Processing Standards code identifying the county within a state. See FIPS Publication 6-4. Special codes: 999 = statewide agencies (e.g., State Police for AK, CT, VT; Port Authority); 777 = tribal agencies (from 2008)."
+    source_id: src_fbi_ucr
+    original_id: "FIPS_CTY"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0315
+    label: "County Population of Agencies Reporting Arrests"
+    definition: "Total county population served by law enforcement agencies that reported arrest data. For multi-county jurisdictions, population is assigned to the county with the largest population component."
+    source_id: src_fbi_ucr
+    original_id: "CPOPARST"
+    status: raw
+    hints:
+      category: "population"
+      unit: "persons"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0316
+    label: "County Population of Agencies Reporting Crimes"
+    definition: "Total county population served by law enforcement agencies that reported crimes (offenses known). For multi-county jurisdictions, population is proportioned to each county (up to three) in which the jurisdiction is located."
+    source_id: src_fbi_ucr
+    original_id: "CPOPCRIM"
+    status: raw
+    hints:
+      category: "population"
+      unit: "persons"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0317
+    label: "Number of Agencies Reporting Arrests"
+    definition: "Count of law enforcement agencies in the county that reported arrest data to the UCR Program for the reference year."
+    source_id: src_fbi_ucr
+    original_id: "AG_ARRST"
+    status: raw
+    hints:
+      category: "metadata"
+      unit: "agencies"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0318
+    label: "Number of Agencies Reporting Crimes"
+    definition: "Count of law enforcement agencies in the county that reported offense (crimes known) data to the UCR Program for the reference year."
+    source_id: src_fbi_ucr
+    original_id: "AG_OFF"
+    status: raw
+    hints:
+      category: "metadata"
+      unit: "agencies"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0319
+    label: "Coverage Indicator"
+    definition: "Diagnostic measure of aggregated data quality for a county, ranging from 0 to 100. Value of 0 = no data reported, all imputed. Value of 100 = all ORIs reported for all 12 months. Calculated as: CI = 100 * (1 - SUM_i{[ORIPOP_i/COUNTYPOP] * [(12 - MONTHSREPORTED_i)/12]}). Does not capture estimation for ORIs without population (e.g., parks, universities, state police)."
+    source_id: src_fbi_ucr
+    original_id: "COVIND"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "percentage (0-100)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0320
+    label: "Multi-County Jurisdiction Flag"
+    definition: "Flag indicating whether county data are affected by a jurisdiction spanning multiple counties. 0 = not affected; 1 = affected by multi-county jurisdiction."
+    source_id: src_fbi_ucr
+    original_id: "JURFLAG"
+    status: raw
+    hints:
+      category: "metadata"
+      unit: "flag (0/1)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0321
+    label: "UCR Index Total (Excluding Arson)"
+    definition: "Total number of UCR Part I Index crimes reported, excluding arson. Computed as the sum of MURDER + RAPE + ROBBERY + AGASLT + BURGLRY + LARCENY + MVTHEFT."
+    source_id: src_fbi_ucr
+    original_id: "INDEX"
+    status: raw
+    hints:
+      category: "crime_index"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0322
+    label: "Modified UCR Index Total (Including Arson)"
+    definition: "Total number of UCR Part I Index crimes reported, including arson. Computed as the sum of MURDER + RAPE + ROBBERY + AGASLT + BURGLRY + LARCENY + MVTHEFT + ARSON."
+    source_id: src_fbi_ucr
+    original_id: "MODINDX"
+    status: raw
+    hints:
+      category: "crime_index"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0323
+    label: "Murders"
+    definition: "Count of murder and nonnegligent manslaughter offenses reported. FBI Offense Code 011. The willful killing of one human being by another."
+    source_id: src_fbi_ucr
+    original_id: "MURDER"
+    status: raw
+    hints:
+      category: "violent_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0324
+    label: "Forcible Rapes"
+    definition: "Count of forcible rape offenses reported. FBI Offense Code 02. Includes forcible rape of a female by a male and attempts. Excludes statutory rape, sodomy, incest (see SEXOFF), and prostitution (see COMVICE)."
+    source_id: src_fbi_ucr
+    original_id: "RAPE"
+    status: raw
+    hints:
+      category: "violent_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0325
+    label: "Robberies"
+    definition: "Count of robbery offenses reported. FBI Offense Code 03. The taking or attempting to take anything of value from the care, custody, or control of a person by force or threat of force."
+    source_id: src_fbi_ucr
+    original_id: "ROBBERY"
+    status: raw
+    hints:
+      category: "violent_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0326
+    label: "Aggravated Assaults"
+    definition: "Count of aggravated assault offenses reported. FBI Offense Code 04. An unlawful attack by one person upon another for the purpose of inflicting severe bodily injury, usually involving a weapon."
+    source_id: src_fbi_ucr
+    original_id: "AGASLT"
+    status: raw
+    hints:
+      category: "violent_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0327
+    label: "Burglaries"
+    definition: "Count of burglary offenses reported. FBI Offense Code 05. The unlawful entry of a structure to commit a felony or theft."
+    source_id: src_fbi_ucr
+    original_id: "BURGLRY"
+    status: raw
+    hints:
+      category: "property_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0328
+    label: "Larcenies"
+    definition: "Count of larceny-theft offenses reported. FBI Offense Code 06. The unlawful taking of property from the possession of another without force, violence, or fraud."
+    source_id: src_fbi_ucr
+    original_id: "LARCENY"
+    status: raw
+    hints:
+      category: "property_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0329
+    label: "Motor Vehicle Thefts"
+    definition: "Count of motor vehicle theft offenses reported. FBI Offense Code 07. The theft or attempted theft of a motor vehicle (automobile, truck, bus, motorcycle, etc.)."
+    source_id: src_fbi_ucr
+    original_id: "MVTHEFT"
+    status: raw
+    hints:
+      category: "property_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0330
+    label: "Arsons"
+    definition: "Count of arson offenses reported. FBI Offense Code 09. Any willful or malicious burning or attempt to burn a dwelling house, public building, motor vehicle, aircraft, or personal property of another."
+    source_id: src_fbi_ucr
+    original_id: "ARSON"
+    status: raw
+    hints:
+      category: "property_crime"
+      unit: "offenses"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0331
+    label: "FIPS State Code"
+    definition: "Two-character Federal Information Processing Standards code identifying the state or state-equivalent entity."
+    source_id: src_census_cbp
+    original_id: "FIPSTATE"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "state"
+
+  - id: c0332
+    label: "FIPS County Code"
+    definition: "Three-character Federal Information Processing Standards code identifying the county or county-equivalent entity within a state."
+    source_id: src_census_cbp
+    original_id: "FIPSCTY"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0333
+    label: "ZIP Code"
+    definition: "Five-digit ZIP code geographic identifier. Used in ZBP (ZIP Code Business Patterns) data only."
+    source_id: src_census_cbp
+    original_id: "ZIPCODE"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "zip_code"
+
+  - id: c0334
+    label: "Geographic Identifier Code"
+    definition: "Full Census geographic identifier code combining summary level, geographic component, and FIPS codes into a single string."
+    source_id: src_census_cbp
+    original_id: "GEO_ID"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "varies"
+
+  - id: c0335
+    label: "NAICS Industry Code"
+    definition: "North American Industry Classification System code at 2- through 6-digit levels, classifying business establishments by economic activity. Based on NAICS 2017 revision (for recent years). A value of '//' or '------' represents all industries combined."
+    source_id: src_census_cbp
+    original_id: "NAICS"
+    status: raw
+    hints:
+      category: "industry_classification"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0336
+    label: "NAICS Economic Sector"
+    definition: "Two-digit NAICS sector code representing the broadest industry grouping (e.g., 31-33 = Manufacturing, 44-45 = Retail Trade, 62 = Health Care)."
+    source_id: src_census_cbp
+    original_id: "SECTOR"
+    status: raw
+    hints:
+      category: "industry_classification"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0337
+    label: "NAICS Subsector"
+    definition: "Three-digit NAICS subsector code representing a finer industry grouping within a sector."
+    source_id: src_census_cbp
+    original_id: "SUBSECTOR"
+    status: raw
+    hints:
+      category: "industry_classification"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0338
+    label: "Industry Group"
+    definition: "Four-digit NAICS industry group code representing a detailed industry classification within a subsector."
+    source_id: src_census_cbp
+    original_id: "INDGROUP"
+    status: raw
+    hints:
+      category: "industry_classification"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0339
+    label: "Industry Level"
+    definition: "Numeric indicator of the NAICS hierarchy level for the record (e.g., 2 = sector, 3 = subsector, 4 = industry group, 5 = NAICS industry, 6 = national industry)."
+    source_id: src_census_cbp
+    original_id: "INDLEVEL"
+    status: raw
+    hints:
+      category: "industry_classification"
+      unit: "level (integer)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0340
+    label: "Number of Establishments"
+    definition: "Total number of business establishments operating in the specified geography and industry during the reference year. An establishment is a single physical location where business is conducted. Not subject to noise infusion."
+    source_id: src_census_cbp
+    original_id: "ESTAB"
+    status: raw
+    hints:
+      category: "business_activity"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0341
+    label: "Number of Employees"
+    definition: "Total number of employees for the pay period including March 12 of the reference year. Includes full- and part-time employees. Subject to noise infusion for disclosure avoidance."
+    source_id: src_census_cbp
+    original_id: "EMP"
+    status: raw
+    hints:
+      category: "employment"
+      unit: "employees"
+      temporal_resolution: "annual (mid-March reference week)"
+      spatial_resolution: "county"
+
+  - id: c0342
+    label: "First-Quarter Payroll"
+    definition: "Total first-quarter payroll for all employees, reported in thousands of dollars ($1,000). Includes wages, salaries, commissions, bonuses, and other compensation paid during January through March. Subject to noise infusion."
+    source_id: src_census_cbp
+    original_id: "PAYQTR1"
+    status: raw
+    hints:
+      category: "payroll"
+      unit: "thousands of dollars ($1,000)"
+      temporal_resolution: "quarterly (Q1)"
+      spatial_resolution: "county"
+
+  - id: c0343
+    label: "Annual Payroll"
+    definition: "Total annual payroll for all employees, reported in thousands of dollars ($1,000). Includes wages, salaries, commissions, bonuses, and other compensation paid during the full calendar year. Subject to noise infusion."
+    source_id: src_census_cbp
+    original_id: "PAYANN"
+    status: raw
+    hints:
+      category: "payroll"
+      unit: "thousands of dollars ($1,000)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0344
+    label: "Employment Noise Flag"
+    definition: "Flag indicating the noise level applied to the employment data for disclosure avoidance. Values: G = low noise (0-2% distortion), H = medium noise (2-5% distortion), J = high noise (>5% distortion). Blank = not applicable."
+    source_id: src_census_cbp
+    original_id: "EMP_NF"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "flag (G/H/J)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0345
+    label: "First-Quarter Payroll Noise Flag"
+    definition: "Flag indicating the noise level applied to first-quarter payroll data. Values: G = low, H = medium, J = high noise."
+    source_id: src_census_cbp
+    original_id: "QP1_NF"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "flag (G/H/J)"
+      temporal_resolution: "quarterly (Q1)"
+      spatial_resolution: "county"
+
+  - id: c0346
+    label: "Annual Payroll Noise Flag"
+    definition: "Flag indicating the noise level applied to annual payroll data. Values: G = low, H = medium, J = high noise."
+    source_id: src_census_cbp
+    original_id: "AP_NF"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "flag (G/H/J)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0347
+    label: "Employment Noise Range"
+    definition: "Numeric range value quantifying the noise applied to employment data, used in the Census API. Allows users to assess the magnitude of distortion."
+    source_id: src_census_cbp
+    original_id: "EMP_N"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "employees (range)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0348
+    label: "Annual Payroll Noise Range"
+    definition: "Numeric range value quantifying the noise applied to annual payroll data."
+    source_id: src_census_cbp
+    original_id: "PAYANN_N"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "thousands of dollars (range)"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0349
+    label: "First-Quarter Payroll Noise Range"
+    definition: "Numeric range value quantifying the noise applied to first-quarter payroll data."
+    source_id: src_census_cbp
+    original_id: "PAYQTR1_N"
+    status: raw
+    hints:
+      category: "data_quality"
+      unit: "thousands of dollars (range)"
+      temporal_resolution: "quarterly (Q1)"
+      spatial_resolution: "county"
+
+  - id: c0350
+    label: "Employment Size of Establishments Code"
+    definition: "Code classifying establishments by number of employees. Used to filter or stratify data by establishment size. Common codes include size ranges like 1-4, 5-9, 10-19, etc."
+    source_id: src_census_cbp
+    original_id: "EMPSZES"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0351
+    label: "Establishments with 1-4 Employees"
+    definition: "Number of establishments in the specified geography and industry with 1 to 4 employees."
+    source_id: src_census_cbp
+    original_id: "N<5"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0352
+    label: "Establishments with 5-9 Employees"
+    definition: "Number of establishments in the specified geography and industry with 5 to 9 employees."
+    source_id: src_census_cbp
+    original_id: "N5_9"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0353
+    label: "Establishments with 10-19 Employees"
+    definition: "Number of establishments in the specified geography and industry with 10 to 19 employees."
+    source_id: src_census_cbp
+    original_id: "N10_19"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0354
+    label: "Establishments with 20-49 Employees"
+    definition: "Number of establishments in the specified geography and industry with 20 to 49 employees."
+    source_id: src_census_cbp
+    original_id: "N20_49"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0355
+    label: "Establishments with 50-99 Employees"
+    definition: "Number of establishments in the specified geography and industry with 50 to 99 employees."
+    source_id: src_census_cbp
+    original_id: "N50_99"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0356
+    label: "Establishments with 100-249 Employees"
+    definition: "Number of establishments in the specified geography and industry with 100 to 249 employees."
+    source_id: src_census_cbp
+    original_id: "N100_249"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0357
+    label: "Establishments with 250-499 Employees"
+    definition: "Number of establishments in the specified geography and industry with 250 to 499 employees."
+    source_id: src_census_cbp
+    original_id: "N250_499"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0358
+    label: "Establishments with 500-999 Employees"
+    definition: "Number of establishments in the specified geography and industry with 500 to 999 employees."
+    source_id: src_census_cbp
+    original_id: "N500_999"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0359
+    label: "Establishments with 1,000+ Employees"
+    definition: "Number of establishments in the specified geography and industry with 1,000 or more employees."
+    source_id: src_census_cbp
+    original_id: "N1000"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0360
+    label: "Establishments with 1,000-1,499 Employees"
+    definition: "Number of establishments in the specified geography and industry with 1,000 to 1,499 employees."
+    source_id: src_census_cbp
+    original_id: "N1000_1"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0361
+    label: "Establishments with 1,500-2,499 Employees"
+    definition: "Number of establishments in the specified geography and industry with 1,500 to 2,499 employees."
+    source_id: src_census_cbp
+    original_id: "N1000_2"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0362
+    label: "Establishments with 2,500-4,999 Employees"
+    definition: "Number of establishments in the specified geography and industry with 2,500 to 4,999 employees."
+    source_id: src_census_cbp
+    original_id: "N1000_3"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0363
+    label: "Establishments with 5,000+ Employees"
+    definition: "Number of establishments in the specified geography and industry with 5,000 or more employees."
+    source_id: src_census_cbp
+    original_id: "N1000_4"
+    status: raw
+    hints:
+      category: "establishment_size"
+      unit: "establishments"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0364
+    label: "Legal Form of Organization"
+    definition: "Code indicating the legal form of organization of the business (e.g., corporation, partnership, sole proprietorship, tax-exempt organization). Available at U.S. and state levels only."
+    source_id: src_census_cbp
+    original_id: "LFO"
+    status: raw
+    hints:
+      category: "business_organization"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "state"
+
+  - id: c0365
+    label: "Census State Code"
+    definition: "Census Bureau internal state code, distinct from FIPS state code."
+    source_id: src_census_cbp
+    original_id: "CENSTATE"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "state"
+
+  - id: c0366
+    label: "Census County Code"
+    definition: "Census Bureau internal county code, distinct from FIPS county code."
+    source_id: src_census_cbp
+    original_id: "CENCTY"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "county"
+
+  - id: c0367
+    label: "Reference Year"
+    definition: "The calendar year for which the business patterns data were collected and tabulated."
+    source_id: src_census_cbp
+    original_id: "YEAR"
+    status: raw
+    hints:
+      category: "temporal"
+      unit: "year"
+      temporal_resolution: "annual"
+      spatial_resolution: "n/a"
+
+  - id: c0368
+    label: "Summary Level Code"
+    definition: "Census summary level code specifying the geographic level of the data record (e.g., nation, state, county, metropolitan area)."
+    source_id: src_census_cbp
+    original_id: "SUMLEVEL"
+    status: raw
+    hints:
+      category: "geography"
+      unit: "code"
+      temporal_resolution: "annual"
+      spatial_resolution: "varies"
+
+  - id: c0369
+    label: "Permanent Identifier"
+    definition: "Unique 40-character identifier for each NHD feature that persists across dataset versions."
+    source_id: src_nhdplus
+    original_id: "permanent_identifier"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0370
+    label: "NHDPlus ID"
+    definition: "Unique double-precision numeric identifier for each NHDPlus HR feature, used as the primary key in value-added attribute tables."
+    source_id: src_nhdplus
+    original_id: "nhdplusid"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0371
+    label: "Feature Date"
+    definition: "Date of the last modification to the feature in the NHD."
+    source_id: src_nhdplus
+    original_id: "fdate"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "date"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0372
+    label: "Resolution"
+    definition: "Source resolution of the feature. Coded values: 1=Local, 2=High, 3=Medium."
+    source_id: src_nhdplus
+    original_id: "resolution"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0373
+    label: "GNIS ID"
+    definition: "Geographic Names Information System identifier linking the feature to the USGS GNIS database."
+    source_id: src_nhdplus
+    original_id: "gnis_id"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0374
+    label: "GNIS Name"
+    definition: "Official feature name from the USGS Geographic Names Information System (up to 65 characters)."
+    source_id: src_nhdplus
+    original_id: "gnis_name"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0375
+    label: "Feature Length"
+    definition: "Length of the flowline feature in kilometers."
+    source_id: src_nhdplus
+    original_id: "lengthkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0376
+    label: "Reach Code"
+    definition: "14-character unique identifier for a reach. First 8 digits are the FIPS-103 subbasin code; last 6 are sequential within the subbasin."
+    source_id: src_nhdplus
+    original_id: "reachcode"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0377
+    label: "Flow Direction"
+    definition: "Direction of flow relative to coordinate digitizing order. Coded values: 0=Uninitialized, 1=WithDigitized."
+    source_id: src_nhdplus
+    original_id: "flowdir"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0378
+    label: "Feature Type"
+    definition: "Integer code identifying the NHD feature type (e.g., StreamRiver, ArtificialPath, CanalDitch, Pipeline, Coastline, Connector)."
+    source_id: src_nhdplus
+    original_id: "ftype"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0379
+    label: "Feature Code"
+    definition: "5-digit NHD feature code. First 3 digits encode feature type; last 2 encode characteristics (e.g., intermittent vs. perennial)."
+    source_id: src_nhdplus
+    original_id: "fcode"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0380
+    label: "Waterbody Area Permanent Identifier"
+    definition: "Permanent identifier of the associated NHDWaterbody or NHDArea polygon through which an artificial path flows."
+    source_id: src_nhdplus
+    original_id: "wbarea_permanent_identifier"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0381
+    label: "Main Path"
+    definition: "Flag indicating whether the flowline is on the main path of flow through a divergence."
+    source_id: src_nhdplus
+    original_id: "mainpath"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0382
+    label: "In Network"
+    definition: "Flag indicating whether the flowline is part of the connected flow network (1=Yes, 0=No)."
+    source_id: src_nhdplus
+    original_id: "innetwork"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0383
+    label: "Visibility Filter"
+    definition: "Approximate map scale at which the feature should be displayed, enabling multi-scale rendering of NHD features."
+    source_id: src_nhdplus
+    original_id: "visibilityfilter"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "map scale code"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0384
+    label: "VPU Identifier"
+    definition: "8-character identifier for the Vector Processing Unit to which the feature belongs."
+    source_id: src_nhdplus
+    original_id: "vpuid"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0385
+    label: "Stream Level"
+    definition: "Modified Strahler stream order value assigned during network processing, used to indicate relative stream size in the network hierarchy."
+    source_id: src_nhdplus
+    original_id: "streamleve"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ordinal"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0386
+    label: "Stream Order"
+    definition: "Strahler stream order computed from the NHDPlus HR network. Headwater streams are order 1; confluence of two same-order streams increases order by 1."
+    source_id: src_nhdplus
+    original_id: "streamorde"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ordinal"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0387
+    label: "Stream Calculator"
+    definition: "Modified Strahler stream order excluding divergent branches; equals streamorde on the main network path, 0 on minor divergences."
+    source_id: src_nhdplus
+    original_id: "streamcalc"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ordinal"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0388
+    label: "From Node"
+    definition: "Identifier of the upstream node of the flowline in the NHDPlus HR network topology."
+    source_id: src_nhdplus
+    original_id: "fromnode"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0389
+    label: "To Node"
+    definition: "Identifier of the downstream node of the flowline in the NHDPlus HR network topology."
+    source_id: src_nhdplus
+    original_id: "tonode"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0390
+    label: "Hydrologic Sequence"
+    definition: "Unique sequence number placing each NHDFlowline feature in hydrologic order, enabling tabular upstream-to-downstream processing without geometry."
+    source_id: src_nhdplus
+    original_id: "hydroseq"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0391
+    label: "Level Path Identifier"
+    definition: "Hydroseq value of the downstream terminal flowline for the level path (main-stem trace) that this flowline belongs to."
+    source_id: src_nhdplus
+    original_id: "levelpathi"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0392
+    label: "Path Length"
+    definition: "Distance in kilometers from this flowline to the terminal flowline of the network, measured along the main flow path."
+    source_id: src_nhdplus
+    original_id: "pathlength"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0393
+    label: "Terminal Path Identifier"
+    definition: "Hydroseq of the terminal flowline in the entire connected network for this flowline."
+    source_id: src_nhdplus
+    original_id: "terminalpa"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0394
+    label: "Arbolate Sum"
+    definition: "Cumulative length in kilometers of all upstream flowlines draining to the top of this flowline."
+    source_id: src_nhdplus
+    original_id: "arbolatesu"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0395
+    label: "Divergence Code"
+    definition: "Flag defining the major (1) and minor (2) branches of a flow split (divergence); 0 if no divergence."
+    source_id: src_nhdplus
+    original_id: "divergence"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0396
+    label: "Start Flag"
+    definition: "Flag indicating whether the flowline is a headwater segment (1=Yes, 0=No)."
+    source_id: src_nhdplus
+    original_id: "startflag"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0397
+    label: "Terminal Flag"
+    definition: "Flag indicating whether the flowline is the terminal segment of its network (1=Yes, 0=No)."
+    source_id: src_nhdplus
+    original_id: "terminalfl"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0398
+    label: "Upstream Level Path Identifier"
+    definition: "Level path identifier of the upstream main path at a confluence."
+    source_id: src_nhdplus
+    original_id: "uplevelpat"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0399
+    label: "Upstream Hydrologic Sequence"
+    definition: "Hydroseq of the immediately upstream main-path flowline."
+    source_id: src_nhdplus
+    original_id: "uphydroseq"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0400
+    label: "Downstream Level"
+    definition: "Stream level of the downstream main-path flowline."
+    source_id: src_nhdplus
+    original_id: "dnlevel"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ordinal"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0401
+    label: "Downstream Level Path Identifier"
+    definition: "Level path identifier of the downstream main-path flowline."
+    source_id: src_nhdplus
+    original_id: "dnlevelpat"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0402
+    label: "Downstream Hydrologic Sequence"
+    definition: "Hydroseq of the immediately downstream main-path flowline."
+    source_id: src_nhdplus
+    original_id: "dnhydroseq"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0403
+    label: "Downstream Minor Hydrologic Sequence"
+    definition: "Hydroseq of the downstream minor divergence path flowline, if applicable."
+    source_id: src_nhdplus
+    original_id: "dnminorhyd"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0404
+    label: "Downstream Drainage Count"
+    definition: "Number of downstream drainage paths from the flowline."
+    source_id: src_nhdplus
+    original_id: "dndraincou"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "count"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0405
+    label: "From Measure"
+    definition: "Linear referencing measure at the upstream end of the flowline (0-100 percent of reach)."
+    source_id: src_nhdplus
+    original_id: "frommeas"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "percent"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0406
+    label: "To Measure"
+    definition: "Linear referencing measure at the downstream end of the flowline (0-100 percent of reach)."
+    source_id: src_nhdplus
+    original_id: "tomeas"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "percent"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0407
+    label: "Returning Divergence"
+    definition: "Flag indicating whether the minor divergence path returns to the main network (1=Yes, 0=No)."
+    source_id: src_nhdplus
+    original_id: "rtndiv"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0408
+    label: "VPU In"
+    definition: "Flag indicating whether the flowline receives flow from an upstream VPU (1=Yes, 0=No)."
+    source_id: src_nhdplus
+    original_id: "vpuin"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0409
+    label: "VPU Out"
+    definition: "Flag indicating whether the flowline discharges flow to a downstream VPU (1=Yes, 0=No)."
+    source_id: src_nhdplus
+    original_id: "vpuout"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0410
+    label: "Catchment Area"
+    definition: "Area of the individual NHDPlus HR catchment associated with this flowline, in square kilometers."
+    source_id: src_nhdplus
+    original_id: "areasqkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0411
+    label: "Total Drainage Area"
+    definition: "Total upstream drainage area in square kilometers, accumulated along the main flow path."
+    source_id: src_nhdplus
+    original_id: "totdasqkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0412
+    label: "Divergence-Routed Drainage Area"
+    definition: "Total upstream drainage area in square kilometers, routed through divergences along the minor path."
+    source_id: src_nhdplus
+    original_id: "divdasqkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0413
+    label: "Maximum Elevation (Raw)"
+    definition: "Maximum elevation in centimeters at the upstream end of the flowline, derived from the 10m DEM before smoothing."
+    source_id: src_nhdplus
+    original_id: "maxelevraw"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cm"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c0414
+    label: "Minimum Elevation (Raw)"
+    definition: "Minimum elevation in centimeters at the downstream end of the flowline, derived from the 10m DEM before smoothing."
+    source_id: src_nhdplus
+    original_id: "minelevraw"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cm"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c0415
+    label: "Maximum Elevation (Smoothed)"
+    definition: "Maximum elevation in centimeters at the upstream end of the flowline after hydrologic conditioning and smoothing."
+    source_id: src_nhdplus
+    original_id: "maxelevsmo"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cm"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c0416
+    label: "Minimum Elevation (Smoothed)"
+    definition: "Minimum elevation in centimeters at the downstream end of the flowline after hydrologic conditioning and smoothing."
+    source_id: src_nhdplus
+    original_id: "minelevsmo"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cm"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c0417
+    label: "Slope"
+    definition: "Slope of the flowline computed from smoothed elevations, in units of elevation change per unit length."
+    source_id: src_nhdplus
+    original_id: "slope"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "dimensionless (rise/run)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c0418
+    label: "Slope Length"
+    definition: "Length in kilometers over which the slope is computed for this flowline."
+    source_id: src_nhdplus
+    original_id: "slopelenkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c0419
+    label: "Elevation Fixed"
+    definition: "Flag indicating whether the elevation values for this flowline were adjusted during hydrologic conditioning (1=Yes, 0=No)."
+    source_id: src_nhdplus
+    original_id: "elevfixed"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c0420
+    label: "Headwater Type"
+    definition: "Classification of the headwater node type for this flowline segment."
+    source_id: src_nhdplus
+    original_id: "hwtype"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0421
+    label: "Headwater Node Drainage Area"
+    definition: "Drainage area in square kilometers at the headwater node of this flowline."
+    source_id: src_nhdplus
+    original_id: "hwnodesqkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0422
+    label: "Flow Estimate A (Runoff MA)"
+    definition: "Mean annual flow estimate in cubic feet per second, computed using unit runoff method (method A)."
+    source_id: src_nhdplus
+    original_id: "qama"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cfs"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0423
+    label: "Velocity A (Runoff MA)"
+    definition: "Mean annual velocity estimate in feet per second corresponding to flow method A."
+    source_id: src_nhdplus
+    original_id: "vama"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ft/s"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0424
+    label: "Incremental Flow A (Runoff MA)"
+    definition: "Incremental (local catchment) flow contribution in cfs for flow method A."
+    source_id: src_nhdplus
+    original_id: "qincrama"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cfs"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0425
+    label: "Flow Estimate E (Gage-Adjusted MA)"
+    definition: "Mean annual flow estimate in cfs after gage adjustment (method E), the preferred flow estimate."
+    source_id: src_nhdplus
+    original_id: "qema"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cfs"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0426
+    label: "Velocity E (Gage-Adjusted MA)"
+    definition: "Mean annual velocity estimate in ft/s corresponding to gage-adjusted flow method E."
+    source_id: src_nhdplus
+    original_id: "vema"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ft/s"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0427
+    label: "Catchment Potential ET (MA)"
+    definition: "Mean annual potential evapotranspiration for the catchment, used in flow estimation."
+    source_id: src_nhdplus
+    original_id: "petma"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0428
+    label: "Gage ID (MA)"
+    definition: "NWIS gage identifier used for gage adjustment of mean annual flow, up to 16 characters."
+    source_id: src_nhdplus
+    original_id: "gageidma"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0429
+    label: "Gage Flow (MA)"
+    definition: "Mean annual streamflow observed at the NWIS reference gage for this flowline."
+    source_id: src_nhdplus
+    original_id: "gageqma"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cfs"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0430
+    label: "Waterbody Area"
+    definition: "Surface area of the waterbody polygon in square kilometers."
+    source_id: src_nhdplus
+    original_id: "areasqkm (NHDWaterbody)"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0431
+    label: "Waterbody Elevation"
+    definition: "Elevation of the waterbody surface in meters. Valid range: -400 to 9000 m."
+    source_id: src_nhdplus
+    original_id: "elevation (NHDWaterbody)"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "m"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0432
+    label: "Waterbody On/Off Network"
+    definition: "Flag indicating whether the waterbody is on the connected NHDPlus HR flow network (1=Yes, 0=No)."
+    source_id: src_nhdplus
+    original_id: "onoffnet (NHDWaterbody)"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0433
+    label: "Purpose Code"
+    definition: "Code indicating the processing purpose classification for the waterbody or area feature."
+    source_id: src_nhdplus
+    original_id: "purpcode"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded string (2 char)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0434
+    label: "Burn Flag"
+    definition: "Flag indicating whether the feature was burned into the DEM during hydrologic conditioning (1=Yes, 0=No)."
+    source_id: src_nhdplus
+    original_id: "burn"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0435
+    label: "NHD Area Surface Area"
+    definition: "Surface area of the NHDArea polygon (wide rivers, estuaries) in square kilometers."
+    source_id: src_nhdplus
+    original_id: "areasqkm (NHDArea)"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0436
+    label: "NHD Area Elevation"
+    definition: "Elevation of the NHDArea feature surface in meters. Valid range: -400 to 9000 m."
+    source_id: src_nhdplus
+    original_id: "elevation (NHDArea)"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "m"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0437
+    label: "Thinner"
+    definition: "Visibility thinning code used for cartographic display at various scales."
+    source_id: src_nhdplus
+    original_id: "thinner"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0438
+    label: "Status Flag"
+    definition: "Single-character flag indicating feature edit status: A=Add, C=Change, D=Delete."
+    source_id: src_nhdplus
+    original_id: "statusflag"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded string (1 char)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c0439
+    label: "Census Tract FIPS Code"
+    definition: "11-digit geographic identifier for the 2010 U.S. Census Tract at whose centroid the prediction is made. Composed of 2-digit state FIPS + 3-digit county FIPS + 6-digit tract code."
+    source_id: src_faqsd
+    original_id: "LINKCEN2010"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "N/A"
+      temporal_resolution: "N/A"
+      spatial_resolution: "Census tract"
+
+  - id: c0440
+    label: "Tract Centroid Latitude"
+    definition: "Latitude of the 2010 Census Tract centroid location where the prediction is generated, in decimal degrees (NAD83)."
+    source_id: src_faqsd
+    original_id: "Latitude"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "decimal degrees"
+      temporal_resolution: "N/A"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c0441
+    label: "Tract Centroid Longitude"
+    definition: "Longitude of the 2010 Census Tract centroid location where the prediction is generated, in decimal degrees (NAD83)."
+    source_id: src_faqsd
+    original_id: "Longitude"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "decimal degrees"
+      temporal_resolution: "N/A"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c0442
+    label: "Date"
+    definition: "Calendar date for the daily air quality prediction (YYYYMMDD format)."
+    source_id: src_faqsd
+    original_id: "Date"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "date (YYYYMMDD)"
+      temporal_resolution: "Daily"
+      spatial_resolution: "N/A"
+
+  - id: c0443
+    label: "Daily Ozone Prediction (Mean)"
+    definition: "Posterior predictive mean of the daily maximum 8-hour average ozone concentration at the census tract centroid, produced by the Bayesian space-time downscaler model fusing AQS monitor data with CMAQ 12-km gridded output."
+    source_id: src_faqsd
+    original_id: "O3_pred_mean"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ppb"
+      temporal_resolution: "Daily"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c0444
+    label: "Daily Ozone Prediction (Standard Error)"
+    definition: "Posterior predictive standard error (uncertainty) associated with the daily ozone mean prediction, quantifying model uncertainty at the census tract centroid."
+    source_id: src_faqsd
+    original_id: "O3_pred_se"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ppb"
+      temporal_resolution: "Daily"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c0445
+    label: "Daily PM2.5 Prediction (Mean)"
+    definition: "Posterior predictive mean of the daily 24-hour average fine particulate matter (PM2.5) concentration at the census tract centroid, produced by the Bayesian space-time downscaler model fusing AQS monitor data with CMAQ 12-km gridded output."
+    source_id: src_faqsd
+    original_id: "PM25_pred_mean"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Daily"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c0446
+    label: "Daily PM2.5 Prediction (Standard Error)"
+    definition: "Posterior predictive standard error (uncertainty) associated with the daily PM2.5 mean prediction, quantifying model uncertainty at the census tract centroid."
+    source_id: src_faqsd
+    original_id: "PM25_pred_se"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Daily"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c0447
+    label: "CMAQ Ozone Grid Value"
+    definition: "Community Multiscale Air Quality (CMAQ) modeled daily maximum 8-hour ozone concentration from the 12-km grid cell covering the census tract centroid. Used as a covariate in the downscaler fusion."
+    source_id: src_faqsd
+    original_id: "O3_CMAQ"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ppb"
+      temporal_resolution: "Daily"
+      spatial_resolution: "12 km grid"
+
+  - id: c0448
+    label: "CMAQ PM2.5 Grid Value"
+    definition: "Community Multiscale Air Quality (CMAQ) modeled daily 24-hour average PM2.5 concentration from the 12-km grid cell covering the census tract centroid. Used as a covariate in the downscaler fusion."
+    source_id: src_faqsd
+    original_id: "PM25_CMAQ"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Daily"
+      spatial_resolution: "12 km grid"
+
+  - id: c0449
+    label: "Annual Average Ozone Concentration"
+    definition: "Annual average of the daily maximum 8-hour ozone predictions at the census tract centroid, computed from the daily FAQSD predictions. Commonly used in epidemiologic exposure assessments."
+    source_id: src_faqsd
+    original_id: "O3_annual_avg"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ppb"
+      temporal_resolution: "Annual"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c0450
+    label: "Annual Average PM2.5 Concentration"
+    definition: "Annual average of the daily 24-hour PM2.5 predictions at the census tract centroid, computed from the daily FAQSD predictions. Commonly used in epidemiologic exposure assessments."
+    source_id: src_faqsd
+    original_id: "PM25_annual_avg"
+    status: raw
+    hints:
+      category: "Air Quality"
+      unit: "ug/m3"
+      temporal_resolution: "Annual"
+      spatial_resolution: "Census tract centroid"
+
+  - id: c0451
+    label: "Linear Feature Identifier"
+    definition: "Unique permanent identifier for each road segment in the MAF/TIGER database. Serves as the primary key linking to related Census tables."
+    source_id: src_tiger_roads
+    original_id: "LINEARID"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c0452
+    label: "Full Road Name"
+    definition: "Concatenated road name including prefix direction, prefix type, base name, suffix type, and suffix direction (e.g., 'Interstate 95', 'US Hwy 1')."
+    source_id: src_tiger_roads
+    original_id: "FULLNAME"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c0453
+    label: "Route Type Code"
+    definition: "Single-character code indicating the route type. Values: C=County, I=Interstate, M=Common Name, O=Other, S=State Recognized, U=U.S. Highway."
+    source_id: src_tiger_roads
+    original_id: "RTTYP"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "coded character"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c0454
+    label: "MAF/TIGER Feature Class Code"
+    definition: "5-character code classifying the road type within the MAF/TIGER Feature Class Code system. Key road codes: S1100=Primary Road (limited-access highway), S1200=Secondary Road (arterial highway), S1400=Local Road, S1500=Vehicular Trail, S1630=Ramp, S1640=Service Drive, S1710=Walkway/Pedestrian Trail, S1720=Stairway, S1730=Alley, S1740=Private Road, S1750=Internal Census Use, S1780=Parking Lot Road, S1820=Bike Path/Trail, S1830=Bridle Path."
+    source_id: src_tiger_roads
+    original_id: "MTFCC"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "coded string (5 char)"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c0455
+    label: "State FIPS Code"
+    definition: "2-digit Federal Information Processing Series (FIPS) code identifying the state or state-equivalent entity where the road is located."
+    source_id: src_tiger_roads
+    original_id: "STATEFP"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "FIPS code"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "State"
+
+  - id: c0456
+    label: "Primary Road (S1100)"
+    definition: "Limited-access highway connecting to other roads only at interchanges, not at at-grade intersections. Includes Interstate highways and all other limited-access highways (some toll roads). Includes undivided and single-lane limited-access roads."
+    source_id: src_tiger_roads
+    original_id: "MTFCC=S1100"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c0457
+    label: "Secondary Road (S1200)"
+    definition: "Main arterial road that is not limited-access, usually in the U.S. Highway, State Highway, or County Highway system. Has one or more lanes in each direction, may or may not be divided, and usually has at-grade intersections with many other roads and driveways."
+    source_id: src_tiger_roads
+    original_id: "MTFCC=S1200"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c0458
+    label: "Local Neighborhood Road (S1400)"
+    definition: "Local neighborhood road, rural road, or city street that is not a limited-access highway or arterial. Generally has lower traffic volume and provides direct access to residences and businesses."
+    source_id: src_tiger_roads
+    original_id: "MTFCC=S1400"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c0459
+    label: "Vehicular Trail (S1500)"
+    definition: "Road or path for use by four-wheel-drive vehicles, not normally maintained for passenger car traffic. Often unpaved or minimally improved."
+    source_id: src_tiger_roads
+    original_id: "MTFCC=S1500"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c0460
+    label: "Ramp (S1630)"
+    definition: "Road segment providing controlled access between limited-access highways and the local road network. Includes on-ramps, off-ramps, and interchange connectors."
+    source_id: src_tiger_roads
+    original_id: "MTFCC=S1630"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c0461
+    label: "Service Drive (S1640)"
+    definition: "Road running parallel to a limited-access highway providing access to structures along the highway. Also called a frontage road or access road."
+    source_id: src_tiger_roads
+    original_id: "MTFCC=S1640"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "N/A"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c0462
+    label: "Road Segment Geometry"
+    definition: "LINESTRING geometry representing the road segment centerline in NAD83 geographic coordinates (longitude, latitude). Each segment connects two nodes in the TIGER topology."
+    source_id: src_tiger_roads
+    original_id: "geometry"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "decimal degrees (NAD83)"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Vector"
+
+  - id: c0463
+    label: "Distance to Nearest Primary Road"
+    definition: "Euclidean or network distance from a point of interest to the nearest road segment classified as S1100 (primary/limited-access highway). Commonly computed for environmental health exposure assessment as a proxy for traffic-related air pollution."
+    source_id: src_tiger_roads
+    original_id: "dist_S1100"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "m or km"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Point-to-line distance"
+
+  - id: c0464
+    label: "Distance to Nearest Secondary Road"
+    definition: "Euclidean or network distance from a point of interest to the nearest road segment classified as S1200 (secondary/arterial highway). Used alongside primary road distance for traffic exposure characterization."
+    source_id: src_tiger_roads
+    original_id: "dist_S1200"
+    status: raw
+    hints:
+      category: "Transportation"
+      unit: "m or km"
+      temporal_resolution: "Annual vintage"
+      spatial_resolution: "Point-to-line distance"

@@ -1,0 +1,867 @@
+# NHDPlus High Resolution (NHDPlus HR) — U.S. Geological Survey
+# Ingested from official documentation and MapServer metadata
+# Reference: https://www.usgs.gov/national-hydrography/nhdplus-high-resolution
+# User Guide: https://pubs.usgs.gov/publication/sir20255031/full
+# MapServer: https://hydro.nationalmap.gov/arcgis/rest/services/NHDPlus_HR/MapServer
+# Data Dictionary: https://specx.nationalmap.gov/reports/DD/?report_type=2&product=144&theme=2&feature_class=all&scale=142&table=All
+# Coverage: Conterminous United States, Alaska, Hawaii, and U.S. territories
+# Spatial resolution: Vector (1:24,000 scale source); 10m DEM for derived attributes
+# Methodology: Integrates NHD flowlines, 3DEP 10m DEM, and WBD to create a
+#   hydrologic network with value-added attributes (VAAs) for navigation,
+#   elevation-derived catchments, and flow estimation.
+# Feature classes: NHDFlowline, NHDWaterbody, NHDArea, NHDLine, NHDPoint,
+#   NHDPlusCatchment, NHDPlusGage, NHDPlusSink, WBDHU12
+
+concepts:
+
+  # ── NHDFlowline: Core identification and geometry ──────────────────────
+
+  - id: c001
+    label: "Permanent Identifier"
+    definition: "Unique 40-character identifier for each NHD feature that persists across dataset versions."
+    source: "NHDPlus HR"
+    original_id: "permanent_identifier"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c002
+    label: "NHDPlus ID"
+    definition: "Unique double-precision numeric identifier for each NHDPlus HR feature, used as the primary key in value-added attribute tables."
+    source: "NHDPlus HR"
+    original_id: "nhdplusid"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c003
+    label: "Feature Date"
+    definition: "Date of the last modification to the feature in the NHD."
+    source: "NHDPlus HR"
+    original_id: "fdate"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "date"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c004
+    label: "Resolution"
+    definition: "Source resolution of the feature. Coded values: 1=Local, 2=High, 3=Medium."
+    source: "NHDPlus HR"
+    original_id: "resolution"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c005
+    label: "GNIS ID"
+    definition: "Geographic Names Information System identifier linking the feature to the USGS GNIS database."
+    source: "NHDPlus HR"
+    original_id: "gnis_id"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c006
+    label: "GNIS Name"
+    definition: "Official feature name from the USGS Geographic Names Information System (up to 65 characters)."
+    source: "NHDPlus HR"
+    original_id: "gnis_name"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c007
+    label: "Feature Length"
+    definition: "Length of the flowline feature in kilometers."
+    source: "NHDPlus HR"
+    original_id: "lengthkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c008
+    label: "Reach Code"
+    definition: "14-character unique identifier for a reach. First 8 digits are the FIPS-103 subbasin code; last 6 are sequential within the subbasin."
+    source: "NHDPlus HR"
+    original_id: "reachcode"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c009
+    label: "Flow Direction"
+    definition: "Direction of flow relative to coordinate digitizing order. Coded values: 0=Uninitialized, 1=WithDigitized."
+    source: "NHDPlus HR"
+    original_id: "flowdir"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c010
+    label: "Feature Type"
+    definition: "Integer code identifying the NHD feature type (e.g., StreamRiver, ArtificialPath, CanalDitch, Pipeline, Coastline, Connector)."
+    source: "NHDPlus HR"
+    original_id: "ftype"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c011
+    label: "Feature Code"
+    definition: "5-digit NHD feature code. First 3 digits encode feature type; last 2 encode characteristics (e.g., intermittent vs. perennial)."
+    source: "NHDPlus HR"
+    original_id: "fcode"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c012
+    label: "Waterbody Area Permanent Identifier"
+    definition: "Permanent identifier of the associated NHDWaterbody or NHDArea polygon through which an artificial path flows."
+    source: "NHDPlus HR"
+    original_id: "wbarea_permanent_identifier"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c013
+    label: "Main Path"
+    definition: "Flag indicating whether the flowline is on the main path of flow through a divergence."
+    source: "NHDPlus HR"
+    original_id: "mainpath"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c014
+    label: "In Network"
+    definition: "Flag indicating whether the flowline is part of the connected flow network (1=Yes, 0=No)."
+    source: "NHDPlus HR"
+    original_id: "innetwork"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c015
+    label: "Visibility Filter"
+    definition: "Approximate map scale at which the feature should be displayed, enabling multi-scale rendering of NHD features."
+    source: "NHDPlus HR"
+    original_id: "visibilityfilter"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "map scale code"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c016
+    label: "VPU Identifier"
+    definition: "8-character identifier for the Vector Processing Unit to which the feature belongs."
+    source: "NHDPlus HR"
+    original_id: "vpuid"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  # ── NHDFlowline: Value-Added Attributes (VAAs) — Network Navigation ───
+
+  - id: c017
+    label: "Stream Level"
+    definition: "Modified Strahler stream order value assigned during network processing, used to indicate relative stream size in the network hierarchy."
+    source: "NHDPlus HR"
+    original_id: "streamleve"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ordinal"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c018
+    label: "Stream Order"
+    definition: "Strahler stream order computed from the NHDPlus HR network. Headwater streams are order 1; confluence of two same-order streams increases order by 1."
+    source: "NHDPlus HR"
+    original_id: "streamorde"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ordinal"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c019
+    label: "Stream Calculator"
+    definition: "Modified Strahler stream order excluding divergent branches; equals streamorde on the main network path, 0 on minor divergences."
+    source: "NHDPlus HR"
+    original_id: "streamcalc"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ordinal"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c020
+    label: "From Node"
+    definition: "Identifier of the upstream node of the flowline in the NHDPlus HR network topology."
+    source: "NHDPlus HR"
+    original_id: "fromnode"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c021
+    label: "To Node"
+    definition: "Identifier of the downstream node of the flowline in the NHDPlus HR network topology."
+    source: "NHDPlus HR"
+    original_id: "tonode"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c022
+    label: "Hydrologic Sequence"
+    definition: "Unique sequence number placing each NHDFlowline feature in hydrologic order, enabling tabular upstream-to-downstream processing without geometry."
+    source: "NHDPlus HR"
+    original_id: "hydroseq"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c023
+    label: "Level Path Identifier"
+    definition: "Hydroseq value of the downstream terminal flowline for the level path (main-stem trace) that this flowline belongs to."
+    source: "NHDPlus HR"
+    original_id: "levelpathi"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c024
+    label: "Path Length"
+    definition: "Distance in kilometers from this flowline to the terminal flowline of the network, measured along the main flow path."
+    source: "NHDPlus HR"
+    original_id: "pathlength"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c025
+    label: "Terminal Path Identifier"
+    definition: "Hydroseq of the terminal flowline in the entire connected network for this flowline."
+    source: "NHDPlus HR"
+    original_id: "terminalpa"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c026
+    label: "Arbolate Sum"
+    definition: "Cumulative length in kilometers of all upstream flowlines draining to the top of this flowline."
+    source: "NHDPlus HR"
+    original_id: "arbolatesu"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c027
+    label: "Divergence Code"
+    definition: "Flag defining the major (1) and minor (2) branches of a flow split (divergence); 0 if no divergence."
+    source: "NHDPlus HR"
+    original_id: "divergence"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c028
+    label: "Start Flag"
+    definition: "Flag indicating whether the flowline is a headwater segment (1=Yes, 0=No)."
+    source: "NHDPlus HR"
+    original_id: "startflag"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c029
+    label: "Terminal Flag"
+    definition: "Flag indicating whether the flowline is the terminal segment of its network (1=Yes, 0=No)."
+    source: "NHDPlus HR"
+    original_id: "terminalfl"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c030
+    label: "Upstream Level Path Identifier"
+    definition: "Level path identifier of the upstream main path at a confluence."
+    source: "NHDPlus HR"
+    original_id: "uplevelpat"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c031
+    label: "Upstream Hydrologic Sequence"
+    definition: "Hydroseq of the immediately upstream main-path flowline."
+    source: "NHDPlus HR"
+    original_id: "uphydroseq"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c032
+    label: "Downstream Level"
+    definition: "Stream level of the downstream main-path flowline."
+    source: "NHDPlus HR"
+    original_id: "dnlevel"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ordinal"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c033
+    label: "Downstream Level Path Identifier"
+    definition: "Level path identifier of the downstream main-path flowline."
+    source: "NHDPlus HR"
+    original_id: "dnlevelpat"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c034
+    label: "Downstream Hydrologic Sequence"
+    definition: "Hydroseq of the immediately downstream main-path flowline."
+    source: "NHDPlus HR"
+    original_id: "dnhydroseq"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c035
+    label: "Downstream Minor Hydrologic Sequence"
+    definition: "Hydroseq of the downstream minor divergence path flowline, if applicable."
+    source: "NHDPlus HR"
+    original_id: "dnminorhyd"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c036
+    label: "Downstream Drainage Count"
+    definition: "Number of downstream drainage paths from the flowline."
+    source: "NHDPlus HR"
+    original_id: "dndraincou"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "count"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c037
+    label: "From Measure"
+    definition: "Linear referencing measure at the upstream end of the flowline (0-100 percent of reach)."
+    source: "NHDPlus HR"
+    original_id: "frommeas"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "percent"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c038
+    label: "To Measure"
+    definition: "Linear referencing measure at the downstream end of the flowline (0-100 percent of reach)."
+    source: "NHDPlus HR"
+    original_id: "tomeas"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "percent"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c039
+    label: "Returning Divergence"
+    definition: "Flag indicating whether the minor divergence path returns to the main network (1=Yes, 0=No)."
+    source: "NHDPlus HR"
+    original_id: "rtndiv"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c040
+    label: "VPU In"
+    definition: "Flag indicating whether the flowline receives flow from an upstream VPU (1=Yes, 0=No)."
+    source: "NHDPlus HR"
+    original_id: "vpuin"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c041
+    label: "VPU Out"
+    definition: "Flag indicating whether the flowline discharges flow to a downstream VPU (1=Yes, 0=No)."
+    source: "NHDPlus HR"
+    original_id: "vpuout"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  # ── NHDFlowline: VAAs — Drainage Area and Elevation ────────────────────
+
+  - id: c042
+    label: "Catchment Area"
+    definition: "Area of the individual NHDPlus HR catchment associated with this flowline, in square kilometers."
+    source: "NHDPlus HR"
+    original_id: "areasqkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c043
+    label: "Total Drainage Area"
+    definition: "Total upstream drainage area in square kilometers, accumulated along the main flow path."
+    source: "NHDPlus HR"
+    original_id: "totdasqkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c044
+    label: "Divergence-Routed Drainage Area"
+    definition: "Total upstream drainage area in square kilometers, routed through divergences along the minor path."
+    source: "NHDPlus HR"
+    original_id: "divdasqkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c045
+    label: "Maximum Elevation (Raw)"
+    definition: "Maximum elevation in centimeters at the upstream end of the flowline, derived from the 10m DEM before smoothing."
+    source: "NHDPlus HR"
+    original_id: "maxelevraw"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cm"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c046
+    label: "Minimum Elevation (Raw)"
+    definition: "Minimum elevation in centimeters at the downstream end of the flowline, derived from the 10m DEM before smoothing."
+    source: "NHDPlus HR"
+    original_id: "minelevraw"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cm"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c047
+    label: "Maximum Elevation (Smoothed)"
+    definition: "Maximum elevation in centimeters at the upstream end of the flowline after hydrologic conditioning and smoothing."
+    source: "NHDPlus HR"
+    original_id: "maxelevsmo"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cm"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c048
+    label: "Minimum Elevation (Smoothed)"
+    definition: "Minimum elevation in centimeters at the downstream end of the flowline after hydrologic conditioning and smoothing."
+    source: "NHDPlus HR"
+    original_id: "minelevsmo"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cm"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c049
+    label: "Slope"
+    definition: "Slope of the flowline computed from smoothed elevations, in units of elevation change per unit length."
+    source: "NHDPlus HR"
+    original_id: "slope"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "dimensionless (rise/run)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c050
+    label: "Slope Length"
+    definition: "Length in kilometers over which the slope is computed for this flowline."
+    source: "NHDPlus HR"
+    original_id: "slopelenkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c051
+    label: "Elevation Fixed"
+    definition: "Flag indicating whether the elevation values for this flowline were adjusted during hydrologic conditioning (1=Yes, 0=No)."
+    source: "NHDPlus HR"
+    original_id: "elevfixed"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "10m DEM"
+
+  - id: c052
+    label: "Headwater Type"
+    definition: "Classification of the headwater node type for this flowline segment."
+    source: "NHDPlus HR"
+    original_id: "hwtype"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c053
+    label: "Headwater Node Drainage Area"
+    definition: "Drainage area in square kilometers at the headwater node of this flowline."
+    source: "NHDPlus HR"
+    original_id: "hwnodesqkm"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  # ── NHDFlowline: VAAs — Flow Estimation ────────────────────────────────
+
+  - id: c054
+    label: "Flow Estimate A (Runoff MA)"
+    definition: "Mean annual flow estimate in cubic feet per second, computed using unit runoff method (method A)."
+    source: "NHDPlus HR"
+    original_id: "qama"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cfs"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c055
+    label: "Velocity A (Runoff MA)"
+    definition: "Mean annual velocity estimate in feet per second corresponding to flow method A."
+    source: "NHDPlus HR"
+    original_id: "vama"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ft/s"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c056
+    label: "Incremental Flow A (Runoff MA)"
+    definition: "Incremental (local catchment) flow contribution in cfs for flow method A."
+    source: "NHDPlus HR"
+    original_id: "qincrama"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cfs"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c057
+    label: "Flow Estimate E (Gage-Adjusted MA)"
+    definition: "Mean annual flow estimate in cfs after gage adjustment (method E), the preferred flow estimate."
+    source: "NHDPlus HR"
+    original_id: "qema"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cfs"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c058
+    label: "Velocity E (Gage-Adjusted MA)"
+    definition: "Mean annual velocity estimate in ft/s corresponding to gage-adjusted flow method E."
+    source: "NHDPlus HR"
+    original_id: "vema"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "ft/s"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c059
+    label: "Catchment Potential ET (MA)"
+    definition: "Mean annual potential evapotranspiration for the catchment, used in flow estimation."
+    source: "NHDPlus HR"
+    original_id: "petma"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c060
+    label: "Gage ID (MA)"
+    definition: "NWIS gage identifier used for gage adjustment of mean annual flow, up to 16 characters."
+    source: "NHDPlus HR"
+    original_id: "gageidma"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "N/A"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c061
+    label: "Gage Flow (MA)"
+    definition: "Mean annual streamflow observed at the NWIS reference gage for this flowline."
+    source: "NHDPlus HR"
+    original_id: "gageqma"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "cfs"
+      temporal_resolution: "Mean annual"
+      spatial_resolution: "Vector (1:24,000)"
+
+  # ── NHDWaterbody: Polygon features for lakes, ponds, reservoirs ────────
+
+  - id: c062
+    label: "Waterbody Area"
+    definition: "Surface area of the waterbody polygon in square kilometers."
+    source: "NHDPlus HR"
+    original_id: "areasqkm (NHDWaterbody)"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c063
+    label: "Waterbody Elevation"
+    definition: "Elevation of the waterbody surface in meters. Valid range: -400 to 9000 m."
+    source: "NHDPlus HR"
+    original_id: "elevation (NHDWaterbody)"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "m"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c064
+    label: "Waterbody On/Off Network"
+    definition: "Flag indicating whether the waterbody is on the connected NHDPlus HR flow network (1=Yes, 0=No)."
+    source: "NHDPlus HR"
+    original_id: "onoffnet (NHDWaterbody)"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c065
+    label: "Purpose Code"
+    definition: "Code indicating the processing purpose classification for the waterbody or area feature."
+    source: "NHDPlus HR"
+    original_id: "purpcode"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded string (2 char)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c066
+    label: "Burn Flag"
+    definition: "Flag indicating whether the feature was burned into the DEM during hydrologic conditioning (1=Yes, 0=No)."
+    source: "NHDPlus HR"
+    original_id: "burn"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "boolean (0/1)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  # ── NHDArea: Polygon features for wide rivers and flowing water bodies ─
+
+  - id: c067
+    label: "NHD Area Surface Area"
+    definition: "Surface area of the NHDArea polygon (wide rivers, estuaries) in square kilometers."
+    source: "NHDPlus HR"
+    original_id: "areasqkm (NHDArea)"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "sq km"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c068
+    label: "NHD Area Elevation"
+    definition: "Elevation of the NHDArea feature surface in meters. Valid range: -400 to 9000 m."
+    source: "NHDPlus HR"
+    original_id: "elevation (NHDArea)"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "m"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c069
+    label: "Thinner"
+    definition: "Visibility thinning code used for cartographic display at various scales."
+    source: "NHDPlus HR"
+    original_id: "thinner"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded integer"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
+
+  - id: c070
+    label: "Status Flag"
+    definition: "Single-character flag indicating feature edit status: A=Add, C=Change, D=Delete."
+    source: "NHDPlus HR"
+    original_id: "statusflag"
+    status: raw
+    hints:
+      category: "Hydrography"
+      unit: "coded string (1 char)"
+      temporal_resolution: "Snapshot"
+      spatial_resolution: "Vector (1:24,000)"
