@@ -1,7 +1,11 @@
 data/*.sqlite3
+data/*.sqlite3-journal
 data/*.owl
 data/*.ttl
 data/*.rdf
+data/*.rdfxml
+data/*.nt
+data/*.json-ld
 data/catalog.*
 test_data/
 __pycache__/
