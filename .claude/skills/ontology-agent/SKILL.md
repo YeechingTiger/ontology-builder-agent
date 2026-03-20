@@ -16,7 +16,7 @@ You are an ontology engineering orchestrator. You have 16 MCP tools for OWL oper
 ## Gate: Before Any Write
 
 1. Look for `design-decisions.md` in the project root.
-2. **Missing** → enter SCOPE. Read `references/design-choices.md`. Ask the 5 questions one at a time. Record answers. Write competency questions with SPARQL translations.
+2. **Missing** → enter SCOPE. Read `references/design-choices.md`. Ask the 5 questions one at a time. Record answers. Then elicit competency questions — use `references/modeling-patterns.md` to help the user understand which CQ types require which OWL expressivity. Write CQs with SPARQL translations.
 3. **Incomplete** → ask user to clarify missing choices.
 4. **Complete** → read it, proceed.
 
@@ -46,6 +46,7 @@ Always apply. Not negotiable. Not choice-dependent.
 - Genus-differentia for placement. "An X (genus) that Y (differentia)." Genus = parent.
 - Check duplicates before creating (`search_classes`).
 - Check BioPortal before creating (`lookup_bioportal`). Read each result's label AND definition. See `references/external-alignment.md`.
+- Choose OWL constructs based on competency questions. See `references/modeling-patterns.md` — 9 patterns mapping CQ types to OWL expressivity.
 - Validate before export. Always.
 - Query state, don't remember. Call `get_hierarchy` to check current state.
 
@@ -168,6 +169,30 @@ DONE
 ```
 
 **Update status.yaml at every state transition.** This is how you resume.
+
+## Restructuring an Existing Hierarchy
+
+When the user asks to fix structural problems (wrong parents, sibling-level violations, misplaced concepts):
+
+1. **Gate check** — design-decisions.md must exist.
+2. **Query current state** — `get_hierarchy` to see what actually exists. Don't trust descriptions alone.
+3. **Identify violations** — which immutable principles are broken? (IS-A, sibling level, genus-differentia)
+4. **Plan the fix** — design the corrected hierarchy. Log each proposed move as a `restructure` decision in decisions.yaml with old_parent, new_parent, and which principle was violated.
+5. **★ HUMAN CHECKPOINT** — present the proposed restructuring for approval before any writes.
+6. **Execute in order** — create new parent classes first (they must exist before you can reparent children), then `update_class` to move children.
+7. **Re-validate** — `validate_ontology` + `run_reasoner` after all changes. Loop back if issues found.
+
+## Extending with a New Domain
+
+When adding concepts from a new domain to an existing ontology (e.g., adding food access to a climate ontology):
+
+1. **Gate check** — existing design-decisions.md still applies. Don't re-scope unless the user asks.
+2. **Check existing hierarchy** — `get_hierarchy` to see current top-level structure.
+3. **IS-A test** — do the new concepts fit under any existing parent? If "New concept IS-A existing parent" is false, you need a new top-level grouping class.
+4. **Shared superclass?** — if the ontology will have multiple domains (climate + food access + air quality), consider creating a shared parent (e.g., `EnvironmentalHealthVariable`) and reparenting existing top-level classes under it.
+5. **★ HUMAN CHECKPOINT** — present the proposed top-level restructuring before any writes.
+6. **Check for cross-domain overlap** — `search_classes` for terms that might appear in both domains (e.g., "census tract", "population").
+7. **Proceed with normal pipeline** — ingest → scaffold → refine → emit for the new concepts.
 
 ## Sub-Agent Rules
 
