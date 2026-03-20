@@ -13,7 +13,7 @@ The current ontologist is a single Claude skill (SKILL.md) that mixes orchestrat
 1. **Domain-agnostic** — builds any OWL ontology, from any input, for any domain
 2. **Input-agnostic** — conversation, data dictionaries, existing OWL files, documents, schemas
 3. **Resumable** — all state on disk; sessions can be interrupted and continued
-4. **Parallel** — sub-agents handle independent work concurrently
+4. **Independent units of work** — sub-agents handle self-contained tasks, dispatched sequentially (true parallelism is a future optimization via multiple Agent calls in one message)
 5. **Semi-autonomous** — routine decisions automatic, ambiguous ones surfaced to human
 6. **Fully auditable** — every decision logged with reasoning, timestamps, confidence
 
@@ -69,10 +69,11 @@ The current ontologist is a single Claude skill (SKILL.md) that mixes orchestrat
 
 **Key principles:**
 - One orchestrator skill, multiple sub-agent prompt templates
-- Sub-agents are read-only analysts; orchestrator is the single writer
+- Sub-agents are read-only analysts; orchestrator is the single writer (enforced by prompt instruction — sub-agents inherit full tool access but are instructed not to write; the orchestrator verifies ontology state before/after each sub-agent dispatch)
 - All state on disk (concepts.yaml, decisions.yaml, status.yaml)
 - Domain-agnostic — no hardcoded ontology names, namespaces, or categories
 - Two human checkpoints: after scaffold, and for ambiguous decisions during refinement
+- Sub-agents communicate results via staging files in `workspace/staging/`, not by writing to canonical files directly
 
 ## File Protocols
 
@@ -81,10 +82,12 @@ Three YAML files in `workspace/` manage all pipeline state.
 ### concepts.yaml — Intermediate Representation
 
 ```yaml
+schema_version: 1
+
 meta:
   created: 2026-03-19T10:00:00Z
   sources:
-    - type: data_dictionary
+    - type: data_dictionary       # data_dictionary | owl_file | conversation | document | schema
       name: "PRISM Climate Data"
       path: "/path/to/prism.xlsx"
     - type: conversation
@@ -95,19 +98,27 @@ concepts:
     label: "Daily Maximum Temperature"
     definition: "Highest air temperature recorded in a 24-hour period"
     source: "PRISM Climate Data"
-    original_id: "tmax"
-    status: raw              # raw → grouped → placed → created
+    original_id: "tmax"                    # raw identifier from source (optional)
+    status: raw                            # raw → grouped → placed → created
+    last_updated: 2026-03-19T10:00:00Z
+    processed_by: null                     # {agent_type, agent_id} when processed
     hints:
-      category: "Climate"
-      related_terms: ["air temperature", "thermal maximum"]
-      suggested_parent: null
+      category: "Climate"                  # broad domain category (optional)
+      related_terms: ["air temperature"]   # synonyms or related labels (optional)
+      suggested_parent: null               # ingester's best guess (optional)
+      unit: null                           # measurement unit if known (optional)
+      resolution: null                     # spatial/temporal resolution (optional)
 ```
 
-Concepts move through statuses: `raw` → `grouped` → `placed` → `created`. The orchestrator updates this file as work progresses.
+Concepts move through statuses: `raw` → `grouped` → `placed` → `created`. The orchestrator updates this file as work progresses. Each concept tracks `last_updated` and `processed_by` for resumability — the orchestrator can identify which concepts still need work without scanning decisions.yaml.
 
 ### decisions.yaml — Full Provenance Log
 
+Action vocabulary: `place`, `regroup`, `rename`, `external_match_accepted`, `external_match_rejected`, `restructure`, `property_added`, `restriction_added`, `disjoint_added`, `merge`, `remove`.
+
 ```yaml
+schema_version: 1
+
 decisions:
   - id: d001
     timestamp: 2026-03-19T10:05:00Z
@@ -148,17 +159,35 @@ decisions:
 ### status.yaml — Pipeline Progress
 
 ```yaml
+schema_version: 1
+
 pipeline:
-  stage: engineer           # ingest | engineer | emit
+  stage: engineer           # scope | ingest | engineer | emit | done
   pass: 2                   # 1 (scaffold) or 2 (refine)
   started: 2026-03-19T10:00:00Z
   last_updated: 2026-03-19T10:06:30Z
+
+scope:                      # tracks scope progress for resumability
+  questions_completed: 5    # 0-5; if < 5, resume from next question
+  competency_questions_done: true
 
 progress:
   total_concepts: 150
   grouped: 150
   placed: 87
   created: 62
+
+subtrees:                   # per-subtree tracking for REFINE stage
+  - root: "TemperatureVariable"
+    concept_count: 12
+    status: completed       # pending | in_progress | completed
+    evaluator_run: 2026-03-19T10:05:00Z
+  - root: "PrecipitationVariable"
+    concept_count: 8
+    status: in_progress
+  - root: "PM25Component"
+    concept_count: 15
+    status: pending
 
 pending_reviews:            # decisions surfaced for human
   - concept_id: c045
@@ -167,10 +196,14 @@ pending_reviews:            # decisions surfaced for human
     recommendation: PM25Component
     confidence: 0.6
 
-design_decisions: "design-decisions.md"
+design_decisions: "../design-decisions.md"  # relative to workspace/
 ```
 
-When a session resumes, the orchestrator reads `status.yaml`, sees where it left off, and continues.
+When a session resumes, the orchestrator reads `status.yaml`, sees where it left off, and continues. SCOPE is a first-class state — if the session dies mid-scope, it resumes from the next unanswered design question.
+
+### workspace/staging/ — Sub-Agent Output Directory
+
+Sub-agents write their results to `workspace/staging/{agent-type}-{id}.yaml`. The orchestrator reads staging files, validates them, and merges into the canonical YAML files. This is the inter-agent communication protocol — sub-agents never write to concepts.yaml, decisions.yaml, or status.yaml directly.
 
 ## Sub-Agent Templates
 
@@ -178,10 +211,10 @@ Four types of sub-agents, each with a focused role.
 
 ### 1. Ingester Agent
 
-**Dispatched by:** Orchestrator, once per input source (parallel)
+**Dispatched by:** Orchestrator, once per input source (sequentially or via parallel Agent calls)
 **Input:** A source file/description + the concepts.yaml schema
-**Output:** A YAML fragment of raw concepts
-**Tools available:** Read, Glob, Grep (file parsing only — no MCP tools)
+**Output:** Writes YAML fragment to `workspace/staging/ingester-{source-id}.yaml`
+**Tools available:** All tools inherited; prompt instructs to use only Read, Glob, Grep, Bash (for file parsing) and Write (for staging output). No MCP ontology tools.
 
 Role: Extract concepts from a source into the standard YAML format. Do NOT make ontological decisions or design hierarchy. Just extract what's there.
 
@@ -193,10 +226,10 @@ Different variants for different input types:
 
 ### 2. Grouper Agent
 
-**Dispatched by:** Orchestrator, once for pass 1 scaffold
-**Input:** Full concepts.yaml + design decisions
-**Output:** Grouped concept list + draft hierarchy tree
-**Tools available:** MCP read tools (get_hierarchy, search_classes) — no writes
+**Dispatched by:** Orchestrator; one for small sets (< 50 concepts), multiple for larger sets (one per pre-cluster)
+**Input:** Concepts to group + design decisions
+**Output:** Writes hierarchy tree to `workspace/staging/grouper-{id}.yaml`
+**Tools available:** All tools inherited; prompt instructs to use only MCP read tools (get_hierarchy, search_classes) and Write (for staging output). No MCP write tools.
 
 Role: Cluster raw concepts into semantic groups. Propose a hierarchy tree with grouping classes and leaf placement. For each grouping class, state the genus-differentia justification. Flag concepts that don't fit cleanly.
 
@@ -207,10 +240,10 @@ Follows immutable principles:
 
 ### 3. Evaluator Agent
 
-**Dispatched by:** Orchestrator, one per subtree in pass 2 (parallel)
+**Dispatched by:** Orchestrator, one per subtree in pass 2 (sequentially or via parallel Agent calls)
 **Input:** Assigned subtree + full hierarchy context (read-only) + design decisions + external-alignment.md
-**Output:** Recommendations written to decisions.yaml
-**Tools available:** MCP read tools + `lookup_bioportal` — no writes
+**Output:** Writes recommendations to `workspace/staging/evaluator-{subtree-root}.yaml`
+**Tools available:** All tools inherited; prompt instructs to use only MCP read tools (get_hierarchy, get_class, search_classes) + `lookup_bioportal` + Write (for staging output). No MCP write tools.
 
 Per-concept protocol:
 1. Check duplicates via `search_classes`
@@ -224,13 +257,13 @@ Flags for human review if confidence < 0.7. Describes needed restructuring but d
 ### 4. Validator Agent
 
 **Dispatched by:** Orchestrator, during emit stage
-**Input:** The built ontology + competency questions from design-decisions.md
-**Output:** Validation report
-**Tools available:** `validate_ontology`, `sparql_query`, `run_reasoner` — read-only
+**Input:** The built ontology + competency questions (with SPARQL translations) from design-decisions.md
+**Output:** Writes validation report to `workspace/staging/validator-report.yaml`
+**Tools available:** All tools inherited; prompt instructs to use only `validate_ontology`, `sparql_query`, `run_reasoner` + Write (for staging output). No MCP write tools.
 
 Runs:
 1. `validate_ontology` — structural errors and warnings
-2. `sparql_query` — test each competency question
+2. `sparql_query` — test each competency question (SPARQL translations are stored in design-decisions.md alongside natural language CQs; the orchestrator ensures these are written during SCOPE)
 3. `run_reasoner` — consistency check (if axioms present)
 
 Classifies each issue as BLOCKER, WARNING, or INFO.
@@ -281,6 +314,8 @@ EMIT
   ▼
 DONE
 ```
+
+**MODEL stage detail:** When Purpose = B (queryable catalog) or C (reasoning engine), the orchestrator handles MODEL directly (no sub-agent). It iterates through placed concepts and adds properties, restrictions, and disjointness per the design decisions. This is sequential write-heavy work best done by the orchestrator itself. For v1, Purpose = A (vocabulary) is the primary target; MODEL for B/C will be specified in a follow-up design.
 
 **Resumability:** At every state transition, the orchestrator writes to `status.yaml`. If the session dies, the next invocation reads `status.yaml` and picks up where it left off.
 
@@ -389,3 +424,24 @@ The 5 design choices from `design-choices.md` remain unchanged:
 5. **External alignment** — maximum reuse / SKOS reference / self-contained
 
 The gate pattern is preserved: the orchestrator checks for `design-decisions.md` before any write operation.
+
+During SCOPE, competency questions should include SPARQL translations so the Validator agent can test them mechanically.
+
+## Error Handling and Graceful Degradation
+
+- **Sub-agent failure:** If an ingester or evaluator fails mid-run, its staging file is partial or absent. The orchestrator detects this and re-dispatches for the failed subset only.
+- **BioPortal unavailable:** Evaluator logs the failure in its staging output and proceeds without external alignment. The orchestrator marks affected concepts as `external_alignment: skipped` in decisions.yaml. Not a blocker.
+- **Partial writes:** The orchestrator checkpoints after each batch of MCP writes (updating status.yaml with concept statuses). Rollback means re-running from the last checkpoint — individual MCP tool calls are not undoable.
+- **Reasoner inconsistency:** The Validator flags it as BLOCKER. The orchestrator presents the problematic axioms to the human and pauses. Does not auto-fix.
+- **Ingester low confidence:** If an ingester cannot parse a source reliably, it writes what it can and flags uncertain concepts with `confidence: low` in the staging file. The orchestrator surfaces these to the human before proceeding.
+
+## MCP Server: One Required Change
+
+The current `server.py` hardcodes `http://spacescans.org/ontology/spaceo#` as the ontology IRI (line 33). For domain-agnosticism, this must come from `config.yaml` or from the workspace's `design-decisions.md`. This is the only change needed in the MCP server.
+
+## Constraints and Non-Goals
+
+- **v1 targets Purpose = A (vocabulary).** MODEL stage for Purpose B/C is deferred.
+- **No web UI.** The agent runs in Claude Code via skills and MCP tools.
+- **Sub-agent tool restriction is prompt-level, not enforced.** Sub-agents inherit full tool access. The orchestrator verifies ontology state (via `get_hierarchy`) before and after each sub-agent dispatch to detect unauthorized writes.
+- **Sequential dispatch is the default.** Multiple Agent calls in one message can provide parallelism where supported, but the architecture does not depend on it.
